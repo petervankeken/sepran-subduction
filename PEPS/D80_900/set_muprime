@@ -1,6 +1,0 @@
-for dir in `ls -d [0-5]?_*`
-do
-    cd $dir
-    sed -i 's/muprime_SZ=/muprime_SZ=0,0 !/' viscositylaw.nml
-    cd ..
-done

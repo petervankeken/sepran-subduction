@@ -1,2 +1,0 @@
-#!/bin/bash
-diff $1_*/cornerflow.in $1_*/cornerflow_steady.in

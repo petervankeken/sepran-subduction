@@ -1,8 +1,0 @@
-# GMT 6 Session common arguments shelf
-BEGIN GMT 6.1.1
-B	a100/a0.5NWes
-J	X
-JX	X10c/15c
-R	200/800/0.5/3.5
-@L	5
-END

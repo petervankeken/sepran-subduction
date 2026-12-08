@@ -15,7 +15,7 @@
 constants
   reals
     1: slab_velocity_dim= 81.6  # mm/yr
-    2: eps=0d0      # penalty function parameter
+    2: eps=1d-6      # penalty function parameter
     3: rho=1         # reference density
     4: eta=1         # reference viscosity
     5: T_mantle=1421.5 # mantle temperature
@@ -123,7 +123,7 @@ problem $veloc # wedge
 *    *** are set below. (Make sure to treat the pressure b.c. correctly!)
      degfd1,degfd2=curves0(c102)
      degfd1,degfd2=curves200(c107)
-  reorder levels (1,2),3
+* reorder levels (1,2),3
 
 problem $temp
   types
@@ -286,7 +286,7 @@ end
 *  Non-symmetric matrices, profile storage
 ************************************************************
 matrix
-  storage_method=mumps,problem=$veloc   
+  storage_method=mumps,positive_definite,problem=$veloc   
   storage_method=mumps,problem=$temp   
 end
 

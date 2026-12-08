@@ -1,3 +1,0 @@
-./intit
-gfortran -O -o averageT averageT.f90
-./averageT 

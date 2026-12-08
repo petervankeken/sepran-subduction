@@ -1,7 +1,0 @@
-for file in `ls -d [0-5]?_*`
-do
-    read sed_out
-    echo $sed_out
-    sed -i "s/33: Dsed_at_wedge = 0.4/33: Dsed_at_wedge = $sed_out/" $file/cornerflow_steady.in
-done < sed_out
-

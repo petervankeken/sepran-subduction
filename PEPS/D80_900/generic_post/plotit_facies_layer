@@ -1,9 +1,0 @@
-NTOT=`cat ../facies/cross/$1_output.txt | wc -l`
-NCROSS=`echo $NTOT | awk '{print $1/101}'`
-echo "NTOT, NCROSS = $NTOT $NCROSS"
-echo $NCROSS > ncross.dat
-LENGTH=`echo $NCROSS | awk '{print $1*25}'`
-pwd
-echo  "../generic_post/cross2layer < ../facies/cross/$1_output.txt > ../facies/cross/$1_facies_layer.dat"
-../generic_post/cross2layer < ../facies/cross/$1_output.txt > ../facies/cross/$1_facies_layer.dat
-../generic_post/plot_facies_layer $LENGTH $1

@@ -65,3 +65,7 @@ do
     sed -i "s/VARAGEOVERRIDINGPLATE/$age_overriding_plate/" $file/cornerflow.in
 done < age_time_moho
 
+for file in `ls -d [0-5]?_*`
+do
+   cp $file/cornerflow.in $file/cornerflow_steady.in
+done

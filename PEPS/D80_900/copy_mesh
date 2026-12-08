@@ -1,5 +1,0 @@
-#/bin/bash
-for dir in `ls -d 0[2-9]_* [1-9]?_*`
-do
-    cp /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/D80m_Qarbi/farbi_0/$dir/sepmesh.in $dir
-done

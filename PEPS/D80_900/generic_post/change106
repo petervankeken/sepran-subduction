@@ -1,1 +1,0 @@
-sed -e '/    c106=curves(c11,c12)/d'

@@ -1,7 +1,0 @@
-for file in `ls -d [0-5][0-9]_*`
-do
-   echo $file
-   head -n 49 $file/co*st*in > xx
-   head -n 49 /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/D80m/$file/co*st*in > yy
-   diff xx yy
-done

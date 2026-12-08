@@ -698,11 +698,11 @@ else if (isequence.eq.1) then
     ip=0
     ylmax = -1000
     xlmax = 0
-    do iy=nint(ymin+dy/2),nint(ymax),nint(dy)
-       y=iy*1.0_8
+    do iy=nint(ymin),nint(ymax-dy),nint(dy)
+       y=iy*1.0_8+dy/2
        ylmax = max(ylmax,y)
-       do ix=nint(xmin+dx/2),nint(xmax),nint(dx)
-          x=ix*1.0_8
+       do ix=nint(xmin),nint(xmax-dx),nint(dx)
+          x=ix*1.0_8+dx/2
           xlmax = max(x,xlmax)
           ip=ip+1
           if (ip.gt.NPMAX) stop 'too much for me NPMAX'

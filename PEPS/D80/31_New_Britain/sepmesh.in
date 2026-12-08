@@ -62,7 +62,7 @@ constants
     1: n_along_slab = 7
 end
 mesh2d
-  coarse(unit=1)
+  coarse(unit=2)
 * ** Increase the coarseness if you want an overall reduction
 * ** of the number of elements
 
@@ -72,7 +72,7 @@ mesh2d
   points
 *   All the points are specified as (x,y,c) where (x,y) are the
 *   coordinates and c is the coarseness (=1/fineness). The coarseness
-*   is expressed in km if unit=1 above.
+*   is expressed in km if unit=2 above.
 *   Decrease the coarseness of a specific point to increase
 *   the mesh resolution locally. 
 
@@ -109,7 +109,7 @@ mesh2d
 
 ***************************************************
 *   CURVES
-*   All curves are defined as cline1: straight lines (taking
+*   All curves are defined as cline2: straight lines (taking
 *   into account the coarseness specified in the points) 
 *   or as curves: combination of previously defined curves.
 *   Some curves appear to be defined redunantly or in an
@@ -120,38 +120,38 @@ mesh2d
   curves
 
 *   *** Top of model 
-    c  1=cline1(p1,p17)
-    c  2=cline1(p17,p4)
+    c  1=cline2(p1,p17)
+    c  2=cline2(p17,p4)
 
 *   *** top of slab
-    c  3=cparam1(p 1,p 5,init=0,end=1)
-    c  4=cparam1(p 5,p 6,init=0,end=1)
-    c  5=cparam1(p 6,p 7,init=0,end=1)
-    c  6=cparam1(p 7,p 8,init=0,end=1)
-    c  7=cparam1(p 8,p 9,init=0,end=1)
-    c  8=cparam1(p 9,p10,init=0,end=1)
+    c  3=cparam2(p 1,p 5,init=0,end=1)
+    c  4=cparam2(p 5,p 6,init=0,end=1)
+    c  5=cparam2(p 6,p 7,init=0,end=1)
+    c  6=cparam2(p 7,p 8,init=0,end=1)
+    c  7=cparam2(p 8,p 9,init=0,end=1)
+    c  8=cparam2(p 9,p10,init=0,end=1)
 
 *   *** bottom of wedge and full right hand side
-    c  9=cline1(p10,p 3)
-    c 10=cline1(p 3,p12)
-    c 11=cline1(p12,p13)
-    c 12=cline1(p13,p 4)
+    c  9=cline2(p10,p 3)
+    c 10=cline2(p 3,p12)
+    c 11=cline2(p12,p13)
+    c 12=cline2(p13,p 4)
 
 
 *   *** inflow
-    c 13=cline1(p1,14)
-    c 14=cline1(p14,p2)
+    c 13=cline2(p1,14)
+    c 14=cline2(p14,p2)
 
 *   *** bottom of slab
-    c 15=cline1(p2,p15)
+    c 15=cline2(p2,p15)
     c 16=cline2(p15,p10)
 
 *   *** line approx. 40 km below slab surface
-    c 17=cline1(p15,p16)
-    c 18=cline1(p16,p14)
+    c 17=cline2(p15,p16)
+    c 18=cline2(p16,p14)
 
 *   *** Moho
-    c 19=cline1(p13,p5)
+    c 19=cline2(p13,p5)
 
 *   *** Define main curves
     c100=curves(c1,c2)
@@ -186,13 +186,13 @@ mesh2d
 **********************************************
   surfaces
 *   *** crust
-    s 1 = general3(c101,-c107,c12,-c100)
+    s 1 = general4(c101,-c107,c12,-c100)
 *   *** Slab - topmost part
-    s 2 = general3(c101,c102,-c16,c17,c18,-c13)
+    s 2 = general4(c101,c102,-c16,c17,c18,-c13)
 *   *** Slab - mantle part
-    s 3 = general3(-c18,-c17,-c15,-c14)
+    s 3 = general4(-c18,-c17,-c15,-c14)
 *   *** wedge
-    s 4 = general3(c102,c9,c10,c11,c107)
+    s 4 = general4(c102,c9,c10,c11,c107)
 *********************************************
 * MESHLINE
 *   Define a curve for computational use.
