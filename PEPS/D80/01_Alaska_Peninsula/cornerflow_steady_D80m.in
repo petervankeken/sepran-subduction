@@ -116,7 +116,7 @@ problem $veloc # wedge
    types
      elgrp1=0  # crust
      elgrp2=0  # slab
-     elgrp3=903 # wedge
+     elgrp3=900 # wedge
    essboundcond
 *    *** Essential boundary conditions are set 1) where flow components
 *    *** are zero; 2) where velocity is prescribed. Actual values of b.c.
@@ -286,7 +286,7 @@ end
 *  Non-symmetric matrices, profile storage
 ************************************************************
 matrix
-  storage_method=mumps,problem=$veloc   
+  storage_method=mumps,positive_definite,problem=$veloc   
   storage_method=mumps,problem=$temp   
 end
 

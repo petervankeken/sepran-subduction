@@ -7,6 +7,8 @@ real(kind=8) :: UVcian(6,1001)
 integer :: NUVcian
 logical :: UVcian_bc
 
+logical :: print_node=.true.
+
 real(kind=8) rlam,dxpix,dypix
 integer,parameter :: NPIXMAX=10000000
 integer :: ipix(NPIXMAX),nxpix,nypix

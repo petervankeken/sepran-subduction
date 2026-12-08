@@ -11,6 +11,7 @@ use sepmodulemain
 use sepmodulecons
 use sepran_interface
 use control
+use dtm_elem
 implicit none
 integer :: isol(*),isequence
 integer :: npoint,icurvs(10),npcurv
@@ -39,15 +40,16 @@ integer :: idegfd
 character(len=120) ::namedof(4)
 integer :: ioutputstep,steady_state
 logical :: slabfirst
-integer :: islabstart,ips
+integer :: islabstart=0,ips
 integer :: overriding_type
 real(kind=8) :: coorone(2*10000),Tone(10000),zmoho
 character(len=120) :: fname,rname
-real(kind=8) :: bounds(2,2),user_here(100),stress_n,stress_t,stress
+real(kind=8) :: bounds(2,2),user_here(100),stress_n,stress_t,stress,eps
 integer :: SZ_number,nSZchar,iuser_here(100),ichoice
 logical :: first,first_ichoice1=.true.
 character(len=80) :: SZ_name
-save iinmap0,iinmap2,first_ichoice1,iinmap3
+integer :: intcalls=0
+save iinmap0,iinmap2,first_ichoice1,iinmap3,intcalls
 save map0,map2,map3
 save first,SZ_number,SZ_name,nSZchar
 data first /.true./
@@ -75,6 +77,8 @@ funcy4(1)=NCMAX
 funcy5(1)=NCMAX
 
 if (first) then
+   eps=rlcons(2)
+   if (eps>1e-7) itype_stokes=900
    open(99,file='cornerflow.log')
 endif
 open(98,file='../SZ.name')
@@ -173,12 +177,12 @@ else if (isequence.eq.1) then
          iinmap0=0
          iinmap2=0
          iinmap3=0
-         iinmap0(1)=2
-         iinmap2(1)=2
-         iinmap3(1)=2
-         iinmap0(2)=1
-         iinmap2(2)=1
-         iinmap3(2)=1
+!        iinmap0(1)=2
+!        iinmap2(1)=2
+!        iinmap3(1)=2
+!        iinmap0(2)=1
+!        iinmap2(2)=1
+!        iinmap3(2)=1
          tnow = scalars(5)
          call system("mkdir -p data")
          write(99,*) 'start at time tnow = ',tnow
@@ -634,10 +638,11 @@ else if (isequence.eq.1) then
   !call create_image_from_chains(kmesh,kprob,coor,11,npcurv,ipa_slab)
 
   ! now do the interpolation, first in particle paths
-  !write(6,*) ' intcoor0: ',iinmap0(1:2)
+  write(6,*) ' intcoor0: ',iinmap0(1:2),intcalls
   !write(6,*) 'coor: ',coor(1,3),coor(2,3)
   call intcoor(kmesh,kprob,isol(2),solint,coor,1,ncoor,2,iinmap0,map0)         
-  iinmap0(2)=2
+  intcalls=intcalls+1
+! iinmap0(2)=2
   !write(6,*) 'coor: ',coor(1,3),coor(2,3),solint(3)
   !call instop
  
@@ -709,9 +714,10 @@ else if (isequence.eq.1) then
          &      dx,xmin+dx/2,xlmax,ymin+dy/2,ylmax
 
     ncoor=ip
-    !write(6,*) ' intcoor2: ',iinmap2(1:2)
+    write(6,*) ' intcoor2: ',iinmap2(1:2),intcalls
     call intcoor(kmesh,kprob,isol(2),solint,coor,1,ncoor,2,iinmap2,map2)         
-    iinmap2(2)=2
+    intcalls=intcalls+1
+!   iinmap2(2)=2
     write(fname,'(''T.'',i3.3)') ioutputstep
     open(9,file=fname)
     do ip=1,ncoor
@@ -724,10 +730,11 @@ else if (isequence.eq.1) then
        coor(1,i)=i*1.0
        coor(2,i)=-240.0
     enddo
-    !write(6,*) 'intcoor3: ',iinmap3(1:2)
+    write(6,*) 'intcoor3: ',iinmap3(1:2),intcalls
     !write(6,*) nint(xlmax),coor(1,1),coor(2,1)
     call intcoor(kmesh,kprob,isol(2),solint,coor,1,nint(xlmax),2,iinmap3,map3)
-    iinmap3(2)=2
+    intcalls=intcalls+1
+!   iinmap3(2)=2
     write(fname,'(''T240.'',i3.3)') ioutputstep
     open(9,file=fname)
     do ip=1,nint(xlmax)

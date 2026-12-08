@@ -1,0 +1,10 @@
+*.0??
+*.0???
+*.vtu
+seppl*
+*back
+*.log
+mumps.info
+sepcomp.out
+meshoutput
+T*

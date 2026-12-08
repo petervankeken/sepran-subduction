@@ -83,6 +83,7 @@ if (ichoice>=51.and.ichoice<=54) then
 endif
    
 zd = topography(x)
+depth=userp(2)
 if (ichoice==1) then
    ! inflow. y is depth in km. 
 
