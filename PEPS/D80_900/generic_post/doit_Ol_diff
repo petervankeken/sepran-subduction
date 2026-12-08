@@ -26,6 +26,6 @@ cd ..
 #Interpret log file to find plot region
 grep 'regular grid has spacing' $dir/*log > region_line
 sed -e 's/regular grid has spacing   3.0  with x from //' region_line | sed -e 's/and y from//' > region
-region=`cat region | awk '{print "/"$1"/"$2"/"$3"/"$4"/"}'`
+region=`cat region | awk '{print $1"/"$2"/"$3"/"$4}'`
 ../generic_post/plotT_Ol_diff $region 010
 ../generic_post/plotT_Ol_diff $region 020

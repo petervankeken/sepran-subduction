@@ -13,8 +13,7 @@ region=$1
 projection=x0.020c
 projection2=X7c/5c
 
-echo "region = ",$region
-echo "plot_depth = ",$plot_depth
+echo "region = $region"
 
 
 gmt makecpt -Cpolar -T0/1500/100 -Z > colors.cpt
