@@ -1,0 +1,218 @@
+**********************************************
+*  Sepran mesh file for thermal structure
+*  of generic subduction zone
+*
+*  run with :  sepmesh sepmesh.in
+*  view #plots with: sepview seppl*
+*
+*  Coordinates are in km, with depth as the negative y axis.
+*  y=0 represents sea level.
+*
+*  PvK 112407
+***********************************************
+
+************************************************
+* CONSTANTS
+* Specify the boundaries of the model and the coordinates
+* along the top of the slab
+*
+* It is essential that:
+*     1) trench is a x=0 km
+*     2) the top left corner has depth trench_depth that is stored as real 3
+*     3) that starting at position 5 there are triples (x,y,c) for the
+*        the points at the top of the slab with (x,y) the coordinates and
+*        c the coarseness. The last point is by definition at the base of
+*        the model at the depth stored in position 2.
+*     4) the curves along the slab are numbered consecutively starting at 3
+*     5) the total number of points along the slab surface is stored as the
+*        first integer
+************************************************
+constants
+  reals
+     1: width = 269
+     2: depth = -300
+     3: trench_depth = -6
+     4: x_coast = 210
+
+     5: x5 = 67
+     6: y5 = -25
+     7: c5 = 1.0
+
+     8: x6 = 117
+     9: y6 = -50
+    10: c6 = 1.0 
+
+    11: x7 = 138
+    12: y7 = -70
+    13: c7 = 1.0
+
+    14: x8 = 159
+    15: y8 = -100
+    16: c8 = 1.5
+
+    17: x9 = 204
+    18: y9 = -200
+    19: c9 = 2.5
+
+    20: x10 = 249
+    21: y10 = $depth
+    22: c10 = 3.0
+ integers
+    1: n_along_slab = 7
+end
+mesh2d
+  coarse(unit=1)
+* ** Increase the coarseness if you want an overall reduction
+* ** of the number of elements
+
+********************************************************
+*   POINTS
+********************************************************
+  points
+*   All the points are specified as (x,y,c) where (x,y) are the
+*   coordinates and c is the coarseness (=1/fineness). The coarseness
+*   is expressed in km if unit=1 above.
+*   Decrease the coarseness of a specific point to increase
+*   the mesh resolution locally. 
+
+*   *** Outermost points of model
+    p 1=(0     , $trench_depth , 1.0)
+    p 2=(0     , $depth        , 8.0)
+    p 3=($width, $depth        , 4.0)
+    p 4=($width,  0.0          , 3.0)
+ 
+*   *** top of slab
+    p 5=($x5   , $y5           , $c5)
+    p 6=($x6   , $y6           , $c6)
+    p 7=($x7   , $y7           , $c7)
+    p 8=($x8   , $y8           , $c8)
+    p 9=($x9   , $y9           , $c9)
+    p10=($x10  , $depth        , $c10)
+   
+
+*   *** mid point in the rhs of the wedge
+    p12=($width, -184           , 2.0)
+
+*   *** base of overriding plate
+    p13=($width, $y5           , 2.0)
+
+*   *** point a few 10s of km below the slab surface,
+*   *** extrapolate from top of slab
+    p14=(0     ,  -45          , 1.5)
+    p15=({ $x10 - 50 }  ,  $depth,      , 3.0)
+    p16=({ $x8 - 50 }   , { $y8 }  ,      , 2.0)
+
+
+*   *** Coast line 
+    p17=($x_coast, 0           , 1.0)
+
+***************************************************
+*   CURVES
+*   All curves are defined as cline1: straight lines (taking
+*   into account the coarseness specified in the points) 
+*   or as curves: combination of previously defined curves.
+*   Some curves appear to be defined redunantly or in an
+*   overlapping manner. That is in part because the need
+*   to define different types of boundary conditions in
+*   the computational part
+***************************************************
+  curves
+
+*   *** Top of model 
+    c  1=cline1(p1,p17)
+    c  2=cline1(p17,p4)
+
+*   *** top of slab
+    c  3=cparam1(p 1,p 5,init=0,end=1)
+    c  4=cparam1(p 5,p 6,init=0,end=1)
+    c  5=cparam1(p 6,p 7,init=0,end=1)
+    c  6=cparam1(p 7,p 8,init=0,end=1)
+    c  7=cparam1(p 8,p 9,init=0,end=1)
+    c  8=cparam1(p 9,p10,init=0,end=1)
+
+*   *** bottom of wedge and full right hand side
+    c  9=cline1(p10,p 3)
+    c 10=cline1(p 3,p12)
+    c 11=cline1(p12,p13)
+    c 12=cline1(p13,p 4)
+
+
+*   *** inflow
+    c 13=cline1(p1,14)
+    c 14=cline1(p14,p2)
+
+*   *** bottom of slab
+    c 15=cline1(p2,p15)
+    c 16=cline2(p15,p10)
+
+*   *** line approx. 40 km below slab surface
+    c 17=cline1(p15,p16)
+    c 18=cline1(p16,p14)
+
+*   *** Moho
+    c 19=cline1(p13,p5)
+
+*   *** Define main curves
+    c100=curves(c1,c2)
+*   *** Seismogenic zone
+    c101=curves(c3)
+*   *** slab-wedge interface
+    c102=curves(c4,c5,c6,c7,c8)
+*   *** inflow at trench
+    c103=curves(c13,c14)
+*   *** bottom of slab
+    c104=curves(c15,c16)
+*   *** outflow of wedge
+    c105=curves(c9,c10)
+*   *** inflow of wedge + overriding plate
+    c106=curves(c10,c11,c12)
+*   *** top of wedge
+    c107=curves(c19)
+   c108 = curves(c10,c11)
+
+*   *** surface of slab
+    c110=curves(c101,c102)
+
+**********************************************
+*   SURFACES
+*   Surfaces are defined with triangle (for wedge
+*   shaped ones) and quadrilateral (for rectangular
+*   pieces). Try general for a denser mesh!
+*
+*   Surface 1 represents the crust
+*   Surface 2 + 3 represent the slab
+*   Surface 4 represents the wedge
+**********************************************
+  surfaces
+*   *** crust
+    s 1 = general3(c101,-c107,c12,-c100)
+*   *** Slab - topmost part
+    s 2 = general3(c101,c102,-c16,c17,c18,-c13)
+*   *** Slab - mantle part
+    s 3 = general3(-c18,-c17,-c15,-c14)
+*   *** wedge
+    s 4 = general3(c102,c9,c10,c11,c107)
+
+*********************************************
+* MESHLINE
+*   Define a curve for computational use.
+*   line element one represents the seismogenic zone.
+*********************************************
+*meshline
+*  lelm1 = (shape=1, c110)
+    
+**********************************************
+* MESHSURF
+*   Define surfaces for the computational part
+*   Surface element 2 represents the crust;
+*   Surface element 3 the slab
+*   Surface element 4 the wedge
+**********************************************
+  meshsurf
+    selm1=(s1)
+    selm2=(s2,s3)
+    selm3=(s4)
+ 
+   #plot
+   renumber(method=2)
+end

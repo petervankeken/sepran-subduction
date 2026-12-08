@@ -1,0 +1,11 @@
+#!/bin/bash
+region=0/1700/0/250
+scale=X7c/-10c
+file=temp"$1".eps
+
+psbasemap -R$region -J$scale -Bf500/f100 -Y5c -K -P > $file
+psxy HS."$1" -W3/255/0/0 -R$region -J$scale -K -O -P >> $file
+psxy temp"$1".dat -W3/0/255/0 -R$region -J$scale -K -O -P >> $file
+echo "showpage" >> $file
+
+ggv $file

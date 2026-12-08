@@ -1,0 +1,43 @@
+#!/bin/bash
+gmtset LABEL_FONT_SIZE 10
+gmtset LABEL_FONT 19
+gmtset ANOT_FONT 19
+gmtset ANOT_FONT_SIZE 10
+gmtset HEADER_FONT 19
+gmtset HEADER_FONT_SIZE 10
+gmtset GRID_PEN 1
+gmtset FRAME_PEN 4
+
+visc=Ol
+name=`head -1 SZ.name`
+file=$1
+
+region=1.5/409.5/-228.5/-12.5
+projection=x0.020c
+projection2=X7c/5c
+
+echo "region = ",$region
+
+
+makecpt -Cpolar -T0/1500/100 -Z > colors.cpt
+                                                                                
+echo "plot steady_Ol"
+xyz2grd $1/T.001 -GT.grd -I3 -R$region -ZBL
+grdimage  T.grd -Ccolors.cpt -E200 -R$region -J$projection -K -P > $file.eps
+#psbasemap -R$region -J$projection -Ba100/a50WSne -K > $file.eps
+gawk '$5>98 {print $1, $2, $3 } ' $1/01_Alaska_Peninsula_slabpaths.001 | psxy -R -J$projection -Ccolors.cpt -Sc0.15 -O -K -P >> $file.eps 
+grdcontour T.grd -L0/1400 -C100 -R$region -J$projection -Ba100f50:"Distance from Trench (km)":/a100f50:"Depth (km)"::."$PWD/$1":WseN -K -O >> $file.eps
+pstext -R$region -J$projection -K -O >> $file.eps <<!
+25 -150 10 0 0 LM $1
+!
+
+echo "plot slab T"
+psbasemap -R0/1500/0/7 -J$projection2 -Bf250:"T (C)":/f2:"P (GPa)":WSne -K -O -Y11c -P >> $file.eps
+
+cat $1/01_Alaska_Peninsula_slabpaths.001 | gawk '{if ( $5 == 100) print $3, $4 }' | tee top.dat | psxy -W1/255/0/0 -R -J$projection2 -K -O -P >> $file.eps
+cat $1/01_Alaska_Peninsula_slabpaths.001 | gawk '{if ( $5 == 107) print $3, $4 }' | tee bot.dat | psxy -W1/255/0/0 -R -J$projection2 -K -O -P >> $file.eps
+
+echo "showpage" >> $file.eps
+
+ps2pdf $file.eps
+xpdf $file.pdf

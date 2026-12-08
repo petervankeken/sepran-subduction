@@ -1,0 +1,33 @@
+June 27 2022
+From ../D80m_Qarbi
+
+Use /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/D80m_Qarbi with line element for potential shear heating
+Need to modify mesh generation from general to triangle in 11, 15, 50
+
+ERROR:
+oceanic overriding plate has correct b.c. but still introduces CC heating. This seems to have been a problem from 2005 on and probably is in the original S10 models.
+Keep this for now to make sure 0619 version can reproduce 0310 version of D80m_Qarbi
+Fix moving forward.
+
+ERROR:
+Age for Kyushu was entered as 53 instead of 27 Ma. Doesn't seem to be a problem elsewhere (yet). Kept for consistency for now
+
+Further minor errors (discovered after D80m_Qarbi was set up): z3 is not always correct. Should be minor. Fixed now.
+
+
+October 27, 2022
+
+Renamed directory D80 and make an attempt at recreating S10 as intended (without the errors). 
+Errors we have introduced and sometimes fixed:
+  1) GDH1 boundary condition error
+  2) continental crust heating seemed always 'on' 
+  3) sometimes depths of mid-crustal layer were off
+  4) some age entries were wrong
+Variations we have made:
+  e.g., D80m - integration to 40 or 60 Myr for all.
+
+Switch to automatic build of cornerflow.in from template (cornerflow_form.in) using script create_from_form. 
+Restore crustal parameters from /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/pre2016/D80m_0705 in file moho.
+Parameter input files built from T2 SZ56 goog spreadsheet.
+
+Difference for steady_Ol are rather small compared to  $W5/subduction/Syracuse/D80m_Qarbi/farbi_0/ except for 44_Kyushu, but that is because the age of the incoming lithosphere was somehow corrupted.

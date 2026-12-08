@@ -1,0 +1,93 @@
+#!/bin/bash
+region=0/999/0/150
+regionQ=-5/200/0/150
+scale=X10c
+file=TQ
+nowin=$PWD
+old=/skye/work/pvankeken/legato/work5/keken/subduction/Syracuse/D80s
+name=`basename $PWD`
+
+psbasemap -J$scale -R$region -K -Ba200:"T (C)":/a20:"z (km)":WSne > $file.eps
+cat steady_Ol_WG_T/slab_xzTQ.000 | awk '{print $3, $2}' | psxy -W3,red -J -R -K -O >> $file.eps
+cat steady_Ol_wetOl_HK03/slab_xzTQ.000 | awk '{print $3, $2}' | psxy -W3,orange -J -R -K -O >> $file.eps
+cat steady_Ol_Qz_T/slab_xzTQ.000 | awk '{print $3, $2}' | psxy -W3,green -J -R -K -O >> $file.eps
+cat steady_Ol_Qz_AtgH/slab_xzTQ.000 | awk '{print $3, $2}' | psxy -W3,blue -J -R -K -O >> $file.eps
+
+psxy -J -R -K -O -W3,- >> $file.eps <<!
+0 0 
+2000 100
+!
+psxy -J -R -K -O -W3,- >> $file.eps <<!
+0 0 
+1000 100
+!
+psxy -J -R -K -O -W3,- >> $file.eps <<!
+0 0 
+500 100
+!
+psxy -J -R -K -O -W1,. >> $file.eps <<!
+0 0 
+600 100
+!
+psxy -J -R -K -O -W1,. >> $file.eps <<!
+0 0 
+700 100
+!
+psxy -J -R -K -O -W1,. >> $file.eps <<!
+0 0 
+800 100
+!
+psxy -J -R -K -O -W1,. >> $file.eps <<!
+0 0 
+900 100
+!
+pstext -J -R -K -O >> $file.eps <<!
+900 45 9 0 0 CM 20
+900 90 9 0 0 CM 10
+500 100 9 0 0 CM 5
+!
+psbasemap -X10c -J -R$regionQ -K -O -Ba50:"Q@-sh@- (mW/m@+2@+)":/a10:"z (km)":SnE >> $file.eps
+cat steady_Ol_WG_T/slab_xzTQ.000 | awk '{print 1e3*$4, $2}' | psxy -W3,red -J -R -K -O >> $file.eps
+cat steady_Ol_wetOl_HK03/slab_xzTQ.000 | awk '{print 1e3*$4, $2}' | psxy -W3,orange -J -R -K -O >> $file.eps
+cat steady_Ol_Qz_T/slab_xzTQ.000 | awk '{print 1e3*$4, $2}' | psxy -W3,green -J -R -K -O >> $file.eps
+cat steady_Ol_Qz_AtgH/slab_xzTQ.000 | awk '{print 1e3*$4, $2}' | psxy -W3,blue -J -R -K -O >> $file.eps
+
+psxy -W3,red -J -R -K -O <<! >> $file.eps
+40 130
+60 130
+!
+psxy -W3,orange -J -R -K -O <<! >> $file.eps
+40 122
+60 122
+!
+psxy -W3,green -J -R -K -O <<! >> $file.eps
+40 114
+60 114
+!
+psxy -W3,blue -J -R -K -O <<! >> $file.eps
+40 108
+60 108
+!
+
+#psxy -Sc0.1 -Wblue -J -R -K -O <<! >> $file.eps
+#20 100
+#25 100
+#30 100
+#35 100
+#40 100
+#!
+pstext -J -R -K -O <<! >> $file.eps
+20 140 9 0 0 LM $name mu'=0.03 
+70 130 9 0 0 LM WG (Sn corrected)
+70 122 9 0 0 LM wetOl_HK03
+70 114 9 0 0 LM Qz (Sn corrected)
+70 108 9 0 0 LM Qz_AtgH
+!
+
+
+
+echo "showpage" >> $file.eps
+ps2pdf $file.eps
+xpdf $file.pdf
+
+

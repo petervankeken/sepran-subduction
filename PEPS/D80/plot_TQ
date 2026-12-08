@@ -1,0 +1,56 @@
+#!/bin/bash
+region=0/999/0/150
+regionQ=-5/200/0/150
+scale=X10c
+file=TQ
+nowin=$PWD
+old=/skye/work/pvankeken/legato/work5/keken/subduction/Syracuse/D80s
+cd ..
+name=`basename $PWD`
+echo $name
+cd $nowin
+psbasemap -J$scale -R$region -K -Ba200:"T (C)":/a20:"z (km)":WSne > $file.eps
+cat slab_xzTQ.000 | awk '{print $3, $2}' | psxy -W3,red -J -R -K -O >> $file.eps
+#ls $old/$name
+cat $old/$name/steady_iso/slabT_z001.dat | awk '{print $1, $2}' | psxy -Sc0.1 -Wblue -J -R -K -O >> $file.eps
+cat slab_xzTQ.isolin | awk '{print $3, $2}' | psxy -W2,blue -J -R -K -O >> $file.eps
+cat slab_xzTQ.isononlin | awk '{print $3, $2}' | psxy -W2 -J -R -K -O >> $file.eps
+psbasemap -X10c -J -R$regionQ -K -O -Ba50:"Q@-sh@- (mW/m@+2@+)":/a10:"z (km)":SnE >> $file.eps
+cat slab_xzTQ.000 | awk '{print 1e3*$4, $2}' | psxy -W3,red -J -R -K -O >> $file.eps
+#cat slab_xzTQ.isolin | awk '{print 1e3*$4, $2}' | psxy -W2,blue -J -R -K -O >> $file.eps
+cat slab_xzTQ.isononlin | awk '{print 1e3*$4, $2}' | psxy -W2 -J -R -K -O >> $file.eps
+
+psxy -W3,red -J -R -K -O <<! >> $file.eps
+20 130
+40 130
+!
+psxy -W2 -J -R -K -O <<! >> $file.eps
+20 120
+40 120
+!
+psxy -W2,blue -J -R -K -O <<! >> $file.eps
+20 110
+40 110
+!
+psxy -Sc0.1 -Wblue -J -R -K -O <<! >> $file.eps
+20 100
+25 100
+30 100
+35 100
+40 100
+!
+pstext -J -R -K -O <<! >> $file.eps
+20 140 9 0 0 LM $name mu'=0.03 Qz
+50 130 9 0 0 LM non-Newtonian
+50 120 9 0 0 LM isovisous with composite shear heating 
+50 110 9 0 0 LM isoviscous
+50 100 9 0 0 LM isoviscous D80s
+!
+
+
+
+echo "showpage" >> $file.eps
+ps2pdf $file.eps
+xpdf $file.pdf
+
+

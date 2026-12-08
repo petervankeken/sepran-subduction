@@ -1,0 +1,20 @@
+#!/bin/bash
+region=0/1000/0/150
+scale=X18c
+file=comp
+in1=$1
+in2=$W5/subduction/Syracuse/D80m/$1
+in2=$W5/subduction/Syracuse/D80m_Qarbi/farbi_0/$1
+psbasemap -J$scale -R$region -K -Ba100/a20WSne > $file.eps
+psxy -J -R -K -O -W1 $in1/steady_iso/slabT_z001.dat >> $file.eps
+psxy -J -R -K -O -Sc0.1  $in2/steady_iso/slabT_z.001 >> $file.eps
+
+psxy -J -R -K -O -W3,red $in1/steady_Ol/slabT_z001.dat >> $file.eps
+psxy -J -R -K -O -Sc0.1 -Wred  $in2/steady_Ol/slabT_z.001 >> $file.eps
+
+#cat $in1/timedep_Ol/47_C_Honshu_slabpaths.010 | awk '$5==98 {print $3, -$2}' | psxy -J -R -K -O -W3 >> $file.eps
+psxy -J -R -K -O -W3,orange  $in1/timedep_Ol/slabT_z040.dat >> $file.eps
+#psxy -J -R -K -O -Sc0.1  -Worange $in2/timedep_Ol/slabT_z.003 >> $file.eps
+echo "showpage" >> $file.eps
+ps2pdf $file.eps
+xpdf $file.pdf

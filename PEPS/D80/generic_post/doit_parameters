@@ -1,0 +1,59 @@
+#!/bin/bash
+###### 
+#Prepare input files
+grep '1: slab_velocity_dim' cornerflow_steady.in > slab_data
+grep age_at_trench cornerflow_steady.in >> slab_data
+grep Dsed_at_trench cornerflow_steady.in >> slab_data
+grep Dsed_at_wedge cornerflow_steady.in >> slab_data
+grep type_at_trench cornerflow_steady.in >> slab_data
+grep type_at_overriding_plate cornerflow_steady.in >> slab_data
+
+head -1 slab_data > velocity
+line=`sed -e '1,1s/    1: slab_velocity_dim=//' velocity`
+slab_velocity=`echo $line | awk '{print $1}'`
+
+tail -6 slab_data | head -1 > age_at_trench
+line=`sed -e 's/   22: age_at_trench =//' age_at_trench`
+age_at_trench=`echo $line | awk '{print $1}'`
+
+tail -5 slab_data | head -1 > Dsed_at_trench
+line=`sed -e 's/   32: Dsed_at_trench = //' Dsed_at_trench`
+Dsed_at_trench=`echo $line | awk '{print $1}'`
+
+tail -4 slab_data | head -1 > Dsed_at_wedge
+#echo 'Dsed_at_wedge'
+#cat Dsed_at_wedge
+line=`sed -e 's/  33: Dsed_at_wedge =//' Dsed_at_wedge`
+#echo $line
+Dsed_at_wedge=`echo $line | awk '{print $1}'`
+#echo
+
+tail -3 slab_data | head -1 > type_at_trench
+line=`sed -e 's/  14: type_at_trench=//' type_at_trench`
+type_at_trench=`echo $line | awk '{print $1}'`
+
+tail -2 slab_data | head -1 > age_of_overriding_plate
+line=`sed -e 's/   23: age_of_overriding_plate = //' age_of_overriding_plate`
+age_of_overriding_plate=`echo $line | awk '{print $1}'`
+
+tail -1 slab_data > type_at_overriding_plate
+line=`sed -e 's/   15: type_at_overriding_plate=//' type_at_overriding_plate`
+#echo $line
+type_at_overriding_plate=`echo $line | awk '{print $1}'`
+
+#echo "type_at_overriding_plate = $type_at_overriding_plate"
+#echo "type_at_trench = $type_at_trench"
+
+GDH1=N
+if [ $type_at_trench == 3 ] ; then
+   GDH1=Y
+fi
+
+echo -n `head -1 SZ.name`
+echo -n " , "
+if [ $type_at_overriding_plate == 2 ] ; then
+   echo $slab_velocity ,  $age_at_trench , $Dsed_at_trench , $Dsed_at_wedge , $GDH1 , $type_at_overriding_plate , $age_of_overriding_plate
+else
+   echo $slab_velocity , $age_at_trench , $Dsed_at_trench , $Dsed_at_wedge , $GDH1
+fi
+#cat slab_data

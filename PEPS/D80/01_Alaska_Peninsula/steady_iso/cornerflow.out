@@ -1,0 +1,234 @@
+           *****************************************
+           *                                       *
+           *               SEPRAN                  *
+           *        finite element package         *
+           *           version 1303                *
+           *                                       *
+           *        copyright (c) 1982-2013        *
+           *        Ingenieursbureau SEPRA         *
+           *        Park Nabij 3                   *
+           *        2491 EG Den Haag               *
+           *        The Netherlands                *
+           *                                       *
+           *****************************************
+
+ ************************************
+ *   CORNERFLOW.IN
+ *
+ *   Sepran computational application
+ *   for modeling of thermal structure
+ *   of subduction zones.
+ *   Steady state and time-dependent models.
+ *   PvK 020808
+ *
+ ************************************
+  
+ ************************************
+ * CONSTANTS
+ ************************************
+ constants
+   reals
+     1: slab_velocity_dim= 59  # mm/yr
+     2: eps=0d0      # penalty function parameter
+     3: rho=1         # reference density
+     4: eta=1         # reference viscosity
+     5: T_mantle=1421.5 # mantle temperature
+     6: eps_loop=1d-4 # Convergence criterion for main loop
+     7: shear_heating= 0  # 11.26 = non-dimensional value for 0.029 W/m^2
+     8: shear_gradient=0
+     9: sub_epsloop = 0.05   # convergence criterion for velocity sub loop
+    10: vgrad_length = 2.5
+    11: dummy = 0
+    12: xc =  110
+    13: yc =  -50
+    14: xfull = 178
+    15: yfull =  -80
+    16: vreduction = 0.05
+    17: resolution_min = 1.0   # nondim minimum resolution
+    18: velocity_max_dim = $slab_velocity_dim   # nondim maximum velocity
+    19: velocity_scale = 0.5233 # 1 cm/yr is velocity_scale nondim
+    20: time_scale = 19.11     # 1 Myr is time_scale nondim
+    21: cfl_fac = 2
+    22: age_at_trench = 52.2 # age of incoming lithosphere
+    23: age_of_overriding_plate = 20 # only used when type_of_overriding_plate=2
+    24: crustal_layers = 2 # use 2 for upper/middle and 3 for upper/middle/lower crust
+    25: z2 = 15 # depth of upper crust
+    26: z3 = 35 # depth of middle crust
+    27: z4 = 40 # depth of lower crust (ignored if crustal_layers=2)
+    28: H1 = 0.5253 # heat production in upper crust (0.5253 is equivalent to 1.31e-6 W/m^3)
+    29: H2 = 0.110  # heat production in middle crust
+    30: H3 = 0    # heat production in lower crust (ignored if crustal_layers=2)
+    31: surface_heatflow = 26 # heatflow out of crust - 65 mW/m^2 corresponds to 26.
+    32: Dsed_at_trench = 0.8  # thickness of sediment at the incoming plate
+    33: Dsed_at_wedge = 0.4 # final thickness of sediment after subduction erosion
+    34: y_erosion_complete = 15 # depth at which erosion is complete
+    35: slab_velocity = { $slab_velocity_dim * 0.1 * $velocity_scale }  # convert to non-dimensional
+    36: velocity_max = $slab_velocity
+   integers
+     1: veloc=1       # velocity vector
+     2: temp=2        # temperature vector
+     3: veloc_old=4   # old velocity vector
+     4: temp_old=5    # old temperature vector
+     5: dtdx=6        # dT/dx vector
+     6: L1=3          # Use L1 norm
+     7: upwinding=3   # upwinding
+     9: maxiter=200     # maximum number of iterations
+    10: secsqrt=7      # sqrt(secsqrt) vector
+    11: log_viscosity=12   # log viscosity vector
+    12: max_subiter=20 # maximum number of subloop iterations
+    13: steady_state=1 # 0=time-dependent; 1=steady-state
+    14: type_at_trench=3 # oceanic T profile: 2=error function profile 3=GDH1
+    15: type_of_overriding_plate=1 # 1=continental geotherm; 2=oceanic lithosphere
+    16: my_typv = 0 #  use 0 for isoviscous, 4 for non-Newtonian
+    17: viscosity = 8
+    18: temp2=5
+   variables
+     1: vel_dif       # difference of velocity/temperature between iterations
+     2: temp_dif
+     3: vel_max       # maximum of velocity/temperature
+     4: temp_max
+     5: tnow = 0
+     6: dtmain = 1
+     7: tnext = 1
+     8: tend = 764.4 # 1 Myr = 19.11 with k=3, rho=3300, cp=1250
+     9: toutputstep = 19.11  # every 1 Myr
+    10: tsurface_heatflow=0 # surface heatflow
+    11: vrms = 0           # rms velocity
+    12: itypv = 0           # type of viscosity  - should be 0 at initialization
+    13: tnextoutput = 19.11
+    14: do_output = 1
+    15: ioutputstep = 0
+    16: p0 = 0
+    17: outflow_depth=-235
+   vector_names
+     1: nVELOCITY
+     2: nTEMPERATURE
+     3: nVELOCITY2
+     4: nV_old
+     5: nT_old
+     6: ndT_dx
+     7: nSECSQRT
+     8: nviscosity
+ end
+  
+ ****************************
+ *  START
+ ***************************
+ start
+ *  *** Choose renumbering for better performance
+    name_back='sepranback'
+    database=new
+    renumber best profile
+ end
+
+
+List of integer constants
+
+ Seq.    name                                 value
+  1:     VELOC                                     1
+  2:     TEMP                                      2
+  3:     VELOC_OLD                                 4
+  4:     TEMP_OLD                                  5
+  5:     DTDX                                      6
+  6:     L1                                        3
+  7:     UPWINDING                                 3
+  8:                                               0
+  9:     MAXITER                                 200
+ 10:     SECSQRT                                   7
+ 11:     LOG_VISCOSITY                            12
+ 12:     MAX_SUBITER                              20
+ 13:     STEADY_STATE                              1
+ 14:     TYPE_AT_TRENCH                            3
+ 15:     TYPE_OF_OVERRIDING_PLATE                  1
+ 16:     MY_TYPV                                   0
+ 17:     VISCOSITY                                 8
+ 18:     TEMP2                                     5
+
+
+List of real constants
+
+ Seq.    name                                 value
+  1:     SLAB_VELOCITY_DIM                    5.90000E+01
+  2:     EPS                                  0.00000E+00
+  3:     RHO                                  1.00000E+00
+  4:     ETA                                  1.00000E+00
+  5:     T_MANTLE                             1.42150E+03
+  6:     EPS_LOOP                             1.00000E-04
+  7:     SHEAR_HEATING                        0.00000E+00
+  8:     SHEAR_GRADIENT                       0.00000E+00
+  9:     SUB_EPSLOOP                          5.00000E-02
+ 10:     VGRAD_LENGTH                         2.50000E+00
+ 11:     DUMMY                                0.00000E+00
+ 12:     XC                                   1.10000E+02
+ 13:     YC                                  -5.00000E+01
+ 14:     XFULL                                1.78000E+02
+ 15:     YFULL                               -8.00000E+01
+ 16:     VREDUCTION                           5.00000E-02
+ 17:     RESOLUTION_MIN                       1.00000E+00
+ 18:     VELOCITY_MAX_DIM                     5.90000E+01
+ 19:     VELOCITY_SCALE                       5.23300E-01
+ 20:     TIME_SCALE                           1.91100E+01
+ 21:     CFL_FAC                              2.00000E+00
+ 22:     AGE_AT_TRENCH                        5.22000E+01
+ 23:     AGE_OF_OVERRIDING_PLATE              2.00000E+01
+ 24:     CRUSTAL_LAYERS                       2.00000E+00
+ 25:     Z2                                   1.50000E+01
+ 26:     Z3                                   3.50000E+01
+ 27:     Z4                                   4.00000E+01
+ 28:     H1                                   5.25300E-01
+ 29:     H2                                   1.10000E-01
+ 30:     H3                                   0.00000E+00
+ 31:     SURFACE_HEATFLOW                     2.60000E+01
+ 32:     DSED_AT_TRENCH                       8.00000E-01
+ 33:     DSED_AT_WEDGE                        4.00000E-01
+ 34:     Y_EROSION_COMPLETE                   1.50000E+01
+ 35:     SLAB_VELOCITY                        3.08747E+00
+ 36:     VELOCITY_MAX                         3.08747E+00
+
+
+List of variables
+
+ Seq.    name                                 value
+  1:     VEL_DIF                              0.00000E+00
+  2:     TEMP_DIF                             0.00000E+00
+  3:     VEL_MAX                              0.00000E+00
+  4:     TEMP_MAX                             0.00000E+00
+  5:     TNOW                                 0.00000E+00
+  6:     DTMAIN                               1.00000E+00
+  7:     TNEXT                                1.00000E+00
+  8:     TEND                                 7.64400E+02
+  9:     TOUTPUTSTEP                          1.91100E+01
+ 10:     TSURFACE_HEATFLOW                    0.00000E+00
+ 11:     VRMS                                 0.00000E+00
+ 12:     ITYPV                                0.00000E+00
+ 13:     TNEXTOUTPUT                          1.91100E+01
+ 14:     DO_OUTPUT                            1.00000E+00
+ 15:     IOUTPUTSTEP                          0.00000E+00
+ 16:     P0                                   0.00000E+00
+ 17:     OUTFLOW_DEPTH                       -2.35000E+02
+
+
+List of vector names
+
+ Seq.     name
+  1:     nVELOCITY
+  2:     nTEMPERATURE
+  3:     nVELOCITY2
+  4:     nV_old
+  5:     nT_old
+  6:     ndT_dx
+  7:     nSECSQRT
+  8:     nviscosity
+
+
+
+  
+ *************************************************************
+ *  PROBLEM
+ *  Problem specification (type of differential equation,
+ *  boundary conditions) for velocity and temperature problem
+ *************************************************************
+ problem $veloc # wedge
+ File meshoutput                                         does not exist
+
+ execution terminated

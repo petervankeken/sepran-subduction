@@ -1,0 +1,14 @@
+      age_d=365.24*24.*3600.*age*1e6
+      akappa=3.3d0/(3300d0*1250d0)
+c
+      denom=2.*dsqrt(akappa*age_d)/1000.
+c
+c Note: The bottom of the ocean is assumed to be at 5km depth.
+c       Also: Depth is counted negative => minus sign.
+c
+      depth = -(y-depth_ocean_floor)
+      y_red=depth/denom
+                                                                                
+c
+      Tmod_for_young_lithosphere=Tmantle*rerf(y_red)
+

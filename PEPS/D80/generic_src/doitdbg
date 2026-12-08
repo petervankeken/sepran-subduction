@@ -1,0 +1,17 @@
+#!/bin/bash
+rm  ../cornerflow cornerflow
+rm *.o
+ccompile rasout.c
+for file in *mod.f90
+do
+  compile $file
+done
+for file in *.f90 *.f 
+do
+  compiledbg $file
+  if [ $? -ne 0 ]; then
+     echo 'compile failed on : ',$file
+     exit 1
+  fi
+done
+seplinkdbg cornerflow && cp cornerflow ..
