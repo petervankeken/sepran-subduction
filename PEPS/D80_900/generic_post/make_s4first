@@ -1,0 +1,118 @@
+cat sepmesh_l1first.in | sed -e '/meshline/d' | sed -e '/lelm1 = (shape=1, c101)/d' | sed -e 's/selm2=(s1)/selm1=(s4)/' | sed -e 's/selm3=(s2,s3)/selm2=(s2,s3)/' | sed -e 's/selm4=(s4)/selm3=(s1)/' > sepmesh_S4first.in
+cp sepmesh_S4first.in sepmesh.in
+
+cat cornerflow_steady_l1first.in | sed -e '413 {
+a\
+derivatives, seq_deriv=5,problem=$temp
+a\
+    type_output=special,ivec=1
+a\
+    icheld=1   # Calculate dP/dx
+a\
+    degree_of_freedom=1
+a\
+    ix=1
+a\
+    seq_input_vector=$pressure
+a\
+    skip_element_groups=(2,3) # exclude elements without pressure
+a\
+end 
+a\
+derivatives, seq_deriv=6, problem=$temp
+a\
+    type_output=special,ivec=1
+a\
+    icheld=1   # Calculate dP/dy
+a\
+    degree_of_freedom=1
+a\
+    ix=2
+a\
+    seq_input_vector=$pressure
+a\
+    skip_element_groups=(2,3) # exclude elements without pressure
+a\
+end
+} ' > xx
+
+
+cp xx yy
+cat yy | sed -e 's/elgrp1=0/elgrp1=903/' | sed -e '/elgrp4=903/d' | sed -e 's/elgrp1=802/elgrp1=800/' | sed -e '/elgrp4=800/d' | sed -e 's/elgrp4(nparm=20)/elgrp1(nparm=20)/' | sed -e '/elgrp1(nparm=1)/d' | sed -e '/coef1=\$shear_heating/d'   > xx
+
+cp xx yy
+cat yy | sed -e '/   15: ioutputstep = 0/ {
+a\
+   16: p0 = 0
+} ' > xx
+
+
+cp xx yy
+cat yy | sed -e '/derivatives, seq_coef=$veloc,seq_deriv=$veloc,problem=$veloc,vector=$secsqrt/{
+a\
+   create_vector, sequence_number=3, vector=$pressure
+a\
+   derivatives, seq_deriv=5, vector=$dpdx
+a\
+   derivatives, seq_deriv=6, vector=$dpdy
+}' > xx
+
+
+
+cp xx yy
+cat yy | sed -e '/16: my_typv = 4/{
+a\
+   17: pressure = 7
+a\
+   18: dpdx = 8
+a\
+   19: dpdy = 9
+a\
+   20: viscosity = 10
+}' > xx
+
+
+cp xx yy
+cat yy | sed -e '/ old_vector=1,seq_vector=V$temp,V$secsqrt,surfaces(s4)/{
+a\
+end
+a\
+create vector, problem=$temp, sequence_number=3
+a\
+   type=solution vector
+a\
+   old_vector=2,seq_vector=V$veloc,surfaces(s4)
+} ' > xx
+
+cp xx yy
+cat yy | sed -e '/   create_vector, sequence_number=3, vector=$pressure/{
+i\
+    create_vector, sequence_number=2, vector=$viscosity
+} ' > xx
+
+cp xx yy
+cat yy | sed -e '/\$log_viscosity/d' > xx
+
+cp xx yy
+cat yy | sed -e 's/LOG_VISCOSITY/pressure/' | sed -e '/ 7: pressure/{
+a\
+    8: dpdx
+a\
+    9: dpdy
+a\
+   10: viscosity
+} ' > xx
+
+
+#cp xx yy
+#cat yy | sed -e '/create_vector, sequence_number=2, vector=$viscosity/{
+#a\
+#   create_vector, sequence_number=3, vector=$pressure
+#a\
+#   derivatives, seq_deriv=5, vector=$dpdx
+#a\
+#   derivatives, seq_deriv=6, vector=$dpdy
+#}' > xx
+
+cp xx cornerflow_steady_S4first.in
+cp xx cornerflow_steady.in

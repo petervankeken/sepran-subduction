@@ -1,0 +1,40 @@
+
+gmt gmtset FONT_LABEL 14p,Helvetica,black
+gmt gmtset FONT_ANNOT_PRIMARY 14p,Helvetica,black
+gmt gmtset FONT_HEADING 19,Helvetica,black
+gmt gmtset MAP_GRID_PEN_PRIMARY 1
+gmt gmtset MAP_FRAME_PEN 2
+
+visc=Ol
+name=`head -1 SZ.name`
+file="$name"_iso
+
+region=$1
+projection=x0.020c
+projection2=X7c/5c
+
+echo "region = ",$region
+echo "plot_depth = ",$plot_depth
+
+
+gmt makecpt -Cpolar -T0/1500/100 -Z > colors.cpt
+                                                                                
+echo "plot steady_iso"
+gmt xyz2grd steady_iso/T.001 -GT.grd -I3 -R$region -ZBL
+gmt grdimage  T.grd -Ccolors.cpt -E200 -R$region -J$projection -K -P > $file.eps
+awk '{print $1, $2, $3 } ' steady_iso/"$name"_slabpaths.001 | gmt psxy -R -J$projection -Ccolors.cpt -Sc0.15 -O -K -P >> $file.eps 
+gmt grdcontour T.grd -L0/1400 -C100 -R$region -J$projection -Ba100f50:"Distance from Trench (km)":/a100f50:"Depth (km)"::."$PWD":WseN -K -O >> $file.eps
+gmt pstext -R$region -J$projection -K -O >> $file.eps <<!
+25 -150 10 0 0 LM steady_iso
+!
+
+echo "plot slab T"
+gmt psbasemap -R0/1500/0/7 -J$projection2 -Ba250:"T (C)":/a2:"P (GPa)":WSne -K -O -Y11c -P >> $file.eps
+
+cat steady_iso/"$name"_slabpaths.001 | awk '{if ( $5 == 100) print $3, $4 }' | gmt psxy -W1,red -R -J$projection2 -K -O -P >> $file.eps
+cat steady_iso/"$name"_slabpaths.001 | awk '{if ( $5 == 107) print $3, $4 }' | gmt psxy -W1,red -R -J$projection2 -K -O -P >> $file.eps
+
+echo "showpage" >> $file.eps
+
+ps2pdf $file.eps
+#kpdf $file.pdf

@@ -1,0 +1,2 @@
+sed -e '/    c107=curves(c19)/a\
+   c108 = curves(c10,c11)'

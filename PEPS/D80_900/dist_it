@@ -1,0 +1,16 @@
+#!/bin/bash
+model=D80GW_Qz_mup0.1
+mkdir -p ~/$model
+cp -r generic_src generic_post ~/$model
+rm ~/$model/generic_src/*.o
+mkdir -p ~/$model/steady_Ol
+mkdir -p summary
+for dir in `ls -d 01_* 07_* 48_* 59_*`
+do 
+  mkdir -p ~/$model/steady_Ol/$dir
+  cp $dir/steady_Ol/*slabpath*01 ~/$model/steady_Ol/$dir
+  cp $dir/steady_Ol/*3x3*01 ~/$model/steady_Ol/$dir
+  cp $dir/viscositylaw.nml ~/$model/steady_Ol/$dir
+  cp $dir/cornerflow_steady.in ~/$model/steady_Ol/$dir
+  cp $dir/steady_Ol/*slabpath*01 summary
+done

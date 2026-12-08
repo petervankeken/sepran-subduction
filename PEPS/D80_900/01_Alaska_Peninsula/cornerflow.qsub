@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N 01_Alaska_Peninsula
+#PBS -q default
+#PBS -S /bin/bash
+#PBS -r n
+#PBS -l nodes=1:ppn=1,walltime=2400:00:00
+#PBS -d .
+#PBS -V
+module purge
+module load netcdf/4.9.2-gnu15 petsc/3.25.5/own_openmpi/gnu15-large sepran/1020/gnu15/own_openmpi/petsc3.25.5_O3-large
+cp cornerflow.in cornerflow_steady.in
+../generic_post/doit_iso_s
+../generic_post/doit_Ol_s
+../generic_post/doit_Ol_td
