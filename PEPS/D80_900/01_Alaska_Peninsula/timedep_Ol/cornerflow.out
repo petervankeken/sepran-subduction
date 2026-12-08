@@ -3023,3 +3023,558 @@ resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
 Tnow =   191.75 (   10.03 Myr);   Time step is     0.65 (  0.0339 Myr)
  time =    191.74778
  in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   192.40 (   10.07 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    192.39556
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   193.04 (   10.10 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    193.04334
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   193.69 (   10.14 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    193.69112
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   194.34 (   10.17 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    194.33890
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   194.99 (   10.20 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    194.98668
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   195.63 (   10.24 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    195.63446
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   196.28 (   10.27 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    196.28224
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   196.93 (   10.31 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    196.93002
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   197.58 (   10.34 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    197.57780
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   198.23 (   10.37 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    198.22558
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   198.87 (   10.41 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    198.87335
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   199.52 (   10.44 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    199.52113
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   200.17 (   10.47 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    200.16891
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   200.82 (   10.51 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    200.81669
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   201.46 (   10.54 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    201.46447
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   202.11 (   10.58 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    202.11225
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   202.76 (   10.61 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    202.76003
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   203.41 (   10.64 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    203.40781
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   204.06 (   10.68 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    204.05559
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   204.70 (   10.71 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    204.70337
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   205.35 (   10.75 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    205.35115
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   206.00 (   10.78 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    205.99893
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   206.65 (   10.81 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    206.64671
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   207.29 (   10.85 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    207.29449
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   207.94 (   10.88 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    207.94227
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   208.59 (   10.92 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    208.59005
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   209.24 (   10.95 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    209.23783
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   209.89 (   10.98 Myr);   Time step is     0.32 (  0.0170 Myr)
+ time =    209.88561
+ in userout
+ output isol to file with basename T_011
+ output isol to file with basename UV_011
+  intcoor0:            0           0          36
+  intcoor2:            0           0          37
+ intcoor3:            0           0          38
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   210.21 (   11.00 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    210.21000
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   210.86 (   11.03 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    210.85778
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   211.51 (   11.07 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    211.50556
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   212.15 (   11.10 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    212.15334
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   212.80 (   11.14 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    212.80112
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   213.45 (   11.17 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    213.44890
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   214.10 (   11.20 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    214.09668
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   214.74 (   11.24 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    214.74446
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   215.39 (   11.27 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    215.39224
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   216.04 (   11.31 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    216.04002
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   216.69 (   11.34 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    216.68780
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   217.34 (   11.37 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    217.33558
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   217.98 (   11.41 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    217.98335
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   218.63 (   11.44 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    218.63113
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   219.28 (   11.47 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    219.27891
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   219.93 (   11.51 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    219.92669
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   220.57 (   11.54 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    220.57447
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   221.22 (   11.58 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    221.22225
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   221.87 (   11.61 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    221.87003
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   222.52 (   11.64 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    222.51781
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   223.17 (   11.68 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    223.16559
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   223.81 (   11.71 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    223.81337
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   224.46 (   11.75 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    224.46115
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   225.11 (   11.78 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    225.10893
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   225.76 (   11.81 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    225.75671
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   226.40 (   11.85 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    226.40449
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   227.05 (   11.88 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    227.05227
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   227.70 (   11.92 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    227.70005
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   228.35 (   11.95 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    228.34783
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   229.00 (   11.98 Myr);   Time step is     0.32 (  0.0170 Myr)
+ time =    228.99561
+ in userout
+ output isol to file with basename T_012
+ output isol to file with basename UV_012
+  intcoor0:            0           0          39
+  intcoor2:            0           0          40
+ intcoor3:            0           0          41
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   229.32 (   12.00 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    229.32000
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   229.97 (   12.03 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    229.96778
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   230.62 (   12.07 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    230.61556
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   231.26 (   12.10 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    231.26334
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   231.91 (   12.14 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    231.91112
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   232.56 (   12.17 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    232.55890
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   233.21 (   12.20 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    233.20668
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   233.85 (   12.24 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    233.85446
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   234.50 (   12.27 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    234.50224
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   235.15 (   12.31 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    235.15002
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   235.80 (   12.34 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    235.79780
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   236.45 (   12.37 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    236.44558
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   237.09 (   12.41 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    237.09335
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   237.74 (   12.44 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    237.74113
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   238.39 (   12.47 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    238.38891
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   239.04 (   12.51 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    239.03669
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   239.68 (   12.54 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    239.68447
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   240.33 (   12.58 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    240.33225
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   240.98 (   12.61 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    240.98003
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   241.63 (   12.64 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    241.62781
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   242.28 (   12.68 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    242.27559
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   242.92 (   12.71 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    242.92337
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   243.57 (   12.75 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    243.57115
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   244.22 (   12.78 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    244.21893
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   244.87 (   12.81 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    244.86671
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   245.51 (   12.85 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    245.51449
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   246.16 (   12.88 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    246.16227
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   246.81 (   12.92 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    246.81005
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   247.46 (   12.95 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    247.45783
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   248.11 (   12.98 Myr);   Time step is     0.32 (  0.0170 Myr)
+ time =    248.10561
+ in userout
+ output isol to file with basename T_013
+ output isol to file with basename UV_013
+  intcoor0:            0           0          42
+  intcoor2:            0           0          43
+ intcoor3:            0           0          44
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   248.43 (   13.00 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    248.43000
+ in userout
+ PvK: time-dependent computation
+ in userout
+resolution_min =   1.00  velocity_max =   3.09 ( 59.00 mm/yr)
+Tnow =   249.08 (   13.03 Myr);   Time step is     0.65 (  0.0339 Myr)
+ time =    249.07778
+ in userout
