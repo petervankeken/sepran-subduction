@@ -1,0 +1,10 @@
+for dir in `ls -d [0-6][0-9]_*`
+do
+   cd $dir
+   cp sepmesh.in sepmesh_lin.in
+   sed -i 's/general3/general4/' sepmesh.in
+   sed -i 's/cline1/cline2/' sepmesh.in
+   sed -i 's/cparam1/cparam2/' sepmesh.in
+   sed -i 's/unit=1/unit=2/' sepmesh.in
+   cd ..
+done

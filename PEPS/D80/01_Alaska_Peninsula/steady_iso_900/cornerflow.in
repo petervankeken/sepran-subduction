@@ -123,7 +123,6 @@ problem $veloc # wedge
 *    *** are set below. (Make sure to treat the pressure b.c. correctly!)
      degfd1,degfd2=curves0(c102)
      degfd1,degfd2=curves200(c107)
-  reorder levels (1,2),3
 
 problem $temp
   types
