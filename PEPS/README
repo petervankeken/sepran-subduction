@@ -1,0 +1,10 @@
+reproduction of PEPS D80 and D80new using 1020.
+
+Originals in:
+$W1/subduction/sepran-subduction/Syracuse/0310/D80_cfl1
+                                               D80sterf_dynslab900_cfl1
+Dynamic slab, penalty function methods, decoupling points gridded in
+
+
+
+
