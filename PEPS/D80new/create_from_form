@@ -63,7 +63,7 @@ do
     sed -i "s/VARZ3/$z3/" $file/cornerflow.in
     sed -i "s/VARZ4/$z4/" $file/cornerflow.in
     sed -i "s/VARTEND/$tend/" $file/cornerflow.in
-    sed -i "s/VARDTOUT/19.11/" $file/cornerflow.in
+    sed -i "s/VARTOUTP/19.11/" $file/cornerflow.in
     sed -i "s/VARTYPEOVERRIDINGPLATE/$type_of_overriding_plate/" $file/cornerflow.in
     sed -i "s/VARAGEOVERRIDINGPLATE/$age_overriding_plate/" $file/cornerflow.in
 done < age_time_moho

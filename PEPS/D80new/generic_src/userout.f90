@@ -52,7 +52,7 @@ save map0,map2,map3
 save first,SZ_number,SZ_name,nSZchar
 data first /.true./
 
-write(6,*) 'in userout'
+!write(6,*) 'in userout'
 if (isequence==911) then
    write(6,*) 'useroutput calls 911'
    call instop
@@ -180,9 +180,9 @@ else if (isequence.eq.1) then
          iinmap0(1)=2
          iinmap2(1)=2
          iinmap3(1)=2
-         iinmap0(2)=1
-         iinmap2(2)=1
-         iinmap3(2)=1
+!        iinmap0(2)=1
+!        iinmap2(2)=1
+!        iinmap3(2)=1
          tnow = scalars(5)
          call system("mkdir -p data")
          write(99,*) 'start at time tnow = ',tnow
@@ -646,7 +646,7 @@ else if (isequence.eq.1) then
   !write(6,*) ' intcoor0: ',iinmap0(1:2)
   !write(6,*) 'coor: ',coor(1,3),coor(2,3)
   call intcoor(kmesh,kprob,isol(2),solint,coor,1,ncoor,2,iinmap0,map0)         
-  iinmap0(2)=2
+! iinmap0(2)=2
   !write(6,*) 'coor: ',coor(1,3),coor(2,3),solint(3)
   !call instop
  
@@ -722,7 +722,7 @@ else if (isequence.eq.1) then
     ncoor=ip
     !write(6,*) ' intcoor2: ',iinmap2(1:2)
     call intcoor(kmesh,kprob,isol(2),solint,coor,1,ncoor,2,iinmap2,map2)         
-    iinmap2(2)=2
+!   iinmap2(2)=2
     write(fname,'(''T.'',i3.3)') ioutputstep
     open(9,file=fname)
     do ip=1,ncoor
@@ -738,7 +738,7 @@ else if (isequence.eq.1) then
     !write(6,*) 'intcoor3: ',iinmap3(1:2)
     !write(6,*) nint(xlmax),coor(1,1),coor(2,1)
     call intcoor(kmesh,kprob,isol(2),solint,coor,1,nint(xlmax),2,iinmap3,map3)
-    iinmap3(2)=2
+!   iinmap3(2)=2
     write(fname,'(''T240.'',i3.3)') ioutputstep
     open(9,file=fname)
     do ip=1,nint(xlmax)

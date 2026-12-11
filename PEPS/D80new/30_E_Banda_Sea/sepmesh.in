@@ -69,7 +69,7 @@ constants
     1: n_along_slab = 9
 end
 mesh2d
-  coarse(unit=1)
+  coarse(unit=2)
 * ** Increase the coarseness if you want an overall reduction
 * ** of the number of elements
 
@@ -119,7 +119,7 @@ mesh2d
 
 ***************************************************
 *   CURVES
-*   All curves are defined as cline1: straight lines (taking
+*   All curves are defined as cline2: straight lines (taking
 *   into account the coarseness specified in the points) 
 *   or as curves: combination of previously defined curves.
 *   Some curves appear to be defined redunantly or in an
@@ -130,46 +130,46 @@ mesh2d
   curves
 
 *   *** Top of model 
-    c  1=cline1(p1,p27)
-    c  2=cline1(p27,p4)
+    c  1=cline2(p1,p27)
+    c  2=cline2(p27,p4)
 
 *   *** top of slab
-    c  3=cparam1(p 1,p 5,init=0,end=1)
-    c  4=cparam1(p 5,p 6,init=0,end=1)
-    c  5=cparam1(p 6,p 7,init=0,end=1)
-    c  6=cparam1(p 7,p 8,init=0,end=1)
-    c  7=cparam1(p 8,p 9,init=0,end=1)
-    c  8=cparam1(p 9,p10,init=0,end=1)
-    c  9=cparam1(p10,p11,init=0,end=1)
-    c 10=cparam1(p11,p12,init=0,end=1)
+    c  3=cparam2(p 1,p 5,init=0,end=1)
+    c  4=cparam2(p 5,p 6,init=0,end=1)
+    c  5=cparam2(p 6,p 7,init=0,end=1)
+    c  6=cparam2(p 7,p 8,init=0,end=1)
+    c  7=cparam2(p 8,p 9,init=0,end=1)
+    c  8=cparam2(p 9,p10,init=0,end=1)
+    c  9=cparam2(p10,p11,init=0,end=1)
+    c 10=cparam2(p11,p12,init=0,end=1)
 
 *   *** bottom of wedge and full right hand side
-    c109=cline1(p12,p 3)
-    c110=cline1(p 3,p22)
-    c111=cline1(p22,p23)
+    c109=cline2(p12,p 3)
+    c110=cline2(p 3,p22)
+    c111=cline2(p22,p23)
 
 
 *   *** inflow
-    c113=cline1(p1,p24)
-    c114=cline1(p24,p2)
+    c113=cline2(p1,p24)
+    c114=cline2(p24,p2)
 
 *   *** bottom of slab
-    c115=cline1(p2,p25)
-    c116=cline1(p25,p12)
+    c115=cline2(p2,p25)
+    c116=cline2(p25,p12)
 
 *   *** line approx. 40 km below slab surface
-    c117=cline1(p25,p26)
-    c118=cline1(p26,p24)
+    c117=cline2(p25,p26)
+    c118=cline2(p26,p24)
 
 *   *** Moho
-    c119=cline1(p23,p6)
+    c119=cline2(p23,p6)
 
 *   *** UC/LC at rhds
-    c120=cline1(p28,p5)
+    c120=cline2(p28,p5)
 
 *   *** split up rhsd crust
-    c121=cline1(p23,p28)
-    c122=cline1(p28,p4)
+    c121=cline2(p23,p28)
+    c122=cline2(p28,p4)
 
 *   *** Define main curves
     c200=curves(c1,c2)
@@ -206,15 +206,15 @@ mesh2d
 **********************************************
   surfaces
 *   *** lower crust
-    s 1 = triangle3(c4,-c207,c121,c120)
+    s 1 = triangle4(c4,-c207,c121,c120)
 *   *** wedge
-    s 2 = triangle3(c202,c109,c110,c111,c207)
+    s 2 = triangle4(c202,c109,c110,c111,c207)
 *   *** upper crust
-    s 3 = triangle3(c3,-c120,c122,-c200)
+    s 3 = triangle4(c3,-c120,c122,-c200)
 *   *** Slab - topmost part
-    s 4 = triangle3(c201,c202,-c116,c117,c118,-c113)
+    s 4 = triangle4(c201,c202,-c116,c117,c118,-c113)
 *   *** Slab - mantle part
-    s 5 = triangle3(-c118,-c117,-c115,-c114)
+    s 5 = triangle4(-c118,-c117,-c115,-c114)
 
 *********************************************
 * MESHLINE

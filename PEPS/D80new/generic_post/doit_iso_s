@@ -6,7 +6,7 @@ pwd
 mkdir -p steady_iso
 cp viscositylaw.nml steady_iso/
 sed -e 's/my_typv = 4/my_typv = 0/' cornerflow_steady.in > steady_iso/cornerflow.in
-../mysepmesh < sepmesh.in > sepmesh.out
+#../mysepmesh < sepmesh.in > sepmesh.out
 cp meshoutput steady_iso
 grep '1: slab_velocity_dim' cornerflow_steady.in > slab_data
 grep age_at_trench cornerflow_steady.in >> slab_data

@@ -6,7 +6,7 @@ pwd
 mkdir -p steady_Ol
 cp viscositylaw.nml steady_Ol
 cp cornerflow_steady.in steady_Ol/cornerflow.in
-../mysepmesh < sepmesh.in > sepmesh.out
+#../mysepmesh < sepmesh.in > sepmesh.out
 cp meshoutput steady_Ol
 grep '1: slab_velocity_dim' cornerflow_steady.in > slab_data
 grep age_at_trench cornerflow_steady.in >> slab_data

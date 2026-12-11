@@ -6,7 +6,7 @@ dir=timedep_Ol
 mkdir -p $dir
 cp viscositylaw.nml $dir
 sed -e 's/ 13: steady_state=1 /13: steady_state=0 /' cornerflow_steady.in > $dir/cornerflow.in
-../mysepmesh < sepmesh.in > sepmesh.out
+#../mysepmesh < sepmesh.in > sepmesh.out
 cp meshoutput $dir
 grep '1: slab_velocity_dim' cornerflow_steady.in > slab_data
 grep age_at_trench cornerflow_steady.in >> slab_data

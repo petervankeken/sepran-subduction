@@ -78,11 +78,11 @@ constants
     6: dtmain = 1
     7: tnext = 1
     8: tend = 764.4 # 1 Myr = 19.11 with k=3, rho=3300, cp=1250
-    9: toutputstep = 764.4  # only once
+    9: toutputstep = 19.11  # only once
    10: tsurface_heatflow=0 # surface heatflow
    11: vrms = 0           # rms velocity
    12: itypv = 0           # type of viscosity  - should be 0 at initialization
-   13: tnextoutput = 764.4
+   13: tnextoutput = 19.11
    14: do_output = 1
    15: ioutputstep = 0
    16: p0 = 0
@@ -198,7 +198,7 @@ structure
    print_scalar %itypv
    while (boolean_expr(3) ) do
 *     **** Time dependent computation; ignored if steady_state=1
-      print_text, 'PvK: time-dependent computation'
+*     print_text, 'PvK: time-dependent computation'
 
 *     *** compute CFL time step
       user_output, sequence_number=7
@@ -350,6 +350,7 @@ end
 coefficients, sequence_number=$veloc, problem=$veloc
    elgrp1(nparm=20) # wedge
      icoef2 = 103 #  Newtonian
+     icoef3 = 1   # NC
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
@@ -386,6 +387,7 @@ end
 coefficients, sequence_number=$veloc2, problem=$veloc2
    elgrp2(nparm=20) # slab
      icoef2 = 103 #  Newtonian
+     icoef3 = 1   # NC
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)

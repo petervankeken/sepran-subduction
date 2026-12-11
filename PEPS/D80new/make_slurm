@@ -3,6 +3,4 @@ do
    rm -f $d/*qsub
    rm -f $d/$d.[e,o]*
    sed -e "s/SZNAME/$d/" cornerflow_form.slurm > $d/cornerflow.slurm
-   cat $d/co*slurm
-   exit
 done

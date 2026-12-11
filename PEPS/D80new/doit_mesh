@@ -1,0 +1,14 @@
+module purge
+module load netcdf/4.9.2-gnu12 petsc/3.26.2/own_openmpi/gnu12-large sepran/1020/gnu12/own_openmpi/petsc3.26.2_O3-large
+rm *.o
+compile spline.f90
+seplink mysepmesh.f90
+for d in `ls -d [0-6][0-9]_*`
+do
+   cd $d
+   echo $d
+   ../mysepmesh < sepmesh.in > sepmesh.out 
+   tail -n 3 sepmesh.out
+   chmod ugo-w meshoutput
+   cd ..
+done
