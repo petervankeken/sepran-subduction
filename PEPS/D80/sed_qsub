@@ -1,6 +1,7 @@
 for dir in `ls -d [0-5]?_*`
 do
     cd $dir
-    sed "s/25_S_Sumatra/$dir/" ../cornerflow.qsub  > cornerflow.qsub
+    #sed "s/25_S_Sumatra/$dir/" ../cornerflow.qsub  > cornerflow.qsub
+    sed -i "s/4.5.3/6.1.1/" cornerflow.qsub
     cd ..
 done

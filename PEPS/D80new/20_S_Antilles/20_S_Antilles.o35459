@@ -1,0 +1,7 @@
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80/20_S_Antilles
+20_S_Antilles , 17.9 , 1: , 1: , 22: , N
+region = /1.5/371.0/-238.5/-11.0/
+region = ,/1.5/371.0/-238.5/-11.0/
+plot_depth = ,
+plot steady_iso
+plot slab T

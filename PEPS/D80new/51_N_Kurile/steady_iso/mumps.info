@@ -1,0 +1,380 @@
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   1       28012         577210
+      executing #MPI =      1, without OMP
+
+ =================================================
+ MUMPS compiled with option -Dmetis
+ MUMPS compiled with option -Dparmetis
+ MUMPS compiled with option -Dptscotch
+ MUMPS compiled with option -Dscotch
+ This MUMPS version includes code for SAVE_RESTORE
+ This MUMPS version includes code for DIST_RHS
+ =================================================
+L U Solver for unsymmetric matrices
+Type of parallelism: Working host
+
+ ****** ANALYSIS STEP ********
+
+ ... Structural symmetry (in percent)=  100
+ Average density of rows/columns =   20
+ ... No column permutation
+ Ordering based on METIS
+ ELAPSED TIME SPENT IN METIS reordering  =      0.0736
+
+Leaving analysis phase with  ...
+ INFOG(1)                                       =               0
+ INFOG(2)                                       =               0
+ -- (20) Number of entries in factors (estim.)  =         4603448
+ --  (3) Real space for factors    (estimated)  =         4603448
+ --  (4) Integer space for factors (estimated)  =          354730
+ --  (5) Maximum frontal size      (estimated)  =             544
+ --  (6) Number of nodes in the tree            =            3660
+ -- (32) Type of analysis effectively used      =               1
+ --  (7) Ordering option effectively used       =               5
+ ICNTL(6) Maximum transversal option            =               0
+ ICNTL(7) Pivot order option                    =               7
+ ICNTL(14) Percentage of memory relaxation      =             400
+ Number of level 2 nodes                        =               0
+ Number of split nodes                          =               0
+ RINFOG(1) Operations during elimination (estim)= 7.287D+08
+
+ MEMORY ESTIMATIONS ... 
+ Estimations with standard Full-Rank (FR) factorization:
+    Total space in MBytes, IC factorization      (INFOG(17)):         212
+    Total space in MBytes,  OOC factorization    (INFOG(27)):          48
+
+ Elapsed time in analysis driver=       0.1094
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   2       28012         577210
+      executing #MPI =      1, without OMP
+
+
+
+****** FACTORIZATION STEP ********
+
+ GLOBAL STATISTICS PRIOR NUMERICAL FACTORIZATION ...
+ Number of working processes                =               1
+ ICNTL(22) Out-of-core option               =               0
+ ICNTL(35) BLR activation (eff. choice)     =               0
+ ICNTL(14) Memory relaxation                =             400
+ INFOG(3) Real space for factors (estimated)=         4603448
+ INFOG(4) Integer space for factors (estim.)=          354730
+ Maximum frontal size (estimated)           =             544
+ Number of nodes in the tree                =            3660
+ Memory allowed (MB -- 0: N/A )             =               0
+ Memory provided by user, sum of LWK_USER   =               0
+ Relative threshold for pivoting, CNTL(1)   =      0.1000D-01
+ Max difference from 1 after scaling the entries for ONE-NORM (option 7/8)   = 0.24D+00
+ Effective size of S     (based on INFO(39))=             23677457
+
+ Elapsed time to reformat/distribute matrix =      0.0243
+
+ ** Memory allocated, total in Mbytes           (INFOG(19)):         212
+ ** Memory effectively used, total in Mbytes    (INFOG(22)):          61
+
+ Elapsed time for factorization             =      0.1110
+
+Leaving factorization with ...
+ RINFOG(2)  Operations in node assembly     = 6.685D+06
+ ------(3)  Operations in node elimination  = 7.287D+08
+ ICNTL (8)  Scaling effectively used        =               7
+ INFOG (9)  Real space for factors          =         4603448
+ INFOG(10)  Integer space for factors       =          354730
+ INFOG(11)  Maximum front size              =             544
+ INFOG(29)  Number of entries in factors    =         4603448
+ INFOG(12)  Number of off diagonal pivots   =               0
+ INFOG(13)  Number of delayed pivots        =               0
+ INFOG(14)  Number of memory compress       =               0
+
+ Elapsed time in factorization driver=       0.1445
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   3       28012         577210
+      executing #MPI =      1, without OMP
+
+
+
+ ****** SOLVE & CHECK STEP ********
+
+ GLOBAL STATISTICS PRIOR SOLVE PHASE ...........
+ Number of right-hand-sides                    =           1
+ Blocking factor for multiple rhs              =           1
+ ICNTL (9)                                     =           1
+  --- (10)                                     =           0
+  --- (11)                                     =           0
+  --- (20)                                     =           0
+  --- (21)                                     =           0
+  --- (30)                                     =           0
+  --- (35)                                     =           0
+ ** Space in MBYTES used for solve                        :       212
+ 
+ Leaving solve with ...
+ Time to build/scatter RHS        =       0.000217
+ Time in solution step (fwd/bwd)  =       0.011803
+  .. Time in forward (fwd) step   =          0.004917
+  .. Time in backward (bwd) step  =          0.006871
+ Time to gather solution(cent.sol)=       0.000068
+ Time to copy/scale dist. solution=       0.000000
+
+ Elapsed time in solve driver=       0.0127
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   1       35772         249094
+      executing #MPI =      1, without OMP
+
+ =================================================
+ MUMPS compiled with option -Dmetis
+ MUMPS compiled with option -Dparmetis
+ MUMPS compiled with option -Dptscotch
+ MUMPS compiled with option -Dscotch
+ This MUMPS version includes code for SAVE_RESTORE
+ This MUMPS version includes code for DIST_RHS
+ =================================================
+L U Solver for unsymmetric matrices
+Type of parallelism: Working host
+
+ ****** ANALYSIS STEP ********
+
+ ... Structural symmetry (in percent)=  100
+ Average density of rows/columns =    6
+ ... No column permutation
+ Ordering based on METIS
+ ELAPSED TIME SPENT IN METIS reordering  =      0.1808
+
+Leaving analysis phase with  ...
+ INFOG(1)                                       =               0
+ INFOG(2)                                       =               0
+ -- (20) Number of entries in factors (estim.)  =         2558700
+ --  (3) Real space for factors    (estimated)  =         2558700
+ --  (4) Integer space for factors (estimated)  =          629302
+ --  (5) Maximum frontal size      (estimated)  =             381
+ --  (6) Number of nodes in the tree            =           13266
+ -- (32) Type of analysis effectively used      =               1
+ --  (7) Ordering option effectively used       =               5
+ ICNTL(6) Maximum transversal option            =               0
+ ICNTL(7) Pivot order option                    =               7
+ ICNTL(14) Percentage of memory relaxation      =             400
+ Number of level 2 nodes                        =               0
+ Number of split nodes                          =               0
+ RINFOG(1) Operations during elimination (estim)= 2.424D+08
+
+ MEMORY ESTIMATIONS ... 
+ Estimations with standard Full-Rank (FR) factorization:
+    Total space in MBytes, IC factorization      (INFOG(17)):         135
+    Total space in MBytes,  OOC factorization    (INFOG(27)):          48
+
+ Elapsed time in analysis driver=       0.2154
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   2       35772         249094
+      executing #MPI =      1, without OMP
+
+
+
+****** FACTORIZATION STEP ********
+
+ GLOBAL STATISTICS PRIOR NUMERICAL FACTORIZATION ...
+ Number of working processes                =               1
+ ICNTL(22) Out-of-core option               =               0
+ ICNTL(35) BLR activation (eff. choice)     =               0
+ ICNTL(14) Memory relaxation                =             400
+ INFOG(3) Real space for factors (estimated)=         2558700
+ INFOG(4) Integer space for factors (estim.)=          629302
+ Maximum frontal size (estimated)           =             381
+ Number of nodes in the tree                =           13266
+ Memory allowed (MB -- 0: N/A )             =               0
+ Memory provided by user, sum of LWK_USER   =               0
+ Relative threshold for pivoting, CNTL(1)   =      0.1000D-01
+ Max difference from 1 after scaling the entries for ONE-NORM (option 7/8)   = 0.21D+00
+ Effective size of S     (based on INFO(39))=             13113991
+
+ Elapsed time to reformat/distribute matrix =      0.0074
+
+ ** Memory allocated, total in Mbytes           (INFOG(19)):         135
+ ** Memory effectively used, total in Mbytes    (INFOG(22)):          51
+
+ Elapsed time for factorization             =      0.1193
+
+Leaving factorization with ...
+ RINFOG(2)  Operations in node assembly     = 3.958D+06
+ ------(3)  Operations in node elimination  = 2.424D+08
+ ICNTL (8)  Scaling effectively used        =               7
+ INFOG (9)  Real space for factors          =         2558700
+ INFOG(10)  Integer space for factors       =          629302
+ INFOG(11)  Maximum front size              =             381
+ INFOG(29)  Number of entries in factors    =         2558700
+ INFOG(12)  Number of off diagonal pivots   =               0
+ INFOG(13)  Number of delayed pivots        =               0
+ INFOG(14)  Number of memory compress       =               0
+
+ Elapsed time in factorization driver=       0.1309
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   3       35772         249094
+      executing #MPI =      1, without OMP
+
+
+
+ ****** SOLVE & CHECK STEP ********
+
+ GLOBAL STATISTICS PRIOR SOLVE PHASE ...........
+ Number of right-hand-sides                    =           1
+ Blocking factor for multiple rhs              =           1
+ ICNTL (9)                                     =           1
+  --- (10)                                     =           0
+  --- (11)                                     =           0
+  --- (20)                                     =           0
+  --- (21)                                     =           0
+  --- (30)                                     =           0
+  --- (35)                                     =           0
+ ** Space in MBYTES used for solve                        :       142
+ 
+ Leaving solve with ...
+ Time to build/scatter RHS        =       0.000440
+ Time in solution step (fwd/bwd)  =       0.021019
+  .. Time in forward (fwd) step   =          0.007153
+  .. Time in backward (bwd) step  =          0.013864
+ Time to gather solution(cent.sol)=       0.000068
+ Time to copy/scale dist. solution=       0.000000
+
+ Elapsed time in solve driver=       0.0224
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   2       28012         577210
+      executing #MPI =      1, without OMP
+
+
+
+****** FACTORIZATION STEP ********
+
+ GLOBAL STATISTICS PRIOR NUMERICAL FACTORIZATION ...
+ Number of working processes                =               1
+ ICNTL(22) Out-of-core option               =               0
+ ICNTL(35) BLR activation (eff. choice)     =               0
+ ICNTL(14) Memory relaxation                =             400
+ INFOG(3) Real space for factors (estimated)=         4603448
+ INFOG(4) Integer space for factors (estim.)=          354730
+ Maximum frontal size (estimated)           =             544
+ Number of nodes in the tree                =            3660
+ Memory allowed (MB -- 0: N/A )             =               0
+ Memory provided by user, sum of LWK_USER   =               0
+ Relative threshold for pivoting, CNTL(1)   =      0.1000D-01
+ Max difference from 1 after scaling the entries for ONE-NORM (option 7/8)   = 0.24D+00
+ Effective size of S     (based on INFO(39))=             23677457
+
+ Elapsed time to reformat/distribute matrix =      0.0190
+
+ ** Memory allocated, total in Mbytes           (INFOG(19)):         212
+ ** Memory effectively used, total in Mbytes    (INFOG(22)):          61
+
+ Elapsed time for factorization             =      0.1012
+
+Leaving factorization with ...
+ RINFOG(2)  Operations in node assembly     = 6.685D+06
+ ------(3)  Operations in node elimination  = 7.287D+08
+ ICNTL (8)  Scaling effectively used        =               7
+ INFOG (9)  Real space for factors          =         4603448
+ INFOG(10)  Integer space for factors       =          354730
+ INFOG(11)  Maximum front size              =             544
+ INFOG(29)  Number of entries in factors    =         4603448
+ INFOG(12)  Number of off diagonal pivots   =               0
+ INFOG(13)  Number of delayed pivots        =               0
+ INFOG(14)  Number of memory compress       =               0
+
+ Elapsed time in factorization driver=       0.1288
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   3       28012         577210
+      executing #MPI =      1, without OMP
+
+
+
+ ****** SOLVE & CHECK STEP ********
+
+ GLOBAL STATISTICS PRIOR SOLVE PHASE ...........
+ Number of right-hand-sides                    =           1
+ Blocking factor for multiple rhs              =           1
+ ICNTL (9)                                     =           1
+  --- (10)                                     =           0
+  --- (11)                                     =           0
+  --- (20)                                     =           0
+  --- (21)                                     =           0
+  --- (30)                                     =           0
+  --- (35)                                     =           0
+ ** Space in MBYTES used for solve                        :       212
+ 
+ Leaving solve with ...
+ Time to build/scatter RHS        =       0.000215
+ Time in solution step (fwd/bwd)  =       0.010070
+  .. Time in forward (fwd) step   =          0.004238
+  .. Time in backward (bwd) step  =          0.005830
+ Time to gather solution(cent.sol)=       0.000065
+ Time to copy/scale dist. solution=       0.000000
+
+ Elapsed time in solve driver=       0.0109
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   2       35772         249094
+      executing #MPI =      1, without OMP
+
+
+
+****** FACTORIZATION STEP ********
+
+ GLOBAL STATISTICS PRIOR NUMERICAL FACTORIZATION ...
+ Number of working processes                =               1
+ ICNTL(22) Out-of-core option               =               0
+ ICNTL(35) BLR activation (eff. choice)     =               0
+ ICNTL(14) Memory relaxation                =             400
+ INFOG(3) Real space for factors (estimated)=         2558700
+ INFOG(4) Integer space for factors (estim.)=          629302
+ Maximum frontal size (estimated)           =             381
+ Number of nodes in the tree                =           13266
+ Memory allowed (MB -- 0: N/A )             =               0
+ Memory provided by user, sum of LWK_USER   =               0
+ Relative threshold for pivoting, CNTL(1)   =      0.1000D-01
+ Max difference from 1 after scaling the entries for ONE-NORM (option 7/8)   = 0.21D+00
+ Effective size of S     (based on INFO(39))=             13113991
+
+ Elapsed time to reformat/distribute matrix =      0.0079
+
+ ** Memory allocated, total in Mbytes           (INFOG(19)):         135
+ ** Memory effectively used, total in Mbytes    (INFOG(22)):          51
+
+ Elapsed time for factorization             =      0.1187
+
+Leaving factorization with ...
+ RINFOG(2)  Operations in node assembly     = 3.958D+06
+ ------(3)  Operations in node elimination  = 2.424D+08
+ ICNTL (8)  Scaling effectively used        =               7
+ INFOG (9)  Real space for factors          =         2558700
+ INFOG(10)  Integer space for factors       =          629302
+ INFOG(11)  Maximum front size              =             381
+ INFOG(29)  Number of entries in factors    =         2558700
+ INFOG(12)  Number of off diagonal pivots   =               0
+ INFOG(13)  Number of delayed pivots        =               0
+ INFOG(14)  Number of memory compress       =               0
+
+ Elapsed time in factorization driver=       0.1310
+
+Entering DMUMPS 5.3.3 with JOB, N, NNZ =   3       35772         249094
+      executing #MPI =      1, without OMP
+
+
+
+ ****** SOLVE & CHECK STEP ********
+
+ GLOBAL STATISTICS PRIOR SOLVE PHASE ...........
+ Number of right-hand-sides                    =           1
+ Blocking factor for multiple rhs              =           1
+ ICNTL (9)                                     =           1
+  --- (10)                                     =           0
+  --- (11)                                     =           0
+  --- (20)                                     =           0
+  --- (21)                                     =           0
+  --- (30)                                     =           0
+  --- (35)                                     =           0
+ ** Space in MBYTES used for solve                        :       142
+ 
+ Leaving solve with ...
+ Time to build/scatter RHS        =       0.000431
+ Time in solution step (fwd/bwd)  =       0.020984
+  .. Time in forward (fwd) step   =          0.007231
+  .. Time in backward (bwd) step  =          0.013750
+ Time to gather solution(cent.sol)=       0.000074
+ Time to copy/scale dist. solution=       0.000000
+
+ Elapsed time in solve driver=       0.0223

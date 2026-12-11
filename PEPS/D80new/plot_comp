@@ -1,0 +1,63 @@
+#!/bin/bash
+region=0/999/0/150
+regionQ=-5/200/0/150
+scale=X10c
+file=TQ
+nowin=$PWD
+old=/skye/work/pvankeken/legato/work5/keken/subduction/Syracuse/D80s
+color=(black red green orange blue)
+cd ..
+name=`basename $PWD`
+echo $name
+cd $nowin
+  psbasemap -J$scale -R$region -K -Ba200g50:"T (C)":/a20g10:"z (km)":WSne > $file.eps
+let i=0
+for name in 01_Alaska_Peninsula 04_Cascadia 47_C_Honshu
+do
+   cat $name/steady_Ol/slab_xzTQ.000 | awk '{print $3, $2}' | psxy -W3,${color[$i]} -J -R -K -O >> $file.eps
+   cat $old/$name/steady_Ol/slabT_z001.dat | awk '{print $1, $2}' | psxy -Sc0.1 -W${color[$i]} -J -R -K -O >> $file.eps
+   let i=i+1
+done
+
+psbasemap -X10c -J -R$regionQ -K -O -Ba50:"Q@-sh@- (mW/m@+2@+)":/a10:"z (km)":SnE >> $file.eps
+
+let i=0
+for name in 01_Alaska_Peninsula 04_Cascadia 47_C_Honshu
+do
+   cat $name/steady_Ol/slab_xzTQ.000 | awk '{print 1e3*$4, $2}' | psxy -W3,${color[$i]} -J -R -K -O >> $file.eps
+   let i=i+1
+done
+
+let i=0
+y=130
+for name in 01_Alaska_Peninsula 04_Cascadia 47_C_Honshu
+do
+   psxy -W3,${color[$i]} -J -R -K -O <<! >> $file.eps
+20 $y
+40 $y
+!
+   let y=y-10
+   let i=i+1
+done
+psxy -Sc0.1 -Wblack -J -R -K -O <<! >> $file.eps
+20 100
+25 100
+30 100
+35 100
+40 100
+!
+pstext -J -R -K -O <<! >> $file.eps
+20 140 9 0 0 LM mu'=0.03 Qz non-Newtonian wedge
+50 130 9 0 0 LM 01_Alaska_Peninsula
+50 120 9 0 0 LM 04_Cascadia
+50 110 9 0 0 LM 47_C_Honshu
+50 100 9 0 0 LM D80s non_Newtonian mu'=0
+!
+
+
+
+echo "showpage" >> $file.eps
+ps2pdf $file.eps
+xpdf $file.pdf
+
+

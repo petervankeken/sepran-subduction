@@ -1,0 +1,272 @@
+cp: cannot stat `meshoutput': No such file or directory
+grep: steady_iso/*log: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: cmd. line:1: fatal: cannot open file `steady_iso/47_C_Honshu_slabpaths.001' for reading (No such file or directory)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_iso/47_C_Honshu_slabpaths.001: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_iso/47_C_Honshu_slabpaths.001: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cp: cannot stat `meshoutput': No such file or directory
+grep: steady_iso/*log: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: cmd. line:1: fatal: cannot open file `steady_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_Ol/47_C_Honshu_slabpaths.001: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_Ol/47_C_Honshu_slabpaths.001: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cp: cannot stat `meshoutput': No such file or directory
+grep: timedep_Ol/*log: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+makecpt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+xyz2grd: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdimage: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdcontour: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+makecpt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+xyz2grd: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdimage: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdcontour: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_3x3.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_cross.' for reading (No such file or directory)
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/47_C_Honshu_slabpaths.' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/47_C_Honshu_slabpaths.: No such file or directory

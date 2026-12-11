@@ -1,0 +1,443 @@
+************************************
+*   CORNERFLOW.IN
+*
+*   Sepran computational application
+*   for modeling of thermal structure
+*   of subduction zones.
+*   Steady state and time-dependent models.
+*   PvK 020808
+*
+************************************
+
+************************************
+* CONSTANTS
+************************************
+constants
+  reals
+    1: slab_velocity_dim= 165.8  # mm/yr
+    2: eps=1d-6      # penalty function parameter
+    3: rho=1         # reference density
+    4: eta=1         # reference viscosity
+    5: T_mantle=1350 # mantle temperature
+    6: eps_loop=1d-4 # Convergence criterion for main loop
+    7: shear_heating= 0  # 11.26 = non-dimensional value for 0.029 W/m^2
+    8: shear_gradient=0
+    9: sub_epsloop = 0.05   # convergence criterion for velocity sub loop
+   10: vgrad_length = 2.5
+   11: dummy = 0
+   12: xc =  110
+   13: yc =  -50
+   14: xfull = 178
+   15: yfull =  -80
+   16: vreduction = 0.00
+   17: resolution_min = 1.0   # nondim minimum resolution
+   18: velocity_max_dim = $slab_velocity_dim   # nondim maximum velocity
+   19: velocity_scale = 0.5233 # 1 cm/yr is velocity_scale nondim
+   20: time_scale = 19.11     # 1 Myr is time_scale nondim
+   21: cfl_fac = 2
+   22: age_at_trench = 110 # age of incoming lithosphere
+   23: age_of_overriding_plate = 10 # only used when type_of_overriding_plate=2
+   24: crustal_layers = 2 # use 2 for upper/middle and 3 for upper/middle/lower crust
+   25: z2 = 7 # depth of upper crust
+   26: z3 = 7 # depth of middle crust 
+   27: z4 = 7 # depth of lower crust (ignored if crustal_layers=2)
+   28: H1 = 0 # heat production in upper crust (0.5253 is equivalent to 1.31e-6 W/m^3)
+   29: H2 = 0  # heat production in middle crust
+   30: H3 = 0    # heat production in lower crust (ignored if crustal_layers=2)
+   31: surface_heatflow = 0 # heatflow out of crust - 65 mW/m^2 corresponds to 26.
+   32: Dsed_at_trench = 0.4  # thickness of sediment at the incoming plate
+   33: Dsed_at_wedge = 0.2 # final thickness of sediment after subduction erosion
+   34: y_erosion_complete = 15 # depth at which erosion is complete
+   35: slab_velocity = { $slab_velocity_dim * 0.1 * $velocity_scale }  # convert to non-dimensional
+   36: velocity_max = $slab_velocity
+   37: rhoc=0.8333333333333
+  integers
+    1: veloc=1       # velocity vector
+    2: temp=2        # temperature vector
+    3: veloc_old=4   # old velocity vector
+    4: temp_old=5    # old temperature vector
+    5: dtdx=6        # dT/dx vector
+    6: L1=3          # Use L1 norm
+    7: upwinding=0   # upwinding
+    9: maxiter=200     # maximum number of iterations
+   10: secsqrt=7      # sqrt(secsqrt) vector
+   11: log_viscosity=12   # log viscosity vector
+   12: max_subiter=20 # maximum number of subloop iterations
+   13: steady_state=1 # 0=time-dependent; 1=steady-state
+   14: type_at_trench=2 # oceanic T profile: 2=error function profile 3=GDH1
+   15: type_of_overriding_plate=2 # 1=continental geotherm; 2=oceanic lithosphere
+   16: my_typv = 4 #  use 0 for isoviscous, 4 for non-Newtonian
+   17: viscosity = 8
+   18: veloc2=3
+  variables
+    1: vel_dif       # difference of velocity/temperature between iterations
+    2: temp_dif
+    3: vel_max       # maximum of velocity/temperature
+    4: temp_max
+    5: tnow = 0
+    6: dtmain = 1
+    7: tnext = 1
+    8: tend = 382.2 # 1 Myr = 19.11 with k=3, rho=3300, cp=1250
+    9: toutputstep = 382.2  # only once
+   10: tsurface_heatflow=0 # surface heatflow
+   11: vrms = 0           # rms velocity
+   12: itypv = 0           # type of viscosity  - should be 0 at initialization
+   13: tnextoutput = 382.2
+   14: do_output = 1
+   15: ioutputstep = 0
+   16: p0 = 0
+   17: outflow_depth=-235
+  vector_names
+    1: nVELOCITY
+    2: nTEMPERATURE
+    3: nVELOCITY2
+    4: nV_old
+    5: nT_old
+    6: ndT_dx
+    7: nSECSQRT
+    8: nviscosity
+end
+
+****************************
+*  START
+***************************
+start
+*  *** Choose renumbering for better performance
+   name_back='sepranback'
+   database=new
+   renumber best profile
+end
+
+*************************************************************
+*  PROBLEM
+*  Problem specification (type of differential equation,
+*  boundary conditions) for velocity and temperature problem
+*************************************************************
+problem $veloc # wedge
+   types
+     elgrp1=900  # crust
+     elgrp2=0  # slab
+     elgrp3=0  # wedge
+   essboundcond
+*    *** Essential boundary conditions are set 1) where flow components
+*    *** are zero; 2) where velocity is prescribed. Actual values of b.c.
+*    *** are set below. (Make sure to treat the pressure b.c. correctly!)
+     degfd1,degfd2=curves0(c202)
+     degfd1,degfd2=curves200(c207)
+* reorder levels (1,2),3
+
+problem $temp
+  types
+     elgrp1=800   # crust
+     elgrp2=800   # slab
+     elgrp3=800   # wedge
+  essboundcond
+     curves0(c203)   # inflow at trench; temperature of incoming lithosphere
+     curves0(c206)   # inflow in back arc region
+     curves0(c200)      # top of the model
+
+problem $veloc2
+  types 
+     elgrp1=0 # wedge
+     elgrp2=900 # slab
+     elgrp3=0   # crust 
+  essboundcond
+     degfd1,degfd2=curves0(c210)
+* reorder levels (1,2),3
+end
+
+*******************************************************
+*  STRUCTURE
+*
+*  Provides the main structure of the program.
+*  Prescribe actual values of b.c.
+*  Solve Stokes equation
+*  Solve Heat equation (using linear sub elements of quadratic
+*      grid)
+*  Derive temperature gradient
+*  Output solutions.
+*  Each of these steps has further information in subsections below.
+******************************************************
+structure
+*  * *** Create initial conditions for velocity and temperature
+
+   user_output, sequence_number=2
+   
+   create_vector, sequence_number=1, vector=$veloc
+   create_vector, sequence_number=2, vector=$temp
+   create_vector, sequence_number=3, vector=$veloc2
+   plot_contour v$temp
+
+   prescribe_boundary_conditions, sequence_number=1, vector=$veloc
+   prescribe_boundary_conditions, sequence_number=2, vector=$temp
+   prescribe_boundary_conditions, sequence_number=3, vector=$veloc2
+
+   scalar %itypv,0
+   print_scalar %itypv
+*  ****** constant viscosity
+   print_text 'stokes 2'
+   solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
+   print_text 'stokes 1'
+   solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
+   print_text, 'PvK: Generate temperature with isoviscous flow'
+
+*  *** generate steady state T with isoviscous rheology 
+*  *** do not do this here because we may want to start with the original initial condition for t-dependent computations
+*  solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp
+*  copy vector $temp vector $temp_old
+
+   derivatives, seq_coef=$temp, seq_deriv=$temp, problem=$temp, vector=$dtdx
+   derivatives, seq_coef=$veloc,seq_deriv=$veloc,problem=$veloc,vector=$secsqrt
+   create_vector, sequence_number=4, vector=$viscosity
+
+   user_output, sequence_number=1
+   print_text, 'PvK: After initialization and first output'
+
+*  *** Change to non-Newtonian viscosity with itypv 4 (keep at 0 for isoviscous)
+   scalar %itypv, $my_typv
+   print_scalar %itypv
+   while (boolean_expr(3) ) do
+*     **** Time dependent computation; ignored if steady_state=1
+      print_text, 'PvK: time-dependent computation'
+
+*     *** compute CFL time step
+      user_output, sequence_number=7
+*     *** do one output time step
+      solve_time_dependent_problem, sequence = $temp, vector = $temp
+
+*     *** Assume for now that one iteration on the Stokes solution is sufficient (okay for smallish timesteps)
+      copy vector $veloc vector $veloc_old
+      solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
+
+*     *** set up new time step and provide output if necessary
+      user_output, sequence_number=1
+
+   end_while
+
+   print_text, 'PvK: Before steady state computation'
+   while ( boolean_expr(5) ) do
+*          *** this would be more elegant inside next while loop
+*          *** but sepran doesn't allow nested while loops yet....
+           print_text, 'PvK: Generate temperature with isoviscous flow'
+*           *** generate steady state T with isoviscous rheology
+            solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp
+            copy vector $temp vector $temp_old
+   end_while
+
+
+
+
+   while ( boolean_expr(1) ) do
+*       *** Steady state computation; ignored if steady_state=0
+
+         print_text, ' '
+         print_text, 'PvK: Steady: solve Stokes equation'
+
+*        *** solve for velocity
+         solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
+
+         print_text, ' '
+         print_text, 'PvK: Steady: solve Heat equation'
+         copy vector $temp vector $temp_old
+         solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp
+
+*        ***** Apply relaxation (often necessary for T-dependent rheology)
+         scalar 5 = 0.5
+         scalar 6 = 0.5
+         compute_vector $temp lin_combination  //
+              scalar 5 vector $temp + scalar 6 vector $temp_old
+
+*        *** compute difference between new and old vectors
+         compute_scalar %temp_dif norm_dif=$L1 vector1=$temp  vector2=$temp_old
+         compute_scalar %temp_max norm=$L1     vector=$temp
+         print_scalar %temp_dif
+         print_scalar %temp_max
+
+   end_while
+
+   derivatives, seq_coef=$temp, seq_deriv=$temp, problem=$temp, vector=$dtdx
+   derivatives, seq_coef=$veloc,seq_deriv=$veloc,problem=$veloc,vector=$secsqrt
+   create_vector, sequence_number=4, vector=$viscosity
+   user_output, sequence_number=1
+   plot_contour v$temp
+
+   output
+
+
+
+end
+
+************************************************************
+*  TIME_INTEGRATION
+************************************************************
+time_integration, sequence_number=$temp
+    method =   euler_implicit
+    tinit =    %tnow
+    tend =     %tnext
+    tstep =    %dtmain
+    toutinit = %tnow
+    toutend =  %tnextoutput
+    toutstep = %toutputstep
+#   seq_output=1
+    seq_coefficients=$temp
+    boundary_conditions = initial_field
+    print_level = 3
+
+end
+
+
+************************************************************
+*  MATRIX
+*  Non-symmetric matrices, profile storage
+************************************************************
+matrix
+  storage_method=mumps,problem=$veloc   
+  storage_method=mumps,problem=$temp   
+  storage_method=mumps,problem=$veloc2
+end
+
+************************************************************
+*  ESSENTIAL BOUNDARY CONDITIONS
+*  Specify only those that are not zero.
+************************************************************
+essential boundary conditions $veloc, sequence_number=1
+*  *** Velocity in the slab.
+   curves0(c202),degfd1,func=10
+   curves0(c202),degfd2,func=11
+end
+essential boundary conditions $temp, sequence_number=2
+*  *** inflow boundary
+   curves0(c203),func=1     
+*  *** Crustal + upper mantle part at outflow
+   curves0(c206),func=2
+end
+essential boundary conditions $veloc2, sequence_number=3
+*  *** Velocity in the slab without reduction
+   curves0(c210),degfd1,func=20
+   curves0(c210),degfd2,func=21
+end
+
+
+************************************************
+*  CREATE
+*  First sequence: For initial condition (u,T)
+*  Second sequence: for log(viscosity) vector.
+*      Compute both log(eta) and log(secsqrt)
+************************************************
+create vector, problem $veloc, sequence_number=1
+end
+create vector, problem $temp,sequence_number=2
+  func=2
+end
+create vector, problem $veloc2, sequence_number=3
+end
+create vector, problem=$veloc, sequence_number=4
+  type=vector of special structure V1
+* *** define viscosity through funcvect; use temp and secsqrt
+* *** as 'old' vectors; only for wedge (surface 4)
+  old_vector=1,seq_vector=V$temp,V$secsqrt
+end
+*create vector, problem=$temp, sequence_number=5
+*   type=solution vector
+*   old_vector=2,seq_vector=V$veloc,surfaces(s2,s4)
+*end
+
+***************************************
+*  COEFFICIENTS
+*  Specify coefficients of the differential equations
+*  See Standard Problems guide (chapter 7 and 3).
+***************************************
+coefficients, sequence_number=$veloc, problem=$veloc
+   elgrp1(nparm=20) # wedge
+     icoef2 = 103 #  Newtonian
+     icoef5 = 0   # Stokes flow
+     coef6  = $eps # Penalty function parameter
+     coef7  = $rho  # density (constant 1)
+     coef12 = $eta  # viscosity  (constant 1)
+end
+
+coefficients, sequence_number=$temp, problem=$temp
+
+   elgrp1(nparm=20)  # WEDGE
+     icoef2 = $upwinding  # 
+     coef6 = 1.24   # diffusivity (based on k=3.1)
+     coef9 = coef6
+     coef12 = old solution $veloc, degree of freedom 1  # velocity from first problem
+     coef13 = old solution $veloc, degree of freedom 2
+     coef17 = $rho
+
+   elgrp2(nparm=20) # SLAB
+     icoef2 = $upwinding  # 
+     coef6 = 1.24   # diffusivity (based on k=3.1)
+     coef9 = coef6
+     coef12 = old solution $veloc2, degree of freedom 1 # func = 10
+     coef13 = old solution $veloc2, degree of freedom 2 # func = 11
+     coef17=$rho
+
+   elgrp3(nparm=20) # CRUST + STATIONARY MANTLE
+     icoef2=$upwinding
+     coef6 = 1 # diffusivity (based on k=2.5)
+     coef9 = coef6 
+     coef16=0  # Internal heating: function of depth in crust
+     coef17=$rhoc
+
+end
+
+coefficients, sequence_number=$veloc2, problem=$veloc2
+   elgrp2(nparm=20) # slab
+     icoef2 = 103 #  Newtonian
+     icoef5 = 0   # Stokes flow
+     coef6  = $eps # Penalty function parameter
+     coef7  = $rho  # density (constant 1)
+     coef12 = $eta  # viscosity  (constant 1)
+end
+
+
+
+
+****************************************************
+*  SOLVE
+*  Specification of solution methods
+****************************************************
+solve, sequence_number=1
+# iteration_method=bicg preconditioning=ilu print_level=1  //
+#      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
+end
+
+solve, sequence_number=2
+# iteration_method=bicg preconditioning=ilu print_level=1  //
+#      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
+
+
+end
+
+solve, sequence_number=3
+# iteration_method=bicg preconditioning=ilu print_level=1  //
+#      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
+
+
+end
+
+
+*************************************************************
+*   DERIVATIVES
+*   VELOC: find second invariant of strain rate tensor
+*   TEMP: Find temperature gradient
+************************************************************
+derivatives, seq_deriv=$temp, problem=$temp
+    type_output=special,ivec=2   # special structure type 2
+    icheld=2   # Calculate grad T
+    seq_input_vector=2  # use T as input vector
+end 
+derivatives, seq_deriv=$veloc, problem=$veloc
+    type_output=special,ivec=1   # special structure type 1
+    icheld=10   # Calculate SECINV
+    seq_input_vector=$veloc  # use velocity as input vector
+    skip_element_groups=(1,2) # exclude elements without velocity
+end 
+
+output
+   write 2 solutions
+end
+
+

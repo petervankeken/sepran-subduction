@@ -1,0 +1,28 @@
+> is file in local directory
+< is file in SEPRAN directory
+129c129
+<       debug = .false.
+---
+> !     debug = .true.
+162a163
+>          if (debug) write(irefwr,*) 'ivec=',ivec
+163a165
+>          if (debug) write(irefwr,*) 'iseqtype',iseqtype
+548d549
+<                istart = 0
+550,551c551
+<                   work(k) = vecoldlc(index3n(istart+j))
+<                   istart = index4n(k)
+---
+>                   work(k) = vecoldlc(index3n((k-1)*ndegfd+j))
+553,559c553,554
+<                if ( centroid ) then
+<                   if ( istart+j>index4n(inpelm) ) then
+<                      work(inpelm) = 0d0
+<                   else
+<                      work(inpelm) = vecoldlc(index3n(istart+j))
+<                   end if  ! ( istart+j>index4n(inpelm) )
+<                end if  ! ( centroid )
+---
+>                if ( centroid ) work(inpelm) = &
+>                   vecoldlc(index3n((inpelm-1)*ndegfd+j))

@@ -1,0 +1,229 @@
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=steady_iso/08_Costa_Rica_slabpaths.001 FNR=188) fatal: print to "standard output" failed (Broken pipe)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=steady_Ol/08_Costa_Rica_slabpaths.001 FNR=3176) fatal: print to "standard output" failed (Broken pipe)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=- FNR=6572) warning: error writing standard output (Broken pipe)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+forrtl: severe (174): SIGSEGV, segmentation fault occurred
+Image              PC                Routine            Line        Source             
+libpetsc.so.3.14.  00007F5D50BD8BD2  for__signal_handl     Unknown  Unknown
+libpthread-2.12.s  0000003B44A0F790  Unknown               Unknown  Unknown
+cornerflow         0000000000E5D5B1  intcopun_             Unknown  Unknown
+cornerflow         0000000000B60944  intsolmp1_            Unknown  Unknown
+cornerflow         00000000007C6DA2  intsolmp_             Unknown  Unknown
+cornerflow         0000000000582264  sepintcoor_           Unknown  Unknown
+cornerflow         00000000004C3769  intcoor_              Unknown  Unknown
+cornerflow         00000000004AACCA  userout_              Unknown  Unknown
+cornerflow         0000000000761422  pruser_               Unknown  Unknown
+cornerflow         000000000055EEA8  sepcomsub_            Unknown  Unknown
+cornerflow         00000000004B4603  to0094_               Unknown  Unknown
+cornerflow         00000000004B15D1  sepcompmain_          Unknown  Unknown
+cornerflow         0000000000491763  Unknown               Unknown  Unknown
+cornerflow         0000000000491472  Unknown               Unknown  Unknown
+libc-2.12.so       0000003B4421ED5D  __libc_start_main     Unknown  Unknown
+cornerflow         0000000000491369  Unknown               Unknown  Unknown
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+makecpt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+xyz2grd: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdimage: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdcontour: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=- FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+makecpt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+xyz2grd: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdimage: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdcontour: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=- FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/08_Costa_Rica_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=- FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=- FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=6572) warning: error writing standard output (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=- FNR=6572) warning: error writing standard output (Broken pipe)
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=2096) fatal: print to "standard output" failed (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=2520) fatal: print to "standard output" failed (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=2732) fatal: print to "standard output" failed (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=2943) fatal: print to "standard output" failed (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: (FILENAME=timedep_Ol/08_Costa_Rica_slabpaths.040 FNR=3155) fatal: print to "standard output" failed (Broken pipe)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory

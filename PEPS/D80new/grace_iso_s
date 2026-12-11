@@ -1,0 +1,4 @@
+dir2=/skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/1020/D80sterf/01_Alaska_Peninsula/steady_iso
+tail -n 5 $1 $dir2/$1
+head -n 5 $1 $dir2/$1
+xmgrace $1 $dir2/$1

@@ -1,0 +1,4 @@
+ output sn=1 steady_state=           1           0
+regular grid has spacing   3.0  with x from      1.5   344.0 and y from   -238.5   -11.0
+ output sn=1 steady_state=           1           1
+ output sn=1 steady_state=           1           1

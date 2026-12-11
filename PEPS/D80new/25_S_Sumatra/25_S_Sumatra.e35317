@@ -1,0 +1,43 @@
+../mysepmesh: error while loading shared libraries: libmkl_intel_lp64.so: cannot open shared object file: No such file or directory
+cp: cannot stat `meshoutput': No such file or directory
+../../cornerflow: error while loading shared libraries: libmkl_intel_lp64.so: cannot open shared object file: No such file or directory
+grep: steady_iso/*log: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: cmd. line:1: fatal: cannot open file `steady_iso/25_S_Sumatra_slabpaths.001' for reading (No such file or directory)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_iso/25_S_Sumatra_slabpaths.001: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_iso/25_S_Sumatra_slabpaths.001: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+../mysepmesh: error while loading shared libraries: libmkl_intel_lp64.so: cannot open shared object file: No such file or directory
+cp: cannot stat `meshoutput': No such file or directory
+../../cornerflow: error while loading shared libraries: libmkl_intel_lp64.so: cannot open shared object file: No such file or directory
+grep: steady_iso/*log: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: cmd. line:1: fatal: cannot open file `steady_Ol/25_S_Sumatra_slabpaths.' for reading (No such file or directory)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_Ol/25_S_Sumatra_slabpaths.001: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: steady_Ol/25_S_Sumatra_slabpaths.001: No such file or directory
+/var/spool/torque/mom_priv/jobs/35317.skye.dtm.ciw.edu.SC: line 13: .../generic_post/doit_Ol_td: No such file or directory

@@ -1,0 +1,17 @@
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/56_Calabria
+56_Calabria , 45 , 190 , 5 , 1 , Y , 2 , 20
+region = /1.5/458.0/-238.5/-11.0/
+region = ,/1.5/458.0/-238.5/-11.0/
+plot_depth = ,
+plot steady_iso
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/56_Calabria
+56_Calabria , 45 , 190 , 5 , 1 , Y , 2 , 20
+region = /1.5/458.0/-238.5/-11.0/
+region = ,/1.5/458.0/-238.5/-11.0/
+plot_depth = ,
+2 = 001
+plot steady_Ol
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/56_Calabria
+56_Calabria , 45 , 190 , 5 , 1 , Y , 2 , 20

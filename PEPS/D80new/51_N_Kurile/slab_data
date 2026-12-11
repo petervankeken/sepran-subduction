@@ -1,0 +1,5 @@
+    1: slab_velocity_dim= 78.3  # mm/yr
+   22: age_at_trench = 105 # age of incoming lithosphere
+   32: Dsed_at_trench = 0.6  # thickness of sediment at the incoming plate
+   33: Dsed_at_wedge = 0.3 # final thickness of sediment after subduction erosion
+   14: type_at_trench=3 # oceanic T profile: 2=error function profile 3=GDH1

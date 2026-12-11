@@ -1,0 +1,4 @@
+rm msh030parm.f90
+rm *.o
+compile_noopt *f90
+seplinkdbg mysepmesh.f90

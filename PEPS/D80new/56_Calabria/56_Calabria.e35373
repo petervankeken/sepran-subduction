@@ -1,0 +1,267 @@
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=steady_iso/56_Calabria_slabpaths.001 FNR=192) fatal: print to "standard output" failed (Broken pipe)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=- FNR=10075) warning: error writing standard output (Broken pipe)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=steady_Ol/56_Calabria_slabpaths.001 FNR=190) fatal: print to "standard output" failed (Broken pipe)
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=- FNR=3547) fatal: print to "standard output" failed (Broken pipe)
+cat: write error: Broken pipe
+gmt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+awk: (FILENAME=- FNR=5818) fatal: print to "standard output" failed (Broken pipe)
+cat: write error: Broken pipe
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+makecpt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+xyz2grd: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdimage: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdcontour: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.020' for reading (No such file or directory)
+gawk: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.020' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.020' for reading (No such file or directory)
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+gawk: cmd. line:psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directorypsxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+gawk: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+gawk: cmd. line:1: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.020' for reading (No such file or directory)
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.020: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gmtset: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+makecpt: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+xyz2grd: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdimage: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+grdcontour: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.040' for reading (No such file or directory)psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+
+gawk: cmd. line:1: fatal: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cannot open file `timedep_Ol/56_Calabria_3x3.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_3x3.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+cat: timedep_Ol/56_Calabria_slabpaths.040psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.040: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_cross.040' for reading (No such file or directory)
+cat: timedep_Ol/56_Calabria_slabpaths.040: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.040: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+pstext: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+cat: timedep_Ol/56_Calabria_slabpaths.040: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.040: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psbasemap: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+gawk: cmd. line:1: fatal: cannot open file `timedep_Ol/56_Calabria_slabpaths.040' for reading (No such file or directory)
+cat: timedep_Ol/56_Calabria_slabpaths.040: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory
+cat: timedep_Ol/56_Calabria_slabpaths.040: No such file or directory
+psxy: error while loading shared libraries: libgdal.so.20: cannot open shared object file: No such file or directory

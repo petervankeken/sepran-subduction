@@ -1,0 +1,248 @@
+# ~/.bashrc: executed by bash(1) for non-login shells.
+# see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
+# for examples
+
+# If not running interactively, don't do anything
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+# don't put duplicate lines or lines starting with space in the history.
+# See bash(1) for more options
+HISTCONTROL=ignoreboth
+
+# append to the history file, don't overwrite it
+shopt -s histappend
+
+# for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
+HISTSIZE=1000
+HISTFILESIZE=2000
+
+# check the window size after each command and, if necessary,
+# update the values of LINES and COLUMNS.
+shopt -s checkwinsize
+
+# If set, the pattern "**" used in a pathname expansion context will
+# match all files and zero or more directories and subdirectories.
+#shopt -s globstar
+
+# make less more friendly for non-text input files, see lesspipe(1)
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+
+# set variable identifying the chroot you work in (used in the prompt below)
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    debian_chroot=$(cat /etc/debian_chroot)
+fi
+
+# set a fancy prompt (non-color, unless we know we "want" color)
+case "$TERM" in
+    xterm-color|*-256color) color_prompt=yes;;
+esac
+
+# uncomment for a colored prompt, if the terminal has the capability; turned
+# off by default to not distract the user: the focus in a terminal window
+# should be on the output of commands, not on the prompt
+#force_color_prompt=yes
+
+if [ -n "$force_color_prompt" ]; then
+    if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
+	# We have color support; assume it's compliant with Ecma-48
+	# (ISO/IEC-6429). (Lack of such support is extremely rare, and such
+	# a case would tend to support setf rather than setaf.)
+	color_prompt=yes
+    else
+	color_prompt=
+    fi
+fi
+
+if [ "$color_prompt" = yes ]; then
+    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+else
+    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+fi
+unset color_prompt force_color_prompt
+
+# If this is an xterm set the title to user@host:dir
+case "$TERM" in
+xterm*|rxvt*)
+    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
+    ;;
+*)
+    ;;
+esac
+
+# enable color support of ls and also add handy aliases
+if [ -x /usr/bin/dircolors ]; then
+    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    alias ls='ls --color=auto'
+    #alias dir='dir --color=auto'
+    #alias vdir='vdir --color=auto'
+
+    alias grep='grep --color=auto'
+    alias fgrep='fgrep --color=auto'
+    alias egrep='egrep --color=auto'
+fi
+
+# colored GCC warnings and errors
+#export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lib:/usr/lib
+#echo -n 'LD_LIBRARY_PATH: '
+#echo $LD_LIBRARY_PATH
+#sleep 5
+
+# some more ls aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias sbatch='sbatch --no-requeue'
+alias macstudio='ssh -vvv -l petervankeken 10.4.55.39'
+
+# Add an "alert" alias for long running commands.  Use like so:
+#   sleep 10; alert
+alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+
+# Alias definitions.
+# You may want to put all your additions into a separate file like
+# ~/.bash_aliases, instead of adding them here directly.
+# See /usr/share/doc/bash-doc/examples in the bash-doc package.
+
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
+fi
+
+# enable programmable completion features (you don't need to enable
+# this, if it's already enabled in /etc/bash.bashrc and /etc/profile
+# sources /etc/bash.bashrc).
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    . /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    . /etc/bash_completion
+  fi
+fi
+
+
+extension=""
+if [ ${#HOSTNAME} == 5 ]; then
+   echo "on one of the newer nodes: $HOSTNAME"
+   extension="_u"
+fi
+
+# User specific aliases and functions
+export BINDIR=$HOME/bin"$extension"
+export PATH=$PATH:$BINDIR:.:~/Util/palet/fromit
+# note change to code for older nodes
+export DTM=/share/apps
+export GEO=$DTM/geodynamics
+export GENERAL=$DTM/general
+module use --append $GEO/modulefiles
+module use --append $GENERAL/modulefiles
+
+
+
+#module load terraferma/master-2019.1.0/opt
+
+# if you really want to use gnu-11
+#alias gcc='gcc-11'
+#alias gfortran='gfortran-11'
+#alias g++='g++-11'
+
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export GOTO_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+
+export W1=/skye_work/pvankeken
+export W2=/skye_work2/pvankeken
+alias qstat=squeue
+alias qsub=sbatch
+alias h=history
+alias j=jobs
+
+module purge
+
+HISTTIMEFORMAT="%d/%m/%y %T "
+
+#export ZLIB=$GEO/zlib/1.2.9
+#export LD_LIBRARY_PATH=$ZLIB/lib:$LD_LIBRARY_PATH
+
+
+export PATH=$PATH:~/Software/bbcp/amd64_ubuntu22.04
+
+export EOSDIR=/skye_work/pvankeken/legato/work2/comprS
+
+#export AOCC=/home/pvankeken/Software/AOCC/aocc-compiler-4.2.0
+#export PATH=$PATH:$AOCC/bin
+#export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AOCC/lib
+
+comp=gnu12
+petscversion=3.26.2
+sepversion=0421
+sepversion=1020
+par=""
+#mcmodel=""
+mcmodel="-large"
+#noopt="-un"
+noopt="-O3"
+#noopt="-noopt"
+
+#when using a user installed openmpi:
+mpiversion=4.1.4
+use_openmpi=1
+mpihere=openmpi$mpiversion
+#when using openmpi installed by petsc
+mpihere=own_openmpi
+use_openmpi=0
+
+export SEPBINDIR=$HOME/sepbin"$sepversion""$extension"
+export PATH=$SEPBINDIR:$PATH
+module purge
+modopenmpi=''
+if [ $use_openmpi == 1 ]; then
+   modopenmpi=openmpi/$mpiversion/$comp-large
+   #modopenmpi=openmpi/$mpiversion/$comp
+   echo "mpi module 	= $modopenmpi"
+fi
+blas="-blis"
+#blas=""
+noopt=""
+mcmodel="-large"
+modpetsc=petsc/$petscversion/$mpihere/"$comp""$mcmodel""$noopt""$blas"
+modsepran=sepran/$sepversion/$comp/$mpihere/petsc"$petscversion""$par""$mcmodel""$noopt""$blas"
+modnetcdf=netcdf/4.9.2-$comp
+echo "netcdf module	= $modnetcdf"
+echo "petsc module	= $modpetsc"
+echo "sepran module	= $modsepran"
+module load $modnetcdf
+if [ $use_openmpi == 1 ]; then
+   module load $modopenmpi
+fi
+module load $modpetsc
+module load $modsepran
+export PATH=$HOME/sepbin$sepversion:$PATH
+
+export OMPI_MCA_hwloc_base_binding_policy=none
+
+
+alias gs='git status | more'
+alias gc='git commit -a'
+alias gp='git push origin master'
+alias sq='squeue'
+alias beelink='ssh 10.4.55.21'
+alias eplbee='ssh -l pvankeken 10.4.55.21'
+
+module purge
+#module load sepran/1020/gnu9/asis-dbg
+module load sepran/1020/gnu12/asis-dbg
+#module load sepran/1020/gnu12/own_openmpi/petsc3.19.2
+# module load sepran/0705/intel-sepranblas
+#module purge
+#module load netcdf/4.9.2-gnu9 openmpi/4.1.4/gnu9 petsc/3.19.2/openmpi4.1.4/gnu9  sepran/1020/gnu9/openmpi4.1.4/petsc3.19.2
+#module purge
+#module load sepran/1020/gnu12/openmpi4.1.4/petsc3.22.1-large
+echo
+echo
+echo "final modules"
+module list

@@ -18,6 +18,6 @@ do
 done
 #compile_noopt fnv003.f90
 #compiledbg sepelvisc.f90
-##compiledbg el3009.f90 
+compiledbg el3009.f90 
 #compiledbg elm900coeffs.f90
 seplink cornerflow && cp cornerflow ..

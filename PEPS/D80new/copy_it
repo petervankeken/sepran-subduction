@@ -1,0 +1,12 @@
+cd ../D80GW
+for file in `ls -d 0[2-9]_* [1-5]?_*` 
+do 
+#   mkdir -p ../D80m/$file
+#  cp $file/* ../D80m/$file
+   cp /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/D80m/$file/sepmesh.in ../D80m/$file
+done
+cd ../D80m
+for file in `ls -d 0[2-9]_* [1-5]?_*` 
+do 
+   cp 01*/co*st*in $file
+done

@@ -1,0 +1,17 @@
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/30_E_Banda_Sea
+30_E_Banda_Sea , 25.3 , 100 , 0.4 , 0.2 , Y
+region = /1.5/401.0/-238.5/-11.0/
+region = ,/1.5/401.0/-238.5/-11.0/
+plot_depth = ,
+plot steady_iso
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/30_E_Banda_Sea
+30_E_Banda_Sea , 25.3 , 100 , 0.4 , 0.2 , Y
+region = /1.5/401.0/-238.5/-11.0/
+region = ,/1.5/401.0/-238.5/-11.0/
+plot_depth = ,
+2 = 001
+plot steady_Ol
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/30_E_Banda_Sea
+30_E_Banda_Sea , 25.3 , 100 , 0.4 , 0.2 , Y

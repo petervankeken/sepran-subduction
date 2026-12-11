@@ -1,0 +1,7 @@
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80/12_Peru
+12_Peru , 65.1 , 1: , 1: , 22: , N
+region = /1.5/644.0/-238.5/-11.0/
+region = ,/1.5/644.0/-238.5/-11.0/
+plot_depth = ,
+plot steady_iso
+plot slab T

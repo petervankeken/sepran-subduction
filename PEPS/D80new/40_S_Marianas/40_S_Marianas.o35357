@@ -1,0 +1,17 @@
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/40_S_Marianas
+40_S_Marianas , 50 , 150 , 0.4 , 0.2 , Y , 2 , 25
+region = /1.5/371.0/-238.5/-11.0/
+region = ,/1.5/371.0/-238.5/-11.0/
+plot_depth = ,
+plot steady_iso
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/40_S_Marianas
+40_S_Marianas , 50 , 150 , 0.4 , 0.2 , Y , 2 , 25
+region = /1.5/371.0/-238.5/-11.0/
+region = ,/1.5/371.0/-238.5/-11.0/
+plot_depth = ,
+2 = 001
+plot steady_Ol
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/40_S_Marianas
+40_S_Marianas , 50 , 150 , 0.4 , 0.2 , Y , 2 , 25

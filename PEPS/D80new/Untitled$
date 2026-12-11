@@ -1,0 +1,669 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE grace SYSTEM "grace.dtd">
+<grace version="59900" xmlns:grace="http://plasma-gate.weizmann.ac.il/Grace/">
+  <!-- Description -->
+  <description>
+    <text/>
+  </description>
+  <!-- Definitions -->
+  <definitions>
+    <!-- Color map -->
+    <colormap>
+      <color-def id="0" rgb="#ffffff" name="white"/>
+      <color-def id="1" rgb="#000000" name="black"/>
+      <color-def id="2" rgb="#ff0000" name="red"/>
+      <color-def id="3" rgb="#00ff00" name="green"/>
+      <color-def id="4" rgb="#0000ff" name="blue"/>
+      <color-def id="5" rgb="#ffff00" name="yellow"/>
+      <color-def id="6" rgb="#bc8f8f" name="brown"/>
+      <color-def id="7" rgb="#dcdcdc" name="grey"/>
+      <color-def id="8" rgb="#9400d3" name="violet"/>
+      <color-def id="9" rgb="#00ffff" name="cyan"/>
+      <color-def id="10" rgb="#ff00ff" name="magenta"/>
+      <color-def id="11" rgb="#ffa500" name="orange"/>
+      <color-def id="12" rgb="#7221bc" name="indigo"/>
+      <color-def id="13" rgb="#670748" name="maroon"/>
+      <color-def id="14" rgb="#40e0d0" name="turquoise"/>
+      <color-def id="15" rgb="#008b00" name="green4"/>
+    </colormap>
+    <!-- Font map -->
+    <fontmap>
+      <font-def id="0" name="Times-Roman" fallback="Times-Roman"/>
+      <font-def id="1" name="Times-Italic" fallback="Times-Italic"/>
+      <font-def id="2" name="Times-Bold" fallback="Times-Bold"/>
+      <font-def id="3" name="Times-BoldItalic" fallback="Times-BoldItalic"/>
+      <font-def id="4" name="Helvetica" fallback="Helvetica"/>
+      <font-def id="5" name="Helvetica-Oblique" fallback="Helvetica-Oblique"/>
+      <font-def id="6" name="Helvetica-Bold" fallback="Helvetica-Bold"/>
+      <font-def id="7" name="Helvetica-BoldOblique" fallback="Helvetica-BoldOblique"/>
+      <font-def id="8" name="Courier" fallback="Courier"/>
+      <font-def id="9" name="Courier-Oblique" fallback="Courier-Oblique"/>
+      <font-def id="10" name="Courier-Bold" fallback="Courier-Bold"/>
+      <font-def id="11" name="Courier-BoldOblique" fallback="Courier-BoldOblique"/>
+      <font-def id="12" name="Symbol" fallback="Symbol"/>
+      <font-def id="13" name="ZapfDingbats" fallback="ZapfDingbats"/>
+    </fontmap>
+    <!-- Size scales -->
+    <scales font-size="0.028" line-width="0.0015"/>
+  </definitions>
+  <!-- Page properties -->
+  <page width="842" height="595" fill="yes" color-id="0"/>
+  <!-- Data formats -->
+  <data-formats>
+    <dates reference="0" wrap="no" wrap-year="1950"/>
+    <world format="%.8g"/>
+  </data-formats>
+  <frame id="frame" active="yes" type="0">
+    <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+    <fill-spec color-id="0" pattern-id="0"/>
+    <viewport xmin="0.15" xmax="1.25" ymin="0.15" ymax="0.85"/>
+    <legend active="yes" length="0.04" vgap="0.01" hgap="0.01" single-symbol="no" invert="no">
+      <face-spec font-id="0" color-id="1" char-size="1"/>
+      <legframe anchor="(1, 1)" offset="(-0.05, -0.05)" justification="9">
+        <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+        <fill-spec color-id="0" pattern-id="1"/>
+      </legframe>
+    </legend>
+    <graph id="graph" active="yes">
+      <presentation-spec type="xy" stacked="no" bargap="0"/>
+      <xscale min="0" max="500" type="Normal" invert="no"/>
+      <yscale min="500" max="2000" type="Normal" invert="no"/>
+      <zscale norm="1"/>
+      <locator type="1">
+        <fixedpoint active="no" x="0" y="0"/>
+        <xformat format="general" prec="6"/>
+        <yformat format="general" prec="6"/>
+      </locator>
+      <axis id="x_axis" type="x" active="yes">
+        <placement zero="no" offset="(0, 0)"/>
+        <axisbar active="yes">
+          <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+        </axisbar>
+        <axislabel layout="parallel" offset="(0, 0.08)" side-placement="normal">
+          <text-properties angle="0" justification="0">
+            <face-spec font-id="0" color-id="1" char-size="1"/>
+          </text-properties>
+          <text/>
+        </axislabel>
+        <ticks major-step="100" minor-divisions="1" auto-ticking="6" rounded-position="yes">
+          <userticks type="none"/>
+          <tickmarks active="yes" side-placement="both">
+            <major size="1" inout-placement="in" grid-lines="no">
+              <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+            </major>
+            <minor size="0.5" grid-lines="no" inout-placement="in">
+              <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+            </minor>
+          </tickmarks>
+          <ticklabels active="yes" side-placement="normal" transform="" prepend="" append="" offset="auto" skip="0" stagger="0" start="auto" stop="auto">
+            <text-properties angle="0" justification="0">
+              <face-spec font-id="0" color-id="1" char-size="1"/>
+            </text-properties>
+            <format format="general" prec="5"/>
+          </ticklabels>
+        </ticks>
+      </axis>
+      <axis id="y_axis" type="y" active="yes">
+        <placement zero="no" offset="(0, 0)"/>
+        <axisbar active="yes">
+          <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+        </axisbar>
+        <axislabel layout="parallel" offset="(0, 0.08)" side-placement="normal">
+          <text-properties angle="0" justification="0">
+            <face-spec font-id="0" color-id="1" char-size="1"/>
+          </text-properties>
+          <text/>
+        </axislabel>
+        <ticks major-step="500" minor-divisions="1" auto-ticking="6" rounded-position="yes">
+          <userticks type="none"/>
+          <tickmarks active="yes" side-placement="both">
+            <major size="1" inout-placement="in" grid-lines="no">
+              <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+            </major>
+            <minor size="0.5" grid-lines="no" inout-placement="in">
+              <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+            </minor>
+          </tickmarks>
+          <ticklabels active="yes" side-placement="normal" transform="" prepend="" append="" offset="auto" skip="0" stagger="0" start="auto" stop="auto">
+            <text-properties angle="0" justification="0">
+              <face-spec font-id="0" color-id="1" char-size="1"/>
+            </text-properties>
+            <format format="general" prec="5"/>
+          </ticklabels>
+        </ticks>
+      </axis>
+      <set id="0xc2f370" active="yes" type="xy" skip="0" skipmindist="0">
+        <symbol type="0" size="1" char="65" font-id="0">
+          <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+          <fill-spec color-id="1" pattern-id="0"/>
+        </symbol>
+        <line type="1" fill-type="0" fill-rule="winding" baseline-type="0" draw-baseline="no" draw-droplines="no">
+          <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+          <fill-spec color-id="0" pattern-id="0"/>
+        </line>
+        <annotation active="no" type="2" prepend="" append="">
+          <text-properties angle="0" justification="6">
+            <face-spec font-id="0" color-id="1" char-size="1"/>
+          </text-properties>
+          <format format="general" prec="3"/>
+        </annotation>
+        <errorbar active="yes" side-placement="both">
+          <barline size="1">
+            <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+          </barline>
+          <riserline arrow-clip="no" clip-length="0.1">
+            <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+          </riserline>
+        </errorbar>
+        <legend-entry>
+          <text/>
+        </legend-entry>
+        <dataset cols="2" rows="461" comment="01_Alaska_Peninsula/steady_iso/T240.001">
+          <row X="1" Y="1421.5"/>
+          <row X="2" Y="1421.5"/>
+          <row X="3" Y="1421.5"/>
+          <row X="4" Y="1421.5"/>
+          <row X="5" Y="1421.5"/>
+          <row X="6" Y="1421.5"/>
+          <row X="7" Y="1421.5"/>
+          <row X="8" Y="1421.5"/>
+          <row X="9" Y="1421.5"/>
+          <row X="10" Y="1421.5"/>
+          <row X="11" Y="1421.5"/>
+          <row X="12" Y="1421.5"/>
+          <row X="13" Y="1421.5"/>
+          <row X="14" Y="1421.5"/>
+          <row X="15" Y="1421.5"/>
+          <row X="16" Y="1421.5"/>
+          <row X="17" Y="1421.5"/>
+          <row X="18" Y="1421.5"/>
+          <row X="19" Y="1421.5"/>
+          <row X="20" Y="1421.5"/>
+          <row X="21" Y="1421.5"/>
+          <row X="22" Y="1421.5"/>
+          <row X="23" Y="1421.5"/>
+          <row X="24" Y="1421.5"/>
+          <row X="25" Y="1421.5"/>
+          <row X="26" Y="1421.5"/>
+          <row X="27" Y="1421.5"/>
+          <row X="28" Y="1421.5"/>
+          <row X="29" Y="1421.5"/>
+          <row X="30" Y="1421.5"/>
+          <row X="31" Y="1421.5"/>
+          <row X="32" Y="1421.5"/>
+          <row X="33" Y="1421.5"/>
+          <row X="34" Y="1421.5"/>
+          <row X="35" Y="1421.5"/>
+          <row X="36" Y="1421.5"/>
+          <row X="37" Y="1421.5"/>
+          <row X="38" Y="1421.5"/>
+          <row X="39" Y="1421.5"/>
+          <row X="40" Y="1421.5"/>
+          <row X="41" Y="1421.5"/>
+          <row X="42" Y="1421.5"/>
+          <row X="43" Y="1421.5"/>
+          <row X="44" Y="1421.5"/>
+          <row X="45" Y="1421.5"/>
+          <row X="46" Y="1421.5"/>
+          <row X="47" Y="1421.5"/>
+          <row X="48" Y="1421.5"/>
+          <row X="49" Y="1421.5"/>
+          <row X="50" Y="1421.5"/>
+          <row X="51" Y="1421.5"/>
+          <row X="52" Y="1421.5"/>
+          <row X="53" Y="1421.5"/>
+          <row X="54" Y="1421.5"/>
+          <row X="55" Y="1421.5"/>
+          <row X="56" Y="1421.5"/>
+          <row X="57" Y="1421.5"/>
+          <row X="58" Y="1421.5"/>
+          <row X="59" Y="1421.5"/>
+          <row X="60" Y="1421.5"/>
+          <row X="61" Y="1421.5"/>
+          <row X="62" Y="1421.5"/>
+          <row X="63" Y="1421.5"/>
+          <row X="64" Y="1421.5"/>
+          <row X="65" Y="1421.5"/>
+          <row X="66" Y="1421.5"/>
+          <row X="67" Y="1421.5"/>
+          <row X="68" Y="1421.5"/>
+          <row X="69" Y="1421.5"/>
+          <row X="70" Y="1421.5"/>
+          <row X="71" Y="1421.5"/>
+          <row X="72" Y="1421.5"/>
+          <row X="73" Y="1421.5"/>
+          <row X="74" Y="1421.5"/>
+          <row X="75" Y="1421.5"/>
+          <row X="76" Y="1421.5"/>
+          <row X="77" Y="1421.5"/>
+          <row X="78" Y="1421.5"/>
+          <row X="79" Y="1421.5"/>
+          <row X="80" Y="1421.5"/>
+          <row X="81" Y="1421.5"/>
+          <row X="82" Y="1421.5"/>
+          <row X="83" Y="1421.5"/>
+          <row X="84" Y="1421.5"/>
+          <row X="85" Y="1421.5"/>
+          <row X="86" Y="1421.5"/>
+          <row X="87" Y="1421.5"/>
+          <row X="88" Y="1421.5"/>
+          <row X="89" Y="1421.5"/>
+          <row X="90" Y="1421.5"/>
+          <row X="91" Y="1421.5"/>
+          <row X="92" Y="1421.5"/>
+          <row X="93" Y="1421.5"/>
+          <row X="94" Y="1421.5"/>
+          <row X="95" Y="1421.5"/>
+          <row X="96" Y="1421.5"/>
+          <row X="97" Y="1421.5"/>
+          <row X="98" Y="1421.5"/>
+          <row X="99" Y="1421.5"/>
+          <row X="100" Y="1421.5"/>
+          <row X="101" Y="1421.5"/>
+          <row X="102" Y="1421.5"/>
+          <row X="103" Y="1421.5"/>
+          <row X="104" Y="1421.5"/>
+          <row X="105" Y="1421.5"/>
+          <row X="106" Y="1421.5"/>
+          <row X="107" Y="1421.5"/>
+          <row X="108" Y="1421.5"/>
+          <row X="109" Y="1421.5"/>
+          <row X="110" Y="1421.5"/>
+          <row X="111" Y="1421.5"/>
+          <row X="112" Y="1421.5"/>
+          <row X="113" Y="1421.5"/>
+          <row X="114" Y="1421.5"/>
+          <row X="115" Y="1421.5"/>
+          <row X="116" Y="1421.5"/>
+          <row X="117" Y="1421.5"/>
+          <row X="118" Y="1421.5"/>
+          <row X="119" Y="1421.5"/>
+          <row X="120" Y="1421.5"/>
+          <row X="121" Y="1421.5"/>
+          <row X="122" Y="1421.5"/>
+          <row X="123" Y="1421.5"/>
+          <row X="124" Y="1421.5"/>
+          <row X="125" Y="1421.5"/>
+          <row X="126" Y="1421.5"/>
+          <row X="127" Y="1421.5"/>
+          <row X="128" Y="1421.5"/>
+          <row X="129" Y="1421.5"/>
+          <row X="130" Y="1421.5"/>
+          <row X="131" Y="1421.5"/>
+          <row X="132" Y="1421.5"/>
+          <row X="133" Y="1421.5"/>
+          <row X="134" Y="1421.5"/>
+          <row X="135" Y="1421.5"/>
+          <row X="136" Y="1421.5"/>
+          <row X="137" Y="1421.5"/>
+          <row X="138" Y="1421.5"/>
+          <row X="139" Y="1421.5"/>
+          <row X="140" Y="1421.5"/>
+          <row X="141" Y="1421.5"/>
+          <row X="142" Y="1421.5"/>
+          <row X="143" Y="1421.5"/>
+          <row X="144" Y="1421.5"/>
+          <row X="145" Y="1421.5"/>
+          <row X="146" Y="1421.5"/>
+          <row X="147" Y="1421.5"/>
+          <row X="148" Y="1421.5"/>
+          <row X="149" Y="1421.5"/>
+          <row X="150" Y="1421.5"/>
+          <row X="151" Y="1421.5"/>
+          <row X="152" Y="1421.5"/>
+          <row X="153" Y="1421.5"/>
+          <row X="154" Y="1421.5"/>
+          <row X="155" Y="1421.5"/>
+          <row X="156" Y="1421.5"/>
+          <row X="157" Y="1421.5"/>
+          <row X="158" Y="1421.5"/>
+          <row X="159" Y="1421.5"/>
+          <row X="160" Y="1421.5"/>
+          <row X="161" Y="1421.5"/>
+          <row X="162" Y="1421.5"/>
+          <row X="163" Y="1421.5"/>
+          <row X="164" Y="1421.5"/>
+          <row X="165" Y="1421.5"/>
+          <row X="166" Y="1421.5"/>
+          <row X="167" Y="1421.5"/>
+          <row X="168" Y="1421.5"/>
+          <row X="169" Y="1421.5"/>
+          <row X="170" Y="1421.5"/>
+          <row X="171" Y="1421.5"/>
+          <row X="172" Y="1421.5"/>
+          <row X="173" Y="1421.5"/>
+          <row X="174" Y="1421.5"/>
+          <row X="175" Y="1421.5"/>
+          <row X="176" Y="1421.5"/>
+          <row X="177" Y="1421.5"/>
+          <row X="178" Y="1421.5"/>
+          <row X="179" Y="1421.5"/>
+          <row X="180" Y="1421.5"/>
+          <row X="181" Y="1421.5"/>
+          <row X="182" Y="1421.5"/>
+          <row X="183" Y="1421.5"/>
+          <row X="184" Y="1421.5"/>
+          <row X="185" Y="1421.5"/>
+          <row X="186" Y="1421.5"/>
+          <row X="187" Y="1421.4999"/>
+          <row X="188" Y="1421.4999"/>
+          <row X="189" Y="1421.4999"/>
+          <row X="190" Y="1421.4998"/>
+          <row X="191" Y="1421.4998"/>
+          <row X="192" Y="1421.4997"/>
+          <row X="193" Y="1421.4995"/>
+          <row X="194" Y="1421.4994"/>
+          <row X="195" Y="1421.4993"/>
+          <row X="196" Y="1421.4989"/>
+          <row X="197" Y="1421.4985"/>
+          <row X="198" Y="1421.4981"/>
+          <row X="199" Y="1421.4977"/>
+          <row X="200" Y="1421.4969"/>
+          <row X="201" Y="1421.496"/>
+          <row X="202" Y="1421.4948"/>
+          <row X="203" Y="1421.4936"/>
+          <row X="204" Y="1421.4921"/>
+          <row X="205" Y="1421.4893"/>
+          <row X="206" Y="1421.4864"/>
+          <row X="207" Y="1421.4837"/>
+          <row X="208" Y="1421.4806"/>
+          <row X="209" Y="1421.4743"/>
+          <row X="210" Y="1421.468"/>
+          <row X="211" Y="1421.461"/>
+          <row X="212" Y="1421.4532"/>
+          <row X="213" Y="1421.4408"/>
+          <row X="214" Y="1421.4259"/>
+          <row X="215" Y="1421.4103"/>
+          <row X="216" Y="1421.3946"/>
+          <row X="217" Y="1421.3726"/>
+          <row X="218" Y="1421.3425"/>
+          <row X="219" Y="1421.3125"/>
+          <row X="220" Y="1421.2824"/>
+          <row X="221" Y="1421.2346"/>
+          <row X="222" Y="1421.1816"/>
+          <row X="223" Y="1421.1286"/>
+          <row X="224" Y="1421.0699"/>
+          <row X="225" Y="1420.9806"/>
+          <row X="226" Y="1420.8913"/>
+          <row X="227" Y="1420.801"/>
+          <row X="228" Y="1420.6819"/>
+          <row X="229" Y="1420.5388"/>
+          <row X="230" Y="1420.3908"/>
+          <row X="231" Y="1420.2374"/>
+          <row X="232" Y="1420.0423"/>
+          <row X="233" Y="1419.8131"/>
+          <row X="234" Y="1419.5687"/>
+          <row X="235" Y="1419.3219"/>
+          <row X="236" Y="1418.9941"/>
+          <row X="237" Y="1418.6729"/>
+          <row X="238" Y="1418.2865"/>
+          <row X="239" Y="1417.8595"/>
+          <row X="240" Y="1417.4333"/>
+          <row X="241" Y="1416.8909"/>
+          <row X="242" Y="1416.3344"/>
+          <row X="243" Y="1415.731"/>
+          <row X="244" Y="1415.0286"/>
+          <row X="245" Y="1414.329"/>
+          <row X="246" Y="1413.4925"/>
+          <row X="247" Y="1412.6151"/>
+          <row X="248" Y="1411.7295"/>
+          <row X="249" Y="1410.6358"/>
+          <row X="250" Y="1409.5432"/>
+          <row X="251" Y="1408.3872"/>
+          <row X="252" Y="1407.0459"/>
+          <row X="253" Y="1405.7047"/>
+          <row X="254" Y="1404.2415"/>
+          <row X="255" Y="1402.6272"/>
+          <row X="256" Y="1401.0147"/>
+          <row X="257" Y="1399.1973"/>
+          <row X="258" Y="1397.291"/>
+          <row X="259" Y="1395.3469"/>
+          <row X="260" Y="1393.1318"/>
+          <row X="261" Y="1390.9466"/>
+          <row X="262" Y="1388.5313"/>
+          <row X="263" Y="1386.0215"/>
+          <row X="264" Y="1383.4774"/>
+          <row X="265" Y="1380.6234"/>
+          <row X="266" Y="1377.7941"/>
+          <row X="267" Y="1374.7444"/>
+          <row X="268" Y="1371.573"/>
+          <row X="269" Y="1368.3586"/>
+          <row X="270" Y="1364.8366"/>
+          <row X="271" Y="1361.3258"/>
+          <row X="272" Y="1357.5582"/>
+          <row X="273" Y="1353.7078"/>
+          <row X="274" Y="1349.7331"/>
+          <row X="275" Y="1345.5416"/>
+          <row X="276" Y="1341.3502"/>
+          <row X="277" Y="1336.8334"/>
+          <row X="278" Y="1332.3004"/>
+          <row X="279" Y="1327.5691"/>
+          <row X="280" Y="1322.6938"/>
+          <row X="281" Y="1317.7367"/>
+          <row X="282" Y="1312.538"/>
+          <row X="283" Y="1307.3405"/>
+          <row X="284" Y="1301.8425"/>
+          <row X="285" Y="1296.3053"/>
+          <row X="286" Y="1290.6217"/>
+          <row X="287" Y="1284.7338"/>
+          <row X="288" Y="1278.8201"/>
+          <row X="289" Y="1272.6524"/>
+          <row X="290" Y="1266.3868"/>
+          <row X="291" Y="1260.0871"/>
+          <row X="292" Y="1253.4772"/>
+          <row X="293" Y="1246.8418"/>
+          <row X="294" Y="1240.0769"/>
+          <row X="295" Y="1233.0901"/>
+          <row X="296" Y="1226.0778"/>
+          <row X="297" Y="1218.8604"/>
+          <row X="298" Y="1211.5142"/>
+          <row X="299" Y="1204.1375"/>
+          <row X="300" Y="1196.4817"/>
+          <row X="301" Y="1188.7577"/>
+          <row X="302" Y="1180.9757"/>
+          <row X="303" Y="1172.9054"/>
+          <row X="304" Y="1164.8181"/>
+          <row X="305" Y="1156.6009"/>
+          <row X="306" Y="1148.1775"/>
+          <row X="307" Y="1139.7234"/>
+          <row X="308" Y="1131.0698"/>
+          <row X="309" Y="1122.2702"/>
+          <row X="310" Y="1113.4509"/>
+          <row X="311" Y="1104.3523"/>
+          <row X="312" Y="1095.1968"/>
+          <row X="313" Y="1085.9943"/>
+          <row X="314" Y="1076.4932"/>
+          <row X="315" Y="1066.9711"/>
+          <row X="316" Y="1057.3277"/>
+          <row X="317" Y="1047.4615"/>
+          <row X="318" Y="1037.5745"/>
+          <row X="319" Y="1027.4953"/>
+          <row X="320" Y="1017.2732"/>
+          <row X="321" Y="1007.0426"/>
+          <row X="322" Y="996.53097"/>
+          <row X="323" Y="985.96436"/>
+          <row X="324" Y="975.34383"/>
+          <row X="325" Y="964.44774"/>
+          <row X="326" Y="953.5332"/>
+          <row X="327" Y="942.50425"/>
+          <row X="328" Y="931.27262"/>
+          <row X="329" Y="920.04458"/>
+          <row X="330" Y="908.62016"/>
+          <row X="331" Y="897.0911"/>
+          <row X="332" Y="885.55672"/>
+          <row X="333" Y="873.77812"/>
+          <row X="334" Y="861.97026"/>
+          <row X="335" Y="850.13049"/>
+          <row X="336" Y="838.08374"/>
+          <row X="337" Y="826.03934"/>
+          <row X="338" Y="813.93191"/>
+          <row X="339" Y="801.70408"/>
+          <row X="340" Y="789.47647"/>
+          <row X="341" Y="777.19727"/>
+          <row X="342" Y="764.85917"/>
+          <row X="343" Y="752.54127"/>
+          <row X="344" Y="740.20442"/>
+          <row X="345" Y="727.88062"/>
+          <row X="346" Y="715.57259"/>
+          <row X="347" Y="703.36051"/>
+          <row X="348" Y="691.19711"/>
+          <row X="349" Y="679.03532"/>
+          <row X="350" Y="667.18333"/>
+          <row X="351" Y="655.33108"/>
+          <row X="352" Y="643.6187"/>
+          <row X="353" Y="632.31433"/>
+          <row X="354" Y="621.07268"/>
+          <row X="355" Y="610.08545"/>
+          <row X="356" Y="599.65262"/>
+          <row X="357" Y="589.28606"/>
+          <row X="358" Y="579.41943"/>
+          <row X="359" Y="570.21458"/>
+          <row X="360" Y="560.98894"/>
+          <row X="361" Y="552.75334"/>
+          <row X="362" Y="545.04176"/>
+          <row X="363" Y="537.40504"/>
+          <row X="364" Y="531.2601"/>
+          <row X="365" Y="525.47784"/>
+          <row X="366" Y="519.76363"/>
+          <row X="367" Y="516.25397"/>
+          <row X="368" Y="512.7634"/>
+          <row X="369" Y="509.93236"/>
+          <row X="370" Y="508.95334"/>
+          <row X="371" Y="507.97372"/>
+          <row X="372" Y="508.58675"/>
+          <row X="373" Y="510.41981"/>
+          <row X="374" Y="512.21193"/>
+          <row X="375" Y="516.88403"/>
+          <row X="376" Y="521.64505"/>
+          <row X="377" Y="527.07656"/>
+          <row X="378" Y="534.99719"/>
+          <row X="379" Y="542.75195"/>
+          <row X="380" Y="552.02978"/>
+          <row X="381" Y="563.26437"/>
+          <row X="382" Y="574.27422"/>
+          <row X="383" Y="586.95171"/>
+          <row X="384" Y="601.35167"/>
+          <row X="385" Y="615.63411"/>
+          <row X="386" Y="631.31986"/>
+          <row X="387" Y="648.61259"/>
+          <row X="388" Y="665.88031"/>
+          <row X="389" Y="684.09179"/>
+          <row X="390" Y="703.91752"/>
+          <row X="391" Y="723.74324"/>
+          <row X="392" Y="743.9723"/>
+          <row X="393" Y="765.6749"/>
+          <row X="394" Y="787.33016"/>
+          <row X="395" Y="809.36185"/>
+          <row X="396" Y="832.19472"/>
+          <row X="397" Y="854.88597"/>
+          <row X="398" Y="877.87503"/>
+          <row X="399" Y="901.09611"/>
+          <row X="400" Y="924.19554"/>
+          <row X="401" Y="947.25821"/>
+          <row X="402" Y="970.20572"/>
+          <row X="403" Y="993.1232"/>
+          <row X="404" Y="1015.3797"/>
+          <row X="405" Y="1037.5542"/>
+          <row X="406" Y="1059.4297"/>
+          <row X="407" Y="1080.3867"/>
+          <row X="408" Y="1101.3583"/>
+          <row X="409" Y="1121.2788"/>
+          <row X="410" Y="1140.8006"/>
+          <row X="411" Y="1159.4531"/>
+          <row X="412" Y="1177.1589"/>
+          <row X="413" Y="1194.7547"/>
+          <row X="414" Y="1211.7512"/>
+          <row X="415" Y="1226.7317"/>
+          <row X="416" Y="1241.6748"/>
+          <row X="417" Y="1256.5743"/>
+          <row X="418" Y="1269.5479"/>
+          <row X="419" Y="1281.8885"/>
+          <row X="420" Y="1294.2877"/>
+          <row X="421" Y="1305.3896"/>
+          <row X="422" Y="1315.2959"/>
+          <row X="423" Y="1325.2931"/>
+          <row X="424" Y="1335.1444"/>
+          <row X="425" Y="1342.5426"/>
+          <row X="426" Y="1349.7985"/>
+          <row X="427" Y="1357.2172"/>
+          <row X="428" Y="1364.1983"/>
+          <row X="429" Y="1369.7097"/>
+          <row X="430" Y="1374.9531"/>
+          <row X="431" Y="1379.9202"/>
+          <row X="432" Y="1384.6617"/>
+          <row X="433" Y="1388.2966"/>
+          <row X="434" Y="1391.8911"/>
+          <row X="435" Y="1395.4642"/>
+          <row X="436" Y="1398.2978"/>
+          <row X="437" Y="1400.824"/>
+          <row X="438" Y="1403.2431"/>
+          <row X="439" Y="1405.5721"/>
+          <row X="440" Y="1407.2481"/>
+          <row X="441" Y="1408.8648"/>
+          <row X="442" Y="1410.5103"/>
+          <row X="443" Y="1411.8486"/>
+          <row X="444" Y="1412.9307"/>
+          <row X="445" Y="1413.9662"/>
+          <row X="446" Y="1414.9717"/>
+          <row X="447" Y="1415.7527"/>
+          <row X="448" Y="1416.4028"/>
+          <row X="449" Y="1417.0605"/>
+          <row X="450" Y="1417.6704"/>
+          <row X="451" Y="1418.1156"/>
+          <row X="452" Y="1418.5083"/>
+          <row X="453" Y="1418.8848"/>
+          <row X="454" Y="1419.2617"/>
+          <row X="455" Y="1419.5146"/>
+          <row X="456" Y="1419.7534"/>
+          <row X="457" Y="1419.9774"/>
+          <row X="458" Y="1420.1996"/>
+          <row X="459" Y="1420.3764"/>
+          <row X="460" Y="1420.5544"/>
+          <row X="461" Y="1420.7913"/>
+        </dataset>
+      </set>
+    </graph>
+    <atext id="title" active="no" offset="(0, 0.06)">
+      <location x="0.5" y="1"/>
+      <text-properties angle="0" justification="6">
+        <face-spec font-id="0" color-id="1" char-size="1.5"/>
+      </text-properties>
+      <text><![CDATA[Title]]></text>
+      <text-frame type="0" offset="0.005">
+        <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+        <fill-spec color-id="0" pattern-id="0"/>
+      </text-frame>
+      <pointer active="no">
+        <arrow type="0" length="1" dl-ff="1" ll-ff="0"/>
+      </pointer>
+    </atext>
+    <atext id="subtitle" active="no" offset="(0, 0.02)">
+      <location x="0.5" y="1"/>
+      <text-properties angle="0" justification="6">
+        <face-spec font-id="0" color-id="1" char-size="1"/>
+      </text-properties>
+      <text><![CDATA[Subtitle]]></text>
+      <text-frame type="0" offset="0.005">
+        <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+        <fill-spec color-id="0" pattern-id="0"/>
+      </text-frame>
+      <pointer active="no">
+        <arrow type="0" length="1" dl-ff="1" ll-ff="0"/>
+      </pointer>
+    </atext>
+  </frame>
+  <atext id="timestamp" active="no" offset="(0, 0)">
+    <location x="0.03" y="0.03"/>
+    <text-properties angle="0" justification="0">
+      <face-spec font-id="0" color-id="1" char-size="1"/>
+    </text-properties>
+    <text><![CDATA[\${timestamp}]]></text>
+    <text-frame type="0" offset="0">
+      <line-spec color-id="1" pattern-id="1" style-id="1" width="1"/>
+      <fill-spec color-id="0" pattern-id="0"/>
+    </text-frame>
+    <pointer active="no">
+      <arrow type="0" length="0" dl-ff="0" ll-ff="0"/>
+    </pointer>
+  </atext>
+</grace>

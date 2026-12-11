@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N 06_GuatElSal
+#PBS -q default
+#PBS -S /bin/bash
+#PBS -r n
+#PBS -l nodes=1:ppn=1,walltime=2400:00:00
+#PBS -d .
+#PBS -V
+module purge
+module load intel/composer_2019 GCC/7.3.1 netcdf/4.4.0 git/2.12.2 miniconda/3.8/base openmpi/2.1.1-intel19  petsc/3.14.6-intel19 sepran/0421/intel-petsc gmt/6.1.1
+cp cornerflow.in cornerflow_steady.in
+../generic_post/doit_iso_s
+../generic_post/doit_Ol_s
+../generic_post/doit_Ol_td

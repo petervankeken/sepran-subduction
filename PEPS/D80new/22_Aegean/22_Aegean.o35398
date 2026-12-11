@@ -1,0 +1,17 @@
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/22_Aegean
+22_Aegean , 15 , 150 , 4 , 1 , Y
+region = /1.5/578.0/-238.5/-11.0/
+region = ,/1.5/578.0/-238.5/-11.0/
+plot_depth = ,
+plot steady_iso
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/22_Aegean
+22_Aegean , 15 , 150 , 4 , 1 , Y
+region = /1.5/578.0/-238.5/-11.0/
+region = ,/1.5/578.0/-238.5/-11.0/
+plot_depth = ,
+2 = 001
+plot steady_Ol
+plot slab T
+/work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80m_no_lelm/22_Aegean
+22_Aegean , 15 , 150 , 4 , 1 , Y

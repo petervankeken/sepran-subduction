@@ -19,7 +19,7 @@ constants
     3: rho=1         # reference density
     4: eta=1         # reference viscosity
     5: T_mantle=1421.5 # mantle temperature
-    6: eps_loop=1d-4 # Convergence criterion for main loop
+    6: eps_loop=2d0 # Convergence criterion for main loop
     7: shear_heating= 0  # 11.26 = non-dimensional value for 0.029 W/m^2
     8: shear_gradient=0
     9: sub_epsloop = 0.05   # convergence criterion for velocity sub loop

@@ -1,0 +1,17 @@
+//work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80/54_C_Aleut
+54_Central_Aleutians , 63.4 , 1: , 1: , 22: , N
+region = /1.5/320.0/-238.5/-11.0/
+region = ,/1.5/320.0/-238.5/-11.0/
+plot_depth = ,
+plot steady_iso
+plot slab T
+//work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80/54_C_Aleut
+54_Central_Aleutians , 63.4 , 1: , 1: , 22: , N
+region = /1.5/320.0/-238.5/-11.0/
+region = ,/1.5/320.0/-238.5/-11.0/
+plot_depth = ,
+2 = 001
+plot steady_Ol
+plot slab T
+//work/pvankeken/subduction/sepran-subduction/Syracuse/0421/D80/54_C_Aleut
+54_Central_Aleutians , 63.4 , 1: , 1: , 22: , N

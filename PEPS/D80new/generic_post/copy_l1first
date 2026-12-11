@@ -1,0 +1,2 @@
+cp sepmesh.in sepmesh_l1first.in
+cp cornerflow_steady.in cornerflow_steady_l1first.in

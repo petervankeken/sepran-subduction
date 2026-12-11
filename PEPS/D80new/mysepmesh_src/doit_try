@@ -1,0 +1,3 @@
+compile_noopt *f90
+seplinkdbg mysepmesh.f90
+cp mysepmesh ..
