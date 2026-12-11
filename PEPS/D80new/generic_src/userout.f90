@@ -222,10 +222,10 @@ else if (isequence.eq.1) then
   ichoice=2
   namedof(1)='UVP'
   idegfd=0
-  write(fname,'(''UV_'',i3.3)') ioutputstep
+! something goes wrong for 900
+! write(fname,'(''UV_'',i3.3)') ioutputstep
 ! needs fixing for element 802
-  call sol2vtu(ichoice,isol(1),fname,idegfd,namedof)
-  ichoice=2
+! call sol2vtu(ichoice,isol(1),fname,idegfd,namedof)
 
   ! extract heat flow along surface from dT/dx 
   ! compute (grad T, n) where n is the normal to curve 100

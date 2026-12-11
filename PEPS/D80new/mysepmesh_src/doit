@@ -3,6 +3,7 @@ rm *.o
 #compile_noopt *f90
 compile spline.f90
 seplink mysepmesh.f90
-./mysepmesh < sepmesh.in | tail -n 3
+#./mysepmesh < sepmesh.in | tail -n 3
+cp mysepmesh ..
 
 

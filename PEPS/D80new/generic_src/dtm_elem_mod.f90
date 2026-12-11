@@ -2,7 +2,7 @@ module dtm_elem
 implicit none
 
 logical :: dtm_pressure_mass_matrix,dtm_only_pressure_mass_matrix
-integer :: itype_stokes=903
+integer :: itype_stokes=900
 
 end module dtm_elem
 

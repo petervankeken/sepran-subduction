@@ -78,11 +78,11 @@ constants
     6: dtmain = 1
     7: tnext = 1
     8: tend = 764.4 # 1 Myr = 19.11 with k=3, rho=3300, cp=1250
-    9: toutputstep = 764.4  # only once
+    9: toutputstep = VARTOUTP  # only once
    10: tsurface_heatflow=0 # surface heatflow
    11: vrms = 0           # rms velocity
    12: itypv = 0           # type of viscosity  - should be 0 at initialization
-   13: tnextoutput = 764.4
+   13: tnextoutput = VARTOUTP
    14: do_output = 1
    15: ioutputstep = 0
    16: p0 = 0
@@ -174,13 +174,13 @@ structure
 
    scalar %itypv,0
    print_scalar %itypv
+   print_text 'stokes 1'
+   solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 *  ****** constant viscosity
    print_text 'stokes 2'
    solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
-   print_text 'stokes 1'
-   solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
-   print_text, 'PvK: Generate temperature with isoviscous flow'
 
+   print_text, 'PvK: Generate temperature with isoviscous flow'
 *  *** generate steady state T with isoviscous rheology 
 *  *** do not do this here because we may want to start with the original initial condition for t-dependent computations
 *  solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp

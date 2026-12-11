@@ -174,13 +174,13 @@ structure
 
    scalar %itypv,0
    print_scalar %itypv
+   print_text 'stokes 1'
+   solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 *  ****** constant viscosity
    print_text 'stokes 2'
    solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
-   print_text 'stokes 1'
-   solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
-   print_text, 'PvK: Generate temperature with isoviscous flow'
 
+   print_text, 'PvK: Generate temperature with isoviscous flow'
 *  *** generate steady state T with isoviscous rheology 
 *  *** do not do this here because we may want to start with the original initial condition for t-dependent computations
 *  solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp

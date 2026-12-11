@@ -2,6 +2,7 @@
 ! output solution to vtu file
 ! PvK October 30 2017
 subroutine sol2vtu(ichoice,isol,basename,idegfd,namedof)
+use sepmodulecomio
 use sepmodulecpack
 use sepmodulemain
 use sepmodulekmesh
@@ -9,7 +10,10 @@ use sepmodulemeshinf
 use sepmodulemesh
 use sepmodulekprob
 use sepmoduleprobinf
+!use coeff
+!use geometry
 use dtm_elem
+use control
 implicit none
 interface 
   subroutine sol2vtu01(ichoice,npoint,npelm,nelem,nphys,ndim,idegfd,usol,nusol,coor,kmeshc,kprobp_copy,filename,  &
@@ -29,14 +33,14 @@ integer :: idegfd  ! 0=output all dof's, otherwise output only idegfdth dof
 integer :: idof,inode_here,ip
 integer :: i,j,kproba_min,kproba_max,allocate_status,kproba_here
 character(len=4) :: ext
-logical :: lu_used,num_dofs_is_constant
+logical :: lu_used,num_dofs_is_constant,print_node=.true.
 integer,dimension(:,:),allocatable :: kprobp_copy
 
-!write(6,*) 'namedof:'
-!write(6,*) namedof(1)
+
 call sepactsolbf1(isol)
-!write(6,*) 'nphys, nunkp: ',nphys,nunkp,nphysi,nunkpi
-!write(6,*) 'ks(isol)%iprob: ',isol,ks(isol)%iprob
+
+
+if (print_node) write(irefwr,*) 'output isol to file with basename ',basename(1:len_trim(basename))
 
 num_dofs_is_constant=.true.
 if (ichoice==2 .and. npelm==6) then
@@ -44,11 +48,11 @@ if (ichoice==2 .and. npelm==6) then
    if (itype_stokes==903) then
      num_dofs_is_constant=.false.
      if (kprobloc(14)==0) then
-        write(irefwr,*) 'PERROR(sol2vtu): expecting P2 903 but kprob(14)==0: ',kprobloc(14)
+        if (print_node) write(irefwr,*) 'PERROR(sol2vtu): expecting P2 903 but kprob(14)==0: ',kprobloc(14)
         call instop
      endif
      if (indprpi==0) then
-        write(irefwr,*) 'PERROR(sol2vtu): expecting P2 903 but indprpi==0: ',indprpi
+        if (print_node) write(irefwr,*) 'PERROR(sol2vtu): expecting P2 903 but indprpi==0: ',indprpi
         call instop
      endif
    endif
@@ -56,38 +60,39 @@ endif
    
 if (idegfd>nphys) then
    ! one shouldn't ask to output a dof beyond nphys
-   write(irefwr,*) 'PERROR(sol2vtu): idegfd > nphys'
-   write(irefwr,*) 'idegfd = ',idegfd,' nphys = ',nphys
+   if (print_node) write(irefwr,*) 'PERROR(sol2vtu): idegfd > nphys'
+   if (print_node) write(irefwr,*) 'idegfd = ',idegfd,' nphys = ',nphys
    call instop
 endif
 
-!if (.not.num_dofs_is_constant) then
+if (.not.num_dofs_is_constant) then
    ! We want to interpolate pressure in the points on the sides of the elements
    ! and locally modify kprobp
    allocate(kprobp_copy(npoint,nphys),stat=allocate_status)
    if (allocate_status /= 0) then
-      write(irefwr,*) 'PERROR(isol2vtu): problem allocating kprobp_copy'
+      if (print_node) write(irefwr,*) 'PERROR(isol2vtu): problem allocating kprobp_copy'
       call instop
    endif
    kprobp_copy=kprobpi
-!endif
+endif
 
-!write(6,*) 'kmeshc: '
+!write(irefwr,*) 'kmeshc: '
 !do i=1,nelem
 !   ip=(i-1)*npelm
-!   write(6,'(''element '',i5,'' has nodals: '',6i5)') i,(kmeshc(ip+j),j=1,npelm)
+!   write(irefwr,'(''element '',i5,'' has nodals: '',6i5)') i,(kmeshc(ip+j),j=1,npelm)
 !enddo
 
 !if (indprpi>0) then
-!  write(6,*) 'in first triangle: '
+!  write(irefwr,*) 'in first triangle: '
 !  do i=1,npelm
 !     ip=kmeshc(i)
-!     write(6,'(''nodal point '',i5,'' has kprobp: '',3i5)') ip,kprobpi(ip,1),kprobpi(ip,2),kprobpi(ip,3)
+!     write(irefwr,'(''nodal point '',i5,'' has kprobp: '',3i5)') ip,kprobpi(ip,1),kprobpi(ip,2),kprobpi(ip,3)
 !  enddo
 !endif
      
 
 if (parallel) then
+   ! Sepran parallelism with domain decomposition. Report info and errors for all nodes
 
    write(irefwr,*) 'output isol to file with basename ',basename(1:len_trim(basename))
    write(irefwr,*) 'in parallel for node : ',inodenr
@@ -190,6 +195,9 @@ end subroutine sol2vtu
 ! PvK November 20 2017 Expansion to P2P1 element with interpolated pressure
 subroutine sol2vtu01(ichoice,npoint,npelm,nelem,nphys,ndim,idegfd,usol,nusol,coor,kmeshc,kprobp,filename, & 
       & namedof,num_dofs_is_constant)
+!use geometry
+use control
+use dtm_elem
 use sepmodulecomio
 implicit none
 integer, intent(in) :: ichoice,npoint,npelm,nelem,nphys,ndim,idegfd,kmeshc(:),nusol
@@ -201,10 +209,13 @@ integer :: i,j,ip,element_type,idof,ipp,ivelx,ively,ipres,ip1,ip2,ipp1,ipp2
 character(len=120) :: namedofhere
 real(kind=8), allocatable :: edge_node_pressure(:)
 integer :: ip_node_pressure,allocate_status
-real(kind=8) :: pressure_vertex1,pressure_vertex2,u,v,p
+real(kind=8) :: pressure_vertex1,pressure_vertex2
+real(kind=8) :: x,y,dt1,dt2,temp1,temp2,dtemp1,dtemp2,func,dt1max,dt2max
 
-!write(6,*) 'sol2vtu01 npoint/nusol = ',npoint,nusol,num_dofs_is_constant
-!write(6,*) 'sol2vtu01 numnum_dofs_is_constant = ',num_dofs_is_constant
+!if (print_node) write(irefwr,*) 'PINFO(sol2vtu01): ',test_cian_ic,filename(1:len_trim(filename))
+dt1max=-1e9
+dt2max=-1e9
+
 ! Select VTK element type based on number of points in the element
 element_type=0
 if (npelm==3 .and. ndim==2) then
@@ -226,7 +237,7 @@ if (ichoice==2 .and. idegfd /= 0) then
    write(irefwr,*) 'PERROR(sol2vtu01): inconsistent input: ichoice=2 but idegfd=',idegfd 
    call instop
 endif
-!write(6,*) 'num_dofs_is_constant: ',num_dofs_is_constant
+!write(irefwr,*) 'num_dofs_is_constant: ',num_dofs_is_constant
 if (.not.num_dofs_is_constant) then
    ! set up an array to store the pressure in the edges of the elements
    if (npoint*nphys-nusol <= 0) then
@@ -236,7 +247,7 @@ if (.not.num_dofs_is_constant) then
       write(irefwr,*) 'PERROR(sol2vtu01): nusol        = ',nusol
       call instop
    endif
-   !write(6,*) 'set up edge_node_pressure array of length: ',npoint*nphys-nusol
+   !write(irefwr,*) 'set up edge_node_pressure array of length: ',npoint*nphys-nusol
    allocate(edge_node_pressure(npoint*nphys-nusol))
    ! kprobp is laid out as referring to u1,u2,u3,...,v1,v2,v3...,p1,p2,p3...
    ! where kprobp(:,3) is zero when a node is on the edge. We will compute the 
@@ -252,7 +263,7 @@ if (.not.num_dofs_is_constant) then
       !write(irefwr,'(''          '',5x,'' with pressure stored in  '',6i5)') (kprobp(kmeshc((i-1)*npelm+j),3),j=1,npelm)
       do j=2,npelm,2 ! loop over edge nodes
          ip = kmeshc((i-1)*npelm+j) ! global nodal point number of local node j in this element
-!        write(6,*) 'kprobp in point ',ip,kprobp(ip,1),kprobp(ip,2),kprobp(ip,3)
+!        write(irefwr,*) 'kprobp in point ',ip,kprobp(ip,1),kprobp(ip,2),kprobp(ip,3)
          ! sepran nodal point order in the element is vertex1, edge1, vertex2,
          ! edge2, vertex3, edge3
          if (kprobp(ip,3) == 0) then
@@ -282,7 +293,7 @@ if (.not.num_dofs_is_constant) then
             pressure_vertex1=usol(kprobp(ip1,3))
             pressure_vertex2=usol(kprobp(ip2,3))
             edge_node_pressure(ip_node_pressure)=0.5*(pressure_vertex1+pressure_vertex2)
-            ! write(6,*) 'P: ',pressure_vertex1,pressure_vertex2,edge_node_pressure(ip_node_pressure)
+            ! write(irefwr,*) 'P: ',pressure_vertex1,pressure_vertex2,edge_node_pressure(ip_node_pressure)
             kprobp(ip,3) = - ip_node_pressure ! store negative index into kprobp
             !write(irefwr,'('' in elem '',i7,'' j= '',i7,'' ip/ipp/ip_node_pressure = '',9i7)') & 
             !   & i,j,ip,ipp,ip_node_pressure,nelem,npoint*nphys-nusol,nusol
@@ -317,7 +328,6 @@ if (.not.num_dofs_is_constant) then
 !  enddo
 endif
 
-!write(6,*) 'filename: ',filename
 
 ! XML header for vtu file
 open(11,file=filename)
@@ -389,20 +399,16 @@ write(11,'(100i3)') (element_type,i=1,nelem)
 write(11,*) '          </DataArray>'
 write(11,*) '        </Cells>'
 
-!write(6,*) 'pointdata'
 ! Write out actual solution; idegfd controls which dofs are output
 write(11,*) '        <PointData>'
 
-!write(6,*) 'idegfd, ichoice: ',idegfd,ichoice
 if (idegfd==0) then
    ! output all dofs
    if (ichoice==1) then
 
      ! output all dofs starting with 1 as scalar fields
      do idof=1,nphys
-        !write(6,*) 'idof1: ',idof,namedof(1)
         namedofhere=namedof(idof)
-        !write(6,*) 'namedofhere: ',namedofhere
         write(11,*) '        <DataArray type="Float64" Name="',namedofhere(1:len_trim(namedofhere)), &
                               & '" format="ascii">' 
         if (num_dofs_is_constant) then
@@ -426,59 +432,31 @@ if (idegfd==0) then
 
    else if (ichoice==2) then
 
-!?    write(11,'(''        <DataArray type="Float64" Name="Velocity" NumberOfComponents="3" format="ascii">'')')
-!?    if (num_dofs_is_constant) then
-!?       ! number of dofs per point in standard element is constant
-!?       do i=1,npoint
-!?          write(11,'(3e15.7)') (usol(idof+(i-1)*nphys),idof=1,2),0.0_8
-!?       enddo
-!?     else 
-!?       ! P2P1 values are in usol; interpolate pressure in edge nodes is in
-!?       ! edge_node_pressure
-!?       do i=1,npoint
-!?          ip1=kprobp(i,1)
-!?          ip2=kprobp(i,2)
-!?          !write(irefwr,'(''about to write vector velocity for point '',i5,'' with solution in usol(ip1/ip2) where ip1/2='',2i5)') i,ip1,ip2
-!?          if (ip1>0.and.ip2>0) then ! well, ip's shouldn't be <= 0....
-!?             write(11,'(3e15.7,$)') usol(ip1),usol(ip2),0.0_8   ! (u,v,0)
-!?          endif
-!?       enddo
-!?       write(11,*)
-!?     endif
-
-!      restore code from 0310
      ! output dofs (1,2) as vector and dofs (3) as scalar
-     !write(6,*) 'namedofhere: ',namedofhere
-    write(11,'(''        <DataArray type="Float64" Name="Velocity" NumberOfComponents="3" format="ascii">'')')
-     do i=1,npoint
-!       write(6,'(''kprobp: '',4i10)') i,kprobp(i,1),kprobp(i,2),kprobp(i,3)
-        if (kprobp(i,1)==0) then
-           u=0
-        else
-           u=usol(kprobp(i,1))
-        endif
-        if (kprobp(i,2)==0) then
-           v=0
-        else
-           v=usol(kprobp(i,2))
-        endif
-        write(11,'(3e15.7)') u,v,0.0_8
-     enddo
-
-
-
+     write(11,'(''        <DataArray type="Float64" Name="Velocity" NumberOfComponents="3" format="ascii">'')')
+     if (num_dofs_is_constant) then
+       ! number of dofs per point in standard element is constant
+       do i=1,npoint
+          write(11,'(3e15.7)') (usol(idof+(i-1)*nphys),idof=1,2),0.0_8
+       enddo
+     else 
+       ! P2P1 values are in usol; interpolate pressure in edge nodes is in
+       ! edge_node_pressure
+       do i=1,npoint
+          ip1=kprobp(i,1)
+          ip2=kprobp(i,2)
+          !write(irefwr,'(''about to write vector velocity for point '',i5,'' with solution in usol(ip1/ip2) where ip1/2='',2i5)') i,ip1,ip2
+          if (ip1>0.and.ip2>0) then ! well, ip's shouldn't be <= 0....
+             write(11,'(3e15.7,$)') usol(ip1),usol(ip2),0.0_8   ! (u,v,0)
+          endif
+       enddo
+       write(11,*)
+     endif
      write(11,*) '        </DataArray>'
      idof=3
      write(11,'(''        <DataArray type="Float64" Name="Pressure" NumberOfComponents="1" format="ascii">'')')
      if (num_dofs_is_constant) then
-        do i=1,npoint 
-           if (kprobp(i,3)==0) then
-              p=0.0_8
-           else
-              p = usol(kprobp(i,3))
-           endif
-           write(11,'(e15.7)') p
-        enddo
+        write(11,'(20e15.7)') (usol(idof+(i-1)*nphys),i=1,npoint)
      else 
         ! P2P1 values are in usol; interpolate pressure in edge nodes is in
         ! edge_node_pressure
@@ -486,10 +464,10 @@ if (idegfd==0) then
            ip=kprobp(i,idof)
            if (ip>0) then
               write(11,'(e15.7,$)') usol(ip)
-              ! write(6,*) 'pressure in point: ',i,ip,usol(ip)
+              ! write(irefwr,*) 'pressure in point: ',i,ip,usol(ip)
            else
               write(11,'(e15.7,$)') edge_node_pressure(-ip)
-              ! write(6,*) 'pressure in point: ',i,ip,edge_node_pressure(-ip)
+              ! write(irefwr,*) 'pressure in point: ',i,ip,edge_node_pressure(-ip)
            endif
         enddo
         write(11,*)
@@ -507,9 +485,7 @@ else
 
    ! output only idegfd'th dof
    idof=idegfd
-   !write(6,*) 'idof'
    namedofhere=namedof(1)
-   !write(6,*) 'namedofhere=',namedofhere
    write(11,*) '        <DataArray type="Float64" Name="',namedofhere(1:len_trim(namedofhere)), &
                             & '" format="ascii">' 
    if (num_dofs_is_constant) then

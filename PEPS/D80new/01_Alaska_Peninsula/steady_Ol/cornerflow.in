@@ -15,7 +15,7 @@
 constants
   reals
     1: slab_velocity_dim= 59  # mm/yr
-    2: eps=0d0      # penalty function parameter
+    2: eps=1d-6      # penalty function parameter
     3: rho=1         # reference density
     4: eta=1         # reference viscosity
     5: T_mantle=1350 # mantle temperature
@@ -68,7 +68,7 @@ constants
    15: type_of_overriding_plate=1 # 1=continental geotherm; 2=oceanic lithosphere
    16: my_typv = 4 #  use 0 for isoviscous, 4 for non-Newtonian
    17: viscosity = 8
-   18: temp2=5
+   18: veloc2=3
   variables
     1: vel_dif       # difference of velocity/temperature between iterations
     2: temp_dif
@@ -115,7 +115,7 @@ end
 *************************************************************
 problem $veloc # wedge
    types
-     elgrp1=903  # crust
+     elgrp1=900  # crust
      elgrp2=0  # slab
      elgrp3=0  # wedge
    essboundcond
@@ -124,7 +124,7 @@ problem $veloc # wedge
 *    *** are set below. (Make sure to treat the pressure b.c. correctly!)
      degfd1,degfd2=curves0(c202)
      degfd1,degfd2=curves200(c207)
-  reorder levels (1,2),3
+* reorder levels (1,2),3
 
 problem $temp
   types
@@ -135,6 +135,15 @@ problem $temp
      curves0(c203)   # inflow at trench; temperature of incoming lithosphere
      curves0(c206)   # inflow in back arc region
      curves0(c200)      # top of the model
+
+problem $veloc2
+  types 
+     elgrp1=0 # wedge
+     elgrp2=900 # slab
+     elgrp3=0   # crust 
+  essboundcond
+     degfd1,degfd2=curves0(c210)
+* reorder levels (1,2),3
 end
 
 *******************************************************
@@ -156,18 +165,22 @@ structure
    
    create_vector, sequence_number=1, vector=$veloc
    create_vector, sequence_number=2, vector=$temp
+   create_vector, sequence_number=3, vector=$veloc2
    plot_contour v$temp
 
    prescribe_boundary_conditions, sequence_number=1, vector=$veloc
    prescribe_boundary_conditions, sequence_number=2, vector=$temp
+   prescribe_boundary_conditions, sequence_number=3, vector=$veloc2
 
    scalar %itypv,0
    print_scalar %itypv
-*  ****** constant viscosity
    print_text 'stokes 1'
    solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
-   print_text, 'PvK: Generate temperature with isoviscous flow'
+*  ****** constant viscosity
+   print_text 'stokes 2'
+   solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
 
+   print_text, 'PvK: Generate temperature with isoviscous flow'
 *  *** generate steady state T with isoviscous rheology 
 *  *** do not do this here because we may want to start with the original initial condition for t-dependent computations
 *  solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp
@@ -280,6 +293,7 @@ end
 matrix
   storage_method=mumps,problem=$veloc   
   storage_method=mumps,problem=$temp   
+  storage_method=mumps,problem=$veloc2
 end
 
 ************************************************************
@@ -297,6 +311,11 @@ essential boundary conditions $temp, sequence_number=2
 *  *** Crustal + upper mantle part at outflow
    curves0(c206),func=2
 end
+essential boundary conditions $veloc2, sequence_number=3
+*  *** Velocity in the slab without reduction
+   curves0(c210),degfd1,func=20
+   curves0(c210),degfd2,func=21
+end
 
 
 ************************************************
@@ -309,6 +328,8 @@ create vector, problem $veloc, sequence_number=1
 end
 create vector, problem $temp,sequence_number=2
   func=2
+end
+create vector, problem $veloc2, sequence_number=3
 end
 create vector, problem=$veloc, sequence_number=4
   type=vector of special structure V1
@@ -349,8 +370,8 @@ coefficients, sequence_number=$temp, problem=$temp
      icoef2 = $upwinding  # 
      coef6 = 1.24   # diffusivity (based on k=3.1)
      coef9 = coef6
-     coef12 = func = 10
-     coef13 = func = 11
+     coef12 = old solution $veloc2, degree of freedom 1 # func = 10
+     coef13 = old solution $veloc2, degree of freedom 2 # func = 11
      coef17=$rho
 
    elgrp3(nparm=20) # CRUST + STATIONARY MANTLE
@@ -361,6 +382,16 @@ coefficients, sequence_number=$temp, problem=$temp
      coef17=$rhoc
 
 end
+
+coefficients, sequence_number=$veloc2, problem=$veloc2
+   elgrp2(nparm=20) # slab
+     icoef2 = 103 #  Newtonian
+     icoef5 = 0   # Stokes flow
+     coef6  = $eps # Penalty function parameter
+     coef7  = $rho  # density (constant 1)
+     coef12 = $eta  # viscosity  (constant 1)
+end
+
 
 
 

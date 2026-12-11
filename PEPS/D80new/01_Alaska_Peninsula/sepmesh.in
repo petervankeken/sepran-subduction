@@ -133,23 +133,14 @@ mesh2d
     c  2=cline2(p27,p4)
 
 *   *** top of slab
-*   c  3=cparam2(p 1,p 5,init=0,end=1)
-*   c  4=cparam2(p 5,p 6,init=0,end=1)
-*   c  5=cparam2(p 6,p 7,init=0,end=1)
-*   c  6=cparam2(p 7,p 8,init=0,end=1)
-*   c  7=cparam2(p 8,p 9,init=0,end=1)
-*   c  8=cparam2(p 9,p10,init=0,end=1)
-*   c  9=cparam2(p10,p11,init=0,end=1)
-*   c 10=cparam2(p11,p12,init=0,end=1)
-
     c  3=cparam2(p 1,p 5,init=0,end=1)
-    c  4=cline2(p 5,p 6,init=0,end=1)
-    c  5=cline2(p 6,p 7,init=0,end=1)
-    c  6=cline2(p 7,p 8,init=0,end=1)
-    c  7=cline2(p 8,p 9,init=0,end=1)
-    c  8=cline2(p 9,p10,init=0,end=1)
-    c  9=cline2(p10,p11,init=0,end=1)
-    c 10=cline2(p11,p12,init=0,end=1)
+    c  4=cparam2(p 5,p 6,init=0,end=1)
+    c  5=cparam2(p 6,p 7,init=0,end=1)
+    c  6=cparam2(p 7,p 8,init=0,end=1)
+    c  7=cparam2(p 8,p 9,init=0,end=1)
+    c  8=cparam2(p 9,p10,init=0,end=1)
+    c  9=cparam2(p10,p11,init=0,end=1)
+    c 10=cparam2(p11,p12,init=0,end=1)
 
 *   *** bottom of wedge and full right hand side
     c109=cline2(p12,p 3)
