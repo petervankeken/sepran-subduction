@@ -6,3 +6,6 @@
 *_f90
 slab_xzTQ*
 *.out
+mesh
+meshoutput
+data
