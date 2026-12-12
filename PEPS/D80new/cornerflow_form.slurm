@@ -2,7 +2,7 @@
 #SBATCH --job-name=SZNAME
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBAtCH --partition=new
+#SBATCH --partition=new
 module purge
 module load netcdf/4.9.2-gnu12 petsc/3.26.2/own_openmpi/gnu12-large sepran/1020/gnu12/own_openmpi/petsc3.26.2-large
 #../mysepmesh < sepmesh.in > sepmesh.out

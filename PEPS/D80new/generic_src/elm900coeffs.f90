@@ -41,6 +41,7 @@
 !                       MODULES USED
 !
       use sepmoduleelem
+      use dtm_elem
       implicit none
 !
 ! **********************************************************************
@@ -176,7 +177,12 @@
       end if
       if ( ierror/=0 ) go to 1000
 
-      interpol = irule/100
+      if (itype_stokes==900) then
+         ! intervention for PF - use linear interpolation for coefficients cannot be set through icoef3=10$irule
+         interpol=pvk_interpol
+      else
+         interpol = irule/100
+      endif
       if ( ind(lengthmst)==1 .or. ind(lengthmst)==3 ) then
 
 !     --- velocity vector at the end of previous timestep

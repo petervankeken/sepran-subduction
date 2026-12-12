@@ -9,3 +9,6 @@ slab_xzTQ*
 mesh
 meshoutput
 data
+*pdf
+*eps
+sepplot.*

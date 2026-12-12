@@ -17,7 +17,7 @@ grep type_at_overriding_plate cornerflow_steady.in >> slab_data
 ../generic_post/doit_parameters 
 #../generic_post/doit_parameters >> ../Runit_iso_parameters
 
-# Run time-dependent Ol case
+#Run time-dependent Ol case
 cd $dir
 ../../cornerflow < cornerflow.in > cornerflow.out
 cd ..
