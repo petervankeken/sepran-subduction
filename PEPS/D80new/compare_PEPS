@@ -1,0 +1,24 @@
+now=.
+then=/skye_work/pvankeken/subduction/sepran-subduction/Syracuse/0310/D80new
+gfortran -o table_it table_it.f90
+
+for d in `ls -d [0-5][0-9]_*`
+do 
+  echo $d
+  n=`cat $d/SZ.name | head -n 1`
+  d1=$now/$d/steady_Ol
+  d2=$then/$d/steady_Ol
+  in1=$d1/"$n"_slabpaths.001
+  in2=$d2/"$n"_slabpaths.001
+  ls -l $in1 $in2
+  cat $in1 | awk '$5==98 && $2>-220 {print $1, $2, $3}'  > $d1/Tslab.dat
+  cat $in2 | awk '$5==98 && $2>-220 {print $1, $2, $3}'  > $d2/Tslab.dat
+  echo $d1/Tslab.dat > table_it.in
+  echo $d2/Tslab.dat >> table_it.in
+  cat $d1/Tslab.dat | wc -l >> table_it.in
+  cat $d2/Tslab.dat | wc -l >> table_it.in
+  cat table_it.in
+  table_it < table_it.in
+  exit
+
+done

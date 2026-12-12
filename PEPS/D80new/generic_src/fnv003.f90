@@ -61,6 +61,10 @@ data myifirst,itypv0_first/0,0/
 temp_slab=1421.5
 itypv=nint(scalars(12))
 b_eta=rlcons(37)
+temp=uold(2,1)
+temp=min(temp,temp_slab)
+temp=max(temp,0.0_8)
+temp = temp + adiabat(x,-y)
    
  
 if (temp_slab<=0) then
@@ -116,7 +120,6 @@ if (itypv==2) then
       write(6,'(''ETA(T)'')') 
       myifirst=1
    endif
-   temp = uold(2,1) + adiabat(x,-y)
  
    ! Mind: R = 8.3154 kJ/(mol K)
  
@@ -147,7 +150,6 @@ else if (itypv==4) then
       myifirst=1
    endif
 
-   temp = uold(2,1) + adiabat(x,-y)
 !  write(6,*) 'temp: ',temp,secinv
 
    npower=3.5d0
@@ -199,7 +201,8 @@ else if (itypv==4) then
 !          endif
 
 endif
-
+fnv003=max(fnv003,1d-3)
+fnv003=min(fnv003,1d-4)
 
 if (fnv003<=0) then
    write(6,*) 'PERROR(fnv003): viscosity <= 0'

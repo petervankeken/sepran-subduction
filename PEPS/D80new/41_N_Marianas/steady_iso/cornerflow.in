@@ -34,7 +34,7 @@ constants
    18: velocity_max_dim = $slab_velocity_dim   # nondim maximum velocity
    19: velocity_scale = 0.5233 # 1 cm/yr is velocity_scale nondim
    20: time_scale = 19.11     # 1 Myr is time_scale nondim
-   21: cfl_fac = 2
+   21: cfl_fac = 1
    22: age_at_trench = 150 # age of incoming lithosphere
    23: age_of_overriding_plate = 25 # only used when type_of_overriding_plate=2
    24: crustal_layers = 2 # use 2 for upper/middle and 3 for upper/middle/lower crust
@@ -58,7 +58,7 @@ constants
     4: temp_old=5    # old temperature vector
     5: dtdx=6        # dT/dx vector
     6: L1=3          # Use L1 norm
-    7: upwinding=0   # upwinding
+    7: upwinding=3   # upwinding
     9: maxiter=200     # maximum number of iterations
    10: secsqrt=7      # sqrt(secsqrt) vector
    11: log_viscosity=12   # log viscosity vector
@@ -350,7 +350,7 @@ end
 coefficients, sequence_number=$veloc, problem=$veloc
    elgrp1(nparm=20) # wedge
      icoef2 = 103 #  Newtonian
-     icoef3 = 1   # NC
+     icoef3 = 1   # intrule
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
@@ -387,7 +387,7 @@ end
 coefficients, sequence_number=$veloc2, problem=$veloc2
    elgrp2(nparm=20) # slab
      icoef2 = 103 #  Newtonian
-     icoef3 = 1   # NC
+     icoef3 = 1   # intrule
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
