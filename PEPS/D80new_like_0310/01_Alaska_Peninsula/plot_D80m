@@ -1,0 +1,55 @@
+#!/bin/bash
+region=0/1200/-240/0
+scale=X10c
+file=Tz_q
+region2=0/300/0/80
+regionh=0/440/-50/0
+scaleh=X10c/5c
+scale2=X10c/16c
+
+D80m=~/Research/subduction/sepran-subduction/Syracuse/0619/D80m
+psbasemap -J$scale -R$region -K -Ba200:"T (C)":/a50:"y (km)":WSne  > $file.eps
+f1=$D80m/01_Alaska_Peninsula/steady_Ol/slabT_z001.dat
+f2=steady_Ol/slabT_z001.dat
+f3=steady_Ol_mup10_Qz_F/slabT_z001.dat
+f4=steady_Ol_mup10_Qz_Ff/slabT_z001.dat
+f5=steady_iso_0.10_P2/slabT_z001.dat
+
+cat $f2 | awk '{print $1,-$2}' | psxy -J -R -K -O -W3,red >> $file.eps
+cat $f4 | awk 'NR%5==0 {print $1,-$2}' | psxy -J -R -K -O -Sc0.1 >> $file.eps
+cat $f3 | awk '{print $1,-$2}' | psxy -J -R -K -O -W3,red >> $file.eps
+cat cian_xyT_mu0.dat | awk 'NR%5==0 {print $3, $2}' | psxy -J -R -K -O -St0.15 -Gblue -W1 >> $file.eps
+cat cian_xyT_mu0.1h.dat | awk 'NR%5==0 {print $3, $2}' | psxy -J -R -K -O -St0.15 -Gblue -W1 >> $file.eps
+pstext -J -R -K -O >> $file.eps <<!
+600 -10 9 0 0 LM 01_Alaska_Peninsula (mu'=0, 0.1)
+600 -20 9 0 0 LM line D80GW
+600 -30 9 0 0 LM open circles D80GW higher res
+600 -40 9 0 0 LM blue triangles Cian higher res
+!
+
+psbasemap -Y11c -J$scaleh -R$regionh -K -O -Ba100:"T (C)":/a25:"y (km)":WsNe >> $file.eps
+cat $f2 | awk '{print $1,-$2}' | psxy -J -R -K -O -W3,red >> $file.eps
+cat $f4 | awk 'NR%5==0 {print $1,-$2}' | psxy -J -R -K -O -Sc0.1 >> $file.eps
+cat $f3 | awk '{print $1,-$2}' | psxy -J -R -K -O -W3,red >> $file.eps
+cat cian_xyT_mu0.dat | awk 'NR%5==0 {print $3, $2}' | psxy -J -R -K -O -St0.15 -Gblue -W1 >> $file.eps
+cat cian_xyT_mu0.1h.dat | awk 'NR%5==0 {print $3, $2}' | psxy -J -R -K -O -St0.15 -Gblue -W1 >> $file.eps
+
+psbasemap -X12c -Y-11c -J$scale2 -R$region2 -K -O -Ba50:"x (km)":/a20g2:"q (mW/m2)":WSne >> $file.eps
+f1=$D80m/01_Alaska_Peninsula/steady_Ol/dtdx.001
+f2=steady_Ol/dtdx.001
+f3=steady_Ol_mup10_Qz_F/dtdx.001
+f4=steady_Ol_mup10_Qz_Ff/dtdx.001
+cat $f2 | awk '{print $1,$3}' | psxy -J -R -K -O -W3,red >> $file.eps
+cat $f4 | awk 'NR%5==0 {print $1,$3}' | psxy -J -R -K -O -Sc0.1 >> $file.eps
+cat $f3 | awk '{print $1,$3}' | psxy -J -R -K -O -W3,red >> $file.eps
+
+cat cian_heatflow_mu0.dat | awk 'NR%5==0 {print $1,-$3*1e3}' | psxy -J -R -K -O -St0.15 -Gblue -W1 >> $file.eps
+cat cian_heatflow_mu0.1h.dat | awk 'NR%5==0 {print $1,-$3*1e3}' | psxy -J -R -K -O -St0.15 -Gblue -W1 >> $file.eps
+
+
+echo "showpage" >> $file.eps
+ps2pdf $file.eps $file.pdf
+xpdf $file.pdf
+
+
+
