@@ -207,6 +207,7 @@ structure
 
 *     *** Assume for now that one iteration on the Stokes solution is sufficient (okay for smallish timesteps)
       copy vector $veloc vector $veloc_old
+      solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
       solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
 *     *** set up new time step and provide output if necessary

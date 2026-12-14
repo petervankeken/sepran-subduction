@@ -8,6 +8,7 @@ do
   n=`cat $d/SZ.name | head -n 1`
   d1=$now/$d/steady_Ol
   d2=$then/$d/steady_Ol
+  xmgrace $d1/slabT_p001.dat $d2/slabT_p001.dat
   in1=$d1/"$n"_slabpaths.001
   in2=$d2/"$n"_slabpaths.001
   ls -l $in1 $in2

@@ -207,9 +207,14 @@ structure
 
 *     *** Assume for now that one iteration on the Stokes solution is sufficient (okay for smallish timesteps)
       copy vector $veloc vector $veloc_old
+      solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
       solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
+
 *     *** set up new time step and provide output if necessary
+      derivatives, seq_coef=$temp, seq_deriv=$temp, problem=$temp, vector=$dtdx
+      derivatives, seq_coef=$veloc,seq_deriv=$veloc,problem=$veloc,vector=$secsqrt
+      create_vector, sequence_number=4, vector=$viscosity
       user_output, sequence_number=1
 
    end_while
@@ -350,7 +355,7 @@ end
 coefficients, sequence_number=$veloc, problem=$veloc
    elgrp1(nparm=20) # wedge
      icoef2 = 103 #  Newtonian
-     icoef3 = 1   # intrule
+     icoef3 = 0   # intrule
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
@@ -387,7 +392,7 @@ end
 coefficients, sequence_number=$veloc2, problem=$veloc2
    elgrp2(nparm=20) # slab
      icoef2 = 103 #  Newtonian
-     icoef3 = 1   # intrule
+     icoef3 = 0   # intrule
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
