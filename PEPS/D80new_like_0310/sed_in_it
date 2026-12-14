@@ -1,0 +1,7 @@
+for file in `ls -d [0-5]?_*`
+do
+    read sed_in
+    echo $sed_in
+    sed -i "s/32: Dsed_at_trench = 0.8/32: Dsed_at_trench = $sed_in/" $file/cornerflow_steady.in
+done < sed_in
+

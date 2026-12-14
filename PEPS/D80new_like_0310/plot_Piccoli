@@ -1,0 +1,22 @@
+region=400/900/0/6
+scale=X10c/15c
+file=Piccoli2016
+psbasemap -J$scale -R$region -K -Ba100/a0.5NWes > $file.eps
+cat 47*/time*/slabT_p040.dat | psxy -W3,blue -R -J -K -O >> $file.eps
+cat 03*/time*/slabT_p040.dat | psxy -W3,red -R -J -K -O >> $file.eps
+cat 05*/time*/slabT_p040.dat | psxy -W3,red -R -J -K -O >> $file.eps
+cat 35*/time*/slabT_p021.dat | psxy -W3,darkblue -R -J -K -O >> $file.eps
+#cat 03*/time*/slabT_z040.dat | awk '{print $1,$2*0.03234}' | psxy -W3,red,. -R -J -K -O >> $file.eps
+#cat 47*/time*/slabT_z040.dat | awk '{print $1,$2*0.03234}' | psxy  -W3,blue,. -R -J -K -O >> $file.eps
+#cat 35*/time*/slabT_z021.dat | awk '{print $1,$2*0.03234}' | psxy -W3,darkblue,. -R -J -K -O >> $file.eps
+#
+#dir2=/skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/pre2016/D80m_incorrect_GDH1
+#dir2=/skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/pre2016/D80i
+#cat $dir2/03*/time*Ol/slabT_p.dat | psxy -W3,red,- -R -J -K -O >> $file.eps
+#cat $dir2/47*/time*Ol/slabT_p.dat | psxy -W3,blue,- -R -J -K -O >> $file.eps
+#cat $dir2/35*/time*Ol/slabT_p.dat | psxy -W3,darkblue,- -R -J -K -O >> $file.eps
+
+
+echo "showpage" >> $file.eps
+ps2pdf $file.eps
+xpdf $file.pdf

@@ -1,0 +1,51 @@
+June 27 2022
+From ../D80m_Qarbi
+
+Use /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/D80m_Qarbi with line element for potential shear heating
+Need to modify mesh generation from general to triangle in 11, 15, 50
+
+ERROR:
+oceanic overriding plate has correct b.c. but still introduces CC heating. This seems to have been a problem from 2005 on and probably is in the original S10 models.
+Keep this for now to make sure 0619 version can reproduce 0310 version of D80m_Qarbi
+Fix moving forward.
+
+ERROR:
+Age for Kyushu was entered as 53 instead of 27 Ma. Doesn't seem to be a problem elsewhere (yet). Kept for consistency for now
+
+Further minor errors (discovered after D80m_Qarbi was set up): z3 is not always correct. Should be minor. Fixed now.
+
+
+October 27, 2022
+
+Renamed directory D80 and make an attempt at recreating S10 as intended (without the errors). 
+Errors we have introduced and sometimes fixed:
+  1) GDH1 boundary condition error
+  2) continental crust heating seemed always 'on' 
+  3) sometimes depths of mid-crustal layer were off
+  4) some age entries were wrong
+Variations we have made:
+  e.g., D80m - integration to 40 or 60 Myr for all.
+
+Switch to automatic build of cornerflow.in from template (cornerflow_form.in) using script create_from_form. 
+Restore crustal parameters from /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/pre2016/D80m_0705 in file moho.
+Parameter input files built from T2 SZ56 goog spreadsheet.
+
+Difference for steady_Ol are rather small compared to  $W5/subduction/Syracuse/D80m_Qarbi/farbi_0/ except for 44_Kyushu, but that is because the age of the incoming lithosphere was somehow corrupted.
+
+
+March 25 2023
+Building D80sterf
+Based on $W5/subduction/Syracuse/0619/D80sterf as used for PEPS Intro Review 2023 comparison with TF.
+0619/D80sterf was mostly finished in July 2020 and has some issues
+   1) errors in S10 D80 models had not been fully corrected
+   2) solution of velocity in slab seems to lead to strange memory problems with 0619, 1020, 0421. Mostly that fnv003 bails on T being -290 or so while T looks just fine.
+      errors only show up in timedep_Ol. Get worse with smaller dtcfl. All but 47 complete with cfl=2.
+Changes from D80/D80m, mostly following Abers 2020 Geosphere:
+1) Tm=1350
+2) erf at trench side with max age 100 Ma
+3) grid in 80 and 82.5 depth points at slab surface
+4) provide automatic build for */cornerflow_steady.in using create_from_form and cornerflow_form.in.
+5) if GDH1 is used compute from original function for Ttot=1450 at 95 km and limit by adiabat
+6) use T b.c. without adiabat; add back in in userout
+
+

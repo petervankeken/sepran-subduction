@@ -1,0 +1,6 @@
+for d in `ls -d [0-6][0-9]_*`
+do
+  cd $d
+  sbatch *.slurm
+  cd ..
+done
