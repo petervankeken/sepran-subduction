@@ -1,0 +1,3 @@
+rm *.o
+compiledbg spl*f90
+seplinkdbg mysepmesh.f90

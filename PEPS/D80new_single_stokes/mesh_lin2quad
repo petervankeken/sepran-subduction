@@ -1,0 +1,13 @@
+for d in `ls -d [0-6][0-9]_*`
+do
+   cd $d
+   echo $d
+   cp sepmesh.in sepmesh_lin.in
+   sed -i -e 's/cparam1/cparam2/' sepmesh.in
+   sed -i -e 's/triangle3/triangle4/' sepmesh.in
+   sed -i -e 's/cline1/cline2/' sepmesh.in
+   sed -i -e 's/unit=1/unit=2/' sepmesh.in
+   sed -i -e 's/general3/general4/' sepmesh.in
+   ../mysepmesh < sepmesh.in | tail -n 3
+cd ..
+done

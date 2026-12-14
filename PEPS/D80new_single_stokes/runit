@@ -1,0 +1,7 @@
+#/bin/bash
+for file in `ls -d [0-5]?_*` 
+do
+   cd $file
+   qsub *.qsub
+   cd ..
+done

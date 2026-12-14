@@ -1,0 +1,3 @@
+   head -n 70  $1_*/co*st*in > xx
+   head -n 70 /skye/work2/pvankeken/legato/work5/keken/subduction/Syracuse/D80m/$1_*/co*st*in > yy
+   diff xx yy

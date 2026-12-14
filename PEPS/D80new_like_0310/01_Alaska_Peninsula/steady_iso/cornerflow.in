@@ -58,7 +58,7 @@ constants
     4: temp_old=5    # old temperature vector
     5: dtdx=6        # dT/dx vector
     6: L1=3          # Use L1 norm
-    7: upwinding=3   # upwinding
+    7: upwinding=0   # upwinding
     9: maxiter=200     # maximum number of iterations
    10: secsqrt=7      # sqrt(secsqrt) vector
    11: log_viscosity=12   # log viscosity vector
@@ -174,13 +174,14 @@ structure
 
    scalar %itypv,0
    print_scalar %itypv
-   print_text 'stokes 1'
-   solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 *  ****** constant viscosity
    print_text 'stokes 2'
    solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
+   print_text 'stokes 1'
+   solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
    print_text, 'PvK: Generate temperature with isoviscous flow'
+
 *  *** generate steady state T with isoviscous rheology 
 *  *** do not do this here because we may want to start with the original initial condition for t-dependent computations
 *  solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp
@@ -207,9 +208,13 @@ structure
 
 *     *** Assume for now that one iteration on the Stokes solution is sufficient (okay for smallish timesteps)
       copy vector $veloc vector $veloc_old
+      solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
       solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
 *     *** set up new time step and provide output if necessary
+      derivatives, seq_coef=$temp, seq_deriv=$temp, problem=$temp, vector=$dtdx
+      derivatives, seq_coef=$veloc,seq_deriv=$veloc,problem=$veloc,vector=$secsqrt
+      create_vector, sequence_number=4, vector=$viscosity
       user_output, sequence_number=1
 
    end_while
@@ -234,6 +239,7 @@ structure
          print_text, 'PvK: Steady: solve Stokes equation'
 
 *        *** solve for velocity
+         solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
          solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
          print_text, ' '
@@ -291,9 +297,9 @@ end
 *  Non-symmetric matrices, profile storage
 ************************************************************
 matrix
-  storage_method=mumps,problem=$veloc   
-  storage_method=mumps,problem=$temp   
-  storage_method=mumps,problem=$veloc2
+  storage_method=profile,problem=$veloc   
+  storage_method=profile,problem=$temp   
+  storage_method=profile,problem=$veloc2
 end
 
 ************************************************************
@@ -350,7 +356,7 @@ end
 coefficients, sequence_number=$veloc, problem=$veloc
    elgrp1(nparm=20) # wedge
      icoef2 = 103 #  Newtonian
-     icoef3 = 1   # intrule
+     icoef3 = 1
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
@@ -387,7 +393,7 @@ end
 coefficients, sequence_number=$veloc2, problem=$veloc2
    elgrp2(nparm=20) # slab
      icoef2 = 103 #  Newtonian
-     icoef3 = 1   # intrule
+     icoef3 = 1
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
@@ -407,8 +413,8 @@ solve, sequence_number=1
 end
 
 solve, sequence_number=2
-# iteration_method=bicg preconditioning=ilu print_level=1  //
-#      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
+#iteration_method=bicg preconditioning=ilu print_level=1  //
+#     rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
 
 
 end

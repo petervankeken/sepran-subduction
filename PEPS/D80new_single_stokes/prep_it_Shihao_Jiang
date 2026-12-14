@@ -1,0 +1,7 @@
+for dir in 24_C_Sumatra
+do
+    mkdir -p $dir
+    cp ../$dir/timedep_Ol/*.vtu  $dir
+    cp ../$dir/timedep_Ol/*3x3.* $dir
+    cp ../$dir/region $dir
+done
