@@ -58,7 +58,7 @@ constants
     4: temp_old=5    # old temperature vector
     5: dtdx=6        # dT/dx vector
     6: L1=3          # Use L1 norm
-    7: upwinding=3   # upwinding
+    7: upwinding=0   # upwinding
     9: maxiter=200     # maximum number of iterations
    10: secsqrt=7      # sqrt(secsqrt) vector
    11: log_viscosity=12   # log viscosity vector
@@ -116,7 +116,7 @@ end
 problem $veloc # wedge
    types
      elgrp1=900  # crust
-     elgrp2=0  # slab
+     elgrp2=900  # slab
      elgrp3=0  # wedge
    essboundcond
 *    *** Essential boundary conditions are set 1) where flow components
@@ -124,7 +124,7 @@ problem $veloc # wedge
 *    *** are set below. (Make sure to treat the pressure b.c. correctly!)
      degfd1,degfd2=curves0(c202)
      degfd1,degfd2=curves200(c207)
-* reorder levels (1,2),3
+     degfd1,degfd2=curves0(c210)
 
 problem $temp
   types
@@ -136,14 +136,6 @@ problem $temp
      curves0(c206)   # inflow in back arc region
      curves0(c200)      # top of the model
 
-problem $veloc2
-  types 
-     elgrp1=0 # wedge
-     elgrp2=900 # slab
-     elgrp3=0   # crust 
-  essboundcond
-     degfd1,degfd2=curves0(c210)
-* reorder levels (1,2),3
 end
 
 *******************************************************
@@ -165,22 +157,19 @@ structure
    
    create_vector, sequence_number=1, vector=$veloc
    create_vector, sequence_number=2, vector=$temp
-   create_vector, sequence_number=3, vector=$veloc2
    plot_contour v$temp
 
    prescribe_boundary_conditions, sequence_number=1, vector=$veloc
    prescribe_boundary_conditions, sequence_number=2, vector=$temp
-   prescribe_boundary_conditions, sequence_number=3, vector=$veloc2
 
    scalar %itypv,0
    print_scalar %itypv
 *  ****** constant viscosity
-   print_text 'stokes 2'
-   solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
    print_text 'stokes 1'
    solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
    print_text, 'PvK: Generate temperature with isoviscous flow'
+
 *  *** generate steady state T with isoviscous rheology 
 *  *** do not do this here because we may want to start with the original initial condition for t-dependent computations
 *  solve_linear_system, seq_coef=$temp , seq_solve=$temp , vector=$temp
@@ -208,9 +197,11 @@ structure
 *     *** Assume for now that one iteration on the Stokes solution is sufficient (okay for smallish timesteps)
       copy vector $veloc vector $veloc_old
       solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
-      solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
 
 *     *** set up new time step and provide output if necessary
+      derivatives, seq_coef=$temp, seq_deriv=$temp, problem=$temp, vector=$dtdx
+      derivatives, seq_coef=$veloc,seq_deriv=$veloc,problem=$veloc,vector=$secsqrt
+      create_vector, sequence_number=4, vector=$viscosity
       user_output, sequence_number=1
 
    end_while
@@ -235,7 +226,6 @@ structure
          print_text, 'PvK: Steady: solve Stokes equation'
 
 *        *** solve for velocity
-         solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
          solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
          print_text, ' '
@@ -293,9 +283,8 @@ end
 *  Non-symmetric matrices, profile storage
 ************************************************************
 matrix
-  storage_method=mumps,problem=$veloc   
-  storage_method=mumps,problem=$temp   
-  storage_method=mumps,problem=$veloc2
+  storage_method=profile,problem=$veloc   
+  storage_method=profile,problem=$temp   
 end
 
 ************************************************************
@@ -306,17 +295,14 @@ essential boundary conditions $veloc, sequence_number=1
 *  *** Velocity in the slab.
    curves0(c202),degfd1,func=10
    curves0(c202),degfd2,func=11
+   curves0(c210),degfd1,func=20
+   curves0(c210),degfd2,func=21
 end
 essential boundary conditions $temp, sequence_number=2
 *  *** inflow boundary
    curves0(c203),func=1     
 *  *** Crustal + upper mantle part at outflow
    curves0(c206),func=2
-end
-essential boundary conditions $veloc2, sequence_number=3
-*  *** Velocity in the slab without reduction
-   curves0(c210),degfd1,func=20
-   curves0(c210),degfd2,func=21
 end
 
 
@@ -330,8 +316,6 @@ create vector, problem $veloc, sequence_number=1
 end
 create vector, problem $temp,sequence_number=2
   func=2
-end
-create vector, problem $veloc2, sequence_number=3
 end
 create vector, problem=$veloc, sequence_number=4
   type=vector of special structure V1
@@ -352,7 +336,14 @@ end
 coefficients, sequence_number=$veloc, problem=$veloc
    elgrp1(nparm=20) # wedge
      icoef2 = 103 #  Newtonian
-     icoef3 = 1   # intrule
+     icoef3 = 1
+     icoef5 = 0   # Stokes flow
+     coef6  = $eps # Penalty function parameter
+     coef7  = $rho  # density (constant 1)
+     coef12 = $eta  # viscosity  (constant 1)
+   elgrp2(nparm=20) # wedge
+     icoef2 = 103 #  Newtonian
+     icoef3 = 1
      icoef5 = 0   # Stokes flow
      coef6  = $eps # Penalty function parameter
      coef7  = $rho  # density (constant 1)
@@ -373,8 +364,8 @@ coefficients, sequence_number=$temp, problem=$temp
      icoef2 = $upwinding  # 
      coef6 = 1.24   # diffusivity (based on k=3.1)
      coef9 = coef6
-     coef12 = old solution $veloc2, degree of freedom 1 # func = 10
-     coef13 = old solution $veloc2, degree of freedom 2 # func = 11
+     coef12 = old solution $veloc, degree of freedom 1 # func = 10
+     coef13 = old solution $veloc, degree of freedom 2 # func = 11
      coef17=$rho
 
    elgrp3(nparm=20) # CRUST + STATIONARY MANTLE
@@ -385,18 +376,6 @@ coefficients, sequence_number=$temp, problem=$temp
      coef17=$rhoc
 
 end
-
-coefficients, sequence_number=$veloc2, problem=$veloc2
-   elgrp2(nparm=20) # slab
-     icoef2 = 103 #  Newtonian
-     icoef3 = 1   # intrule
-     icoef5 = 0   # Stokes flow
-     coef6  = $eps # Penalty function parameter
-     coef7  = $rho  # density (constant 1)
-     coef12 = $eta  # viscosity  (constant 1)
-end
-
-
 
 
 ****************************************************
@@ -409,15 +388,8 @@ solve, sequence_number=1
 end
 
 solve, sequence_number=2
-# iteration_method=bicg preconditioning=ilu print_level=1  //
-#      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
-
-
-end
-
-solve, sequence_number=3
-# iteration_method=bicg preconditioning=ilu print_level=1  //
-#      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
+#iteration_method=bicg preconditioning=ilu print_level=1  //
+#     rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
 
 
 end
