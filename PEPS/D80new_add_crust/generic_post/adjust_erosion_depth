@@ -1,0 +1,2 @@
+#!/bin/bash
+sed -e 's/y_erosion_complete = 25/y_erosion_complete = 15/'

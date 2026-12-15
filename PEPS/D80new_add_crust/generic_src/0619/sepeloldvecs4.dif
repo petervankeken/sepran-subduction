@@ -1,0 +1,8 @@
+> is file in local directory
+< is file in SEPRAN directory
+70d69
+< !     ERTRACE        Prints trace back of subroutines
+93a93
+> !     debug=.true.
+287d286
+< 

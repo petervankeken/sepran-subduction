@@ -1,0 +1,17 @@
+#/bin/bash
+file=comp
+scale=X15c/15c
+region=0/1000/0/200
+
+D1=.
+D2=/skye_work/pvankeken/subduction/sepran-subduction/Syracuse/0310/D80new/01_Alaska_Peninsula
+gmt psbasemap -J$scale -R$region -K -Ba200/a50WSne > $file.eps
+cat $D1/steady_iso/slabT_z001.dat | awk '{print $3, $2}' | gmt psxy -J -R -K -O -W3,green  >> $file.eps
+cat $D2/steady_iso/slabT_z001.dat | awk '{print $3, $2}' | gmt psxy -J -R -K -O -W1,black >> $file.eps
+cat $D1/steady_Ol/slabT_z001.dat | awk '{print $3, $2}' | gmt psxy -J -R -K -O -W3,green  >> $file.eps
+cat $D2/steady_Ol/slabT_z001.dat | awk '{print $3, $2}' | gmt psxy -J -R -K -O -W1,black >> $file.eps
+cat $D1/timedep_Ol/slabT_z010.dat | awk '{print $3, $2}' | gmt psxy -J -R -K -O -W3,green,.  >> $file.eps
+cat $D2/timedep_Ol/slabT_z010.dat | awk '{print $3, $2}' | gmt psxy -J -R -K -O -W1,black,- >> $file.eps
+echo "showpage" >> $fie.eps
+okular $file.eps
+

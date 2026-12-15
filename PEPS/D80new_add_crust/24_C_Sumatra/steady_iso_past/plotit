@@ -1,0 +1,3 @@
+mv sepplot.0001 sepplot.001
+mv sepplot.0002 sepplot.002
+sepview sepplot.*

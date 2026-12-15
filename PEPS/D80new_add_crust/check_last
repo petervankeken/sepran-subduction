@@ -1,0 +1,1 @@
+for d in `ls -d ??_*`; do ls -l $d/time*/V_we* | tail -n 1; done

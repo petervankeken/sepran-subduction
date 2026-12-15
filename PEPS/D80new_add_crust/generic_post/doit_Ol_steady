@@ -1,0 +1,27 @@
+#!/bin/bash
+###### 
+#Prepare input files
+pwd
+
+mkdir -p steady_Ol
+cp cornerflow_steady.in steady_Ol/cornerflow.in
+../mysepmesh < sepmesh.in > sepmesh.out
+cp meshoutput steady_Ol
+grep '1: slab_velocity_dim' cornerflow_steady.in > slab_data
+grep age_at_trench cornerflow_steady.in >> slab_data
+grep Dsed_at_trench cornerflow_steady.in >> slab_data
+grep Dsed_at_wedge cornerflow_steady.in >> slab_data
+grep type_at_trench cornerflow_steady.in >> slab_data
+grep type_at_overriding_plate cornerflow_steady.in >> slab_data
+../generic_post/doit_parameters 
+
+# Run steady Ol case
+cd steady_Ol
+../../cornerflow < cornerflow.in > cornerflow.out
+cd ..
+
+#Interpret log file to find plot region
+grep 'regular grid has spacing' steady_Ol/*log > region_line
+sed -e 's/regular grid has spacing   3.0  with x from //' region_line | sed -e 's/and y from//' > region
+region=`cat region | awk '{print "/"$1"/"$2"/"$3"/"$4"/"}'`
+../generic_post/plotT_Ol $region 070

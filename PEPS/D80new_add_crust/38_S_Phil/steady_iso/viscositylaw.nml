@@ -1,0 +1,13 @@
+&viscositylaw
+  n_SZ=4,4
+  E_SZ=135e3,135e3
+  A_SZ=6.31e-12,6.31e-12
+  r_SZ=1,1
+  width_SZ=500,500
+  muprime_SZ=0,0 !0.03,0.03
+  z_tau_SZ=40e3  !  use SI for consistency
+  rotate_stress=T
+  !shearstresstest=T
+  !dTdztest=10
+  GW2017=T
+/

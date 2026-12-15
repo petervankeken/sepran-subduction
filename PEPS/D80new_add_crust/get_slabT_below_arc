@@ -1,0 +1,12 @@
+for dir in `ls -d [0-5]?_*`
+do
+   depth=`cat $dir/SZ.name | head -n 2 | tail -n 1 | awk '{print $2}'`
+   if [ $depth -ge 10 ]; then
+      cd $dir/timedep_Ol
+         file=`ls -d *slabpath* | tail -n 1`
+         #echo $dir $depth $file
+         slabT_below_arc=`cat $file | awk -v depth=$depth '$5==100 && -$2>depth {print $3}' | head -n 1`
+         echo $dir $depth $slabT_below_arc
+      cd ../..
+   fi
+done

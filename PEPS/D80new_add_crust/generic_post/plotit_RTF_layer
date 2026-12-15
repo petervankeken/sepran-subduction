@@ -1,0 +1,20 @@
+#!/bin/bash
+NTOT=`cat ../Summary/cross/$1.dat | wc -l`
+NCROSS=`echo $NTOT | awk '{print $1/101}'`
+echo $NTOT $NCROSS
+echo $NCROSS > ncross.dat
+#For facies we need to do the old fashioned constant 25 km still (until Brad updates the files)
+LENGTH=`echo $NCROSS | awk '{print $1*25}'`
+../generic_post/cross2layer < ../Summary/facies_cross/$1.dat > ../Summary/facies_cross_layer/$1.dat
+
+#Find length of x axis  and convert cross sections to (s,t)
+LENGTH=`cat scross.dat | tail -1 | awk '{print $1+20}'`
+../generic_post/crossRT2layer < ../Summary/cross/$1.dat > ../Summary/cross_layer/$1.dat
+
+#Convert slabpath data to (s,t) 
+NSLAB=`cat ../Summary/slabpaths/$1.dat | wc -l`
+echo $NSLAB > nslabpaths.dat
+../generic_post/slabpaths2layer < ../Summary/slabpaths/$1.dat > ../Summary/slabpaths_layer/$1.dat
+
+# Actual GMT plot
+../generic_post/plot_RTF_layer $LENGTH $1

@@ -1,0 +1,8 @@
+for file in `ls -d [0-5]?_*`
+do
+    read speed 
+    echo $speed
+    sed -i "s/59 /$speed/ " $file/cornerflow_steady.in
+    sed -i "s/# mm/  # mm/" $file/cornerflow_steady.in
+done < speeds
+
