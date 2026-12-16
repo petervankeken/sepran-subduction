@@ -1,11 +1,11 @@
 # GMT 6 Session common arguments shelf
 BEGIN GMT 6.3.0
-B	a250:T (C):/a2:P (GPa):WSne
+B	a200/a50WSne
 J	X
-JX	X7c/5c
+JX	X15c/15c
 Jx	x0.020c
-R	0/1500/0/7
+R	0/1000/0/200
 X	-7c
-Y	11c
-@L	7
+Y	5c
+@L	18
 END

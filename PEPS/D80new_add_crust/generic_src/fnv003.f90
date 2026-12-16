@@ -201,8 +201,8 @@ else if (itypv==4) then
 !          endif
 
 endif
-!fnv003=max(fnv003,1d-3)
-!fnv003=min(fnv003,1d4)
+fnv003=max(fnv003,1d-5)
+fnv003=min(fnv003,1d4)
 
 if (fnv003<=0) then
    write(6,*) 'PERROR(fnv003): viscosity <= 0'

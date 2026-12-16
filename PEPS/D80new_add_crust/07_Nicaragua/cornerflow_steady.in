@@ -58,7 +58,7 @@ constants
     4: temp_old=5    # old temperature vector
     5: dtdx=6        # dT/dx vector
     6: L1=3          # Use L1 norm
-    7: upwinding=3   # upwinding
+    7: upwinding=0   # upwinding
     9: maxiter=200     # maximum number of iterations
    10: secsqrt=7      # sqrt(secsqrt) vector
    11: log_viscosity=12   # log viscosity vector
@@ -203,6 +203,9 @@ structure
 
 *     *** Assume for now that one iteration on the Stokes solution is sufficient (okay for smallish timesteps)
       copy vector $veloc vector $veloc_old
+      print_text 't: stokes 2'
+      solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
+      print_text 't: stokes 1'
       solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
 *     *** set up new time step and provide output if necessary
@@ -230,6 +233,9 @@ structure
          print_text, 'PvK: Steady: solve Stokes equation'
 
 *        *** solve for velocity
+         print_text 's: stokes 2'
+         solve_linear_system, seq_coef=$veloc2, seq_solve=$veloc2, vector=$veloc2
+         print_text 's: stokes 1'
          solve_linear_system, seq_coef=$veloc, seq_solve=$veloc, vector=$veloc
 
          print_text, ' '
@@ -287,9 +293,9 @@ end
 *  Non-symmetric matrices, profile storage
 ************************************************************
 matrix
-  storage_method=mumps,problem=$veloc   
+  storage_method=mumps,positive_definite,problem=$veloc   
   storage_method=mumps,problem=$temp   
-  storage_method=mumps,problem=$veloc2
+  storage_method=mumps,positive_definite,problem=$veloc2
 end
 
 ************************************************************
@@ -405,6 +411,7 @@ end
 *  Specification of solution methods
 ****************************************************
 solve, sequence_number=1
+positive_definite
 # iteration_method=bicg preconditioning=ilu print_level=1  //
 #      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
 end
@@ -417,6 +424,7 @@ solve, sequence_number=2
 end
 
 solve, sequence_number=3
+positive_definite
 # iteration_method=bicg preconditioning=ilu print_level=1  //
 #      rel_accuracy=1d-8,abs_accuracy=1d-8 start=old_solution
 
