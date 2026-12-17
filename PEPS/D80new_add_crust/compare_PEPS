@@ -2,7 +2,7 @@ now=.
 then=/skye_work/pvankeken/subduction/sepran-subduction/Syracuse/0310/D80new
 gfortran -o table_it table_it.f90
 
-for d in `ls -d [0-5][0-9]_*`
+for d in `ls -d 35_*` # `ls -d [0-5][0-9]_*`
 do 
   echo $d
   n=`cat $d/SZ.name | head -n 1`
