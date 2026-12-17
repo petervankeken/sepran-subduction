@@ -1,0 +1,11 @@
+#!/bin/bash
+#PBS -N 01_Alaska_Peninsula
+#PBS -q default
+#PBS -S /bin/bash
+#PBS -r n
+#PBS -l nodes=1:ppn=1,walltime=2400:00:00
+#PBS -d .
+#PBS -V
+../generic_post/doit_iso_s
+../generic_post/doit_Ol_s
+#../generic_post/doit_Ol_td

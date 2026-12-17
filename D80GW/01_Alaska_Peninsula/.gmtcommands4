@@ -1,0 +1,24 @@
+# GMT common arguments shelf
+-Bf250:T (C):/f2:P (GPa):WSne
+-JX7c/5c
+-Jx0.020c
+-R/1.5/409.5/-228.5/-12.5/
+-x10c
+-y11c
+-jX7c/5c
+EOF
+/01_Alaska_Peninsula:WseN
+-JX7c/5c
+-Jx0.020c
+-R/1.5/409.5/-228.5/-12.5/
+-x10c
+-y11c
+-jx0.020c
+EOF
+/-228.5/-12.5
+-x10c
+-y11c
+-jx0.020c
+EOF
+c
+EOF

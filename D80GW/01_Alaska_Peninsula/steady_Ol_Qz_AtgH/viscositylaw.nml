@@ -1,0 +1,10 @@
+&viscositylaw
+  n_SZ=4,3.8
+  E_SZ=135e3,8.9e3
+  A_SZ=6.31e-12,7.94e-15
+  width_SZ=500,500
+  muprime_SZ=0.03,0.03
+  V_SZ=0,3.2e-6
+  z_tau_SZ=40e3  !  use SI for consistency
+  rotate_stress=T
+/
