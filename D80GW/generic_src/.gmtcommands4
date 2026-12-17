@@ -1,0 +1,15 @@
+# GMT common arguments shelf
+-Bf250:T (C):/f2:P (GPa):WSne
+-JX7c/5c
+-Jx0.020c
+-R0/1500/0/7
+-y11c
+-jX7c/5c
+EOF
+gato/work5/keken/subduction/Syracuse/0619/D80GW/generic_src:WseN
+-JX7c/5c
+-Jx0.020c
+-R001
+-y11c
+-jx0.020c
+EOF

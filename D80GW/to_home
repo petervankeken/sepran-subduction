@@ -1,0 +1,7 @@
+dir=`basename $PWD`
+there=~/sepran/subduction/D80GW/$dir
+
+echo $dir $there
+mkdir -p $there
+cp *.in *.pdf *.nml plot_* $there 
+tar cf - */*.nml */*.in */*.out */slab_*0 | (cd $there && tar xf -)

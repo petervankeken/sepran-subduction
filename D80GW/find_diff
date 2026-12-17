@@ -1,0 +1,13 @@
+#!/bin/bash
+in1=19_N_Antilles_even_finer/timedep_Ol/fine.out
+in1=19_N_Antilles_CW/timedep_Ol/fine.out
+in2=19_N_Antilles_finer_corner/timedep_Ol/fine.out
+head -n 1 $in1
+head -n 1 $in2
+mkdir -p diffie
+N=`cat $in1 | wc -l`
+  cat $in1 > diffie/out1
+  cat $in2 | awk '{print $3}' > diffie/out2
+  paste diffie/out1 diffie/out2 | awk '{print $1, $2,$3-$4}' > diffie/diff
+  minmax diffie/diff
+

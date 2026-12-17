@@ -1,0 +1,17 @@
+#!/bin/bash
+type=steady_iso
+num=001
+in1=19_N_Antilles/$type/*slabpaths.$num
+in2=19_N_Antilles_even_finer/$type/*slabpaths.$num
+head -n 1 $in1
+head -n 1 $in2
+mkdir -p diffie
+for ic in `seq 70 100`
+do
+  cat $in1 | awk -v ic=$ic '$5==ic {print $1, $2, $3}' > diffie/out1
+  cat $in2 | awk -v ic=$ic '$5==ic {print $3}' > diffie/out2
+  paste diffie/out1 diffie/out2 | awk '{print $1,$3-$4}' > diffie/diff_$ic
+  echo -n $ic " "
+  minmax -C diffie/diff_$ic | awk '{print $3, $4}'
+done
+

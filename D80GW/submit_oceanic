@@ -1,0 +1,7 @@
+for dir in `ls -d 19* 20* 21* 3[1-6]* 4[0-3]* 56*` # 19*
+do
+   echo $dir
+   cd $dir
+   qsub *.qsub
+   cd ..
+done

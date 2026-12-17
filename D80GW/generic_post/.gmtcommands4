@@ -1,0 +1,15 @@
+# GMT common arguments shelf
+-Bf250:T (C):/f2:P (GPa):WSne
+-JX7c/5c
+-Jx0.020c
+-R0/1500/0/7
+-x-10c
+-y11c
+-jX7c/5c
+EOF
+racuse/D80s/generic_post:WseN
+-Jx0.020c
+-R070
+-x10c
+-jx0.020c
+EOF
