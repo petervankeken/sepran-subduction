@@ -24,6 +24,7 @@
 ! *************************************************************
 real*8 function funccf(jchoice,x,y,z)
 use control
+use creep_laws
 use sepmodulecons
 implicit none
 integer :: jchoice,ichoice

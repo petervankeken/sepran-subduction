@@ -1,0 +1,14 @@
+*.dat
+*.eps
+*.pdf
+*back
+*.0??
+*.0???
+data
+data/*
+mesh
+mesh/*
+meshoutput
+sepplot.*
+mumps.info
+
