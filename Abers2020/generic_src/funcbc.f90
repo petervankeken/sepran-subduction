@@ -88,7 +88,7 @@ if (ichoice==1) then
 
    if (type_at_trench.eq.2) then
      ! *** For young slab use error function profile
-     funcbc = T_for_young_lithosphere(y-zd,age_at_trench,Tmantle) + 0.3*(depth-y)
+     funcbc = T_for_young_lithosphere(y-zd,age_at_trench,Tmantle) !+ 0.3*(depth-y)
      ! write(6,'(''funcbc: '',3f12.3)') depth,y-depth,funcbc
    else if (type_at_trench.eq.3) then
      funcbc = GDH1(zd-y,age_at_trench) ! includes adiabat
@@ -117,7 +117,7 @@ else if (ichoice==2) then
       if (y>=outflowbc_depth) then
          funcbc = crustal_geotherm(-y+zd,Tmantle) ! -0.3*y
       else 
-         funcbc = 1421.5 - 0.3*y
+         funcbc = Tmantle !- 0.3*y
       endif
    else
       write(6,*) 'PERROR(funcbc): type_of_overriding_plate=',type_of_overriding_plate

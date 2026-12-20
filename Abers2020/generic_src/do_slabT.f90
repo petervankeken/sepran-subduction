@@ -8,8 +8,8 @@ integer :: output_choice,kmesh,kprob,isol,iuser_here(*)
 real(kind=8) :: user_here(*)
 
 integer, parameter :: NFUNC=10000
-real(kind=8) :: funcx(2*NFUNC),funcy(2*NFUNC),funccf,x,y
-real(kind=8) :: Qsh,fH2O,get_pressure,zmoho,pressure,adiabat
+real(kind=8) :: funcx(2*NFUNC),funcy(2*NFUNC),funccf,x,y,temp,temp_a
+real(kind=8) :: Qsh,fH2O,get_pressure,zmoho,pressure,adiabat,topography,tau
 integer :: icurvs(2),i,ioutputstep,overriding_type
 logical :: first=.true.
 character(len=120) :: fname
@@ -48,7 +48,7 @@ if (shearstresstest) then
    deallocate(slabT)
 !  write(6,*) 'muprime: ',muprime_SZ
    return
-endif
+endif ! shearstresstest
 
 call compcr(0,kmesh,kprob,isol,0,icurvs,funcx,funcy)
 nslabT=nint(funcx(5)/2)
@@ -59,11 +59,15 @@ endif
 if (output_choice==2) then
    ! just store slab T for use in building rhsd
    do i=1,nslabT
-      slabT(1,i)=funcx(4+2*i)
-      slabT(2,i)=funcx(5+2*i)
-      slabT(3,i)=funcy(5+i)+adiabat(funcx(5+2*i))
+      x=funcx(4+2*i)
+      y=funcx(5+2*i)
+      temp=funcy(5+i)
+      temp_a=temp+adiabat(x,y)
+      slabT(1,i)=x
+      slabT(2,i)=y
+      slabT(3,i)=temp_a
       ! write(6,'(3e15.3)') slabT(:,i)
-      if (-int(slabT(2,i)*1e3_8)==int(40e3)) Tslab_at40=funcy(5+i)+adiabat(funcx(5+2*i))
+      if (-int(slabT(2,i)*1e3_8)==int(40e3)) Tslab_at40=temp_a
    enddo
    write(6,*) 'T40 = ',Tslab_at40
    filled_slabT=.true.
@@ -72,15 +76,19 @@ if (output_choice==2) then
 else if (output_choice==1) then
    write(fname,'(''slab_xzTQ.'',i3.3)') ioutputstep
    open(9,file=fname)
+   write(9,'(8a15,:)') '# x','z','T','Q','tau','Tslab','adiabat','topography' 
    do i=1,nslabT
       x=funcx(4+2*i)
       y=funcx(5+2*i)
+      temp=funcy(5+i)
+      temp_a=temp+adiabat(x,y)
       skip_slabT=.false.
       ! signal by adding 1000 that we are not going to skip nodes
       Qsh=funccf(ishearchoice+1000,x,y,0.0_8)
       ! redimensionalize
       Qsh = Qsh*0.029/11.26d0
-      write(9,'(5e15.7)') x,-y,funcy(5+i),Qsh,slabT(3,i)
+      tau = Qsh / slab_velocity_SI
+      write(9,'(8e15.7,:)') x,-y,temp_a,Qsh,tau,slabT(3,i),adiabat(x,y),topography(x)
    enddo
    close(9)
 else

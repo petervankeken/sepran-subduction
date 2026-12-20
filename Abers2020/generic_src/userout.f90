@@ -252,8 +252,9 @@ else if (isequence.eq.1) then
   rewind(9)
   depth=userp(2)
   do i=1,npcurv
+     x = funcx(4+2*i)
      y = funcx(5+2*i)
-     write(9,*) funcy(5+i)+adiabat(-y),get_pressure(-y,overriding_type,zmoho)
+     write(9,*) funcy(5+i)+adiabat(x,y),get_pressure(-y,overriding_type,zmoho)
   enddo
   close(9)
   ! *** Extract temperature along Moho ; output in (x,T)
@@ -277,9 +278,9 @@ else if (isequence.eq.1) then
   write(fname,'(''T_trench.'',i3.3)') ioutputstep
   open(9,file=fname)
   do i=1,npcurv
+     x = funcx(4+2*i)
      y = funcx(5+2*i)
-     ydim = depth-y
-     write(9,*) y,funcy(5+i)+adiabat(ydim)
+     write(9,*) y,funcy(5+i)+adiabat(x,y)
   enddo
   close(9)
 
@@ -293,9 +294,10 @@ else if (isequence.eq.1) then
   write(fname,'(''T_backarc.'',i3.3)') ioutputstep
   open(9,file=fname)
   do i=1,npcurv
+     x = funcx(4+2*i)
      y = funcx(5+2*i)
-     ydim = depth-y
-     write(9,*) y,funcy(5+i)+adiabat(ydim)
+     ydim = y-depth
+     write(9,*) y,funcy(5+i)+adiabat(x,y)
   enddo
   close(9)
 
@@ -647,12 +649,13 @@ else if (isequence.eq.1) then
      do i=1,np_slab(j)
         ip = ip_slab(j)+i-1
         p = get_pressure(-coor(2,ip),overriding_type,zmoho)
-        z = -coor(2,ip)
-        write(9,*) solint(ip)+adiabat(z),p
+        x = -coor(1,ip)
+        y = -coor(2,ip)
+        write(9,*) solint(ip)+adiabat(x,y),p
         write(10,*) coor(1,ip),coor(2,ip)
         ic = 100+j
         write(11,'(2f9.2,2f12.3,i5,i5,f12.3)') coor(1,ip),coor(2,ip), &
-            &  solint(ip)+adiabat(z),get_pressure(z,overriding_type,zmoho),ic,SZ_number,ss(i+islabstart)
+            &  solint(ip)+adiabat(x,y),get_pressure(z,overriding_type,zmoho),ic,SZ_number,ss(i+islabstart)
      enddo
      close(9)
      close(10)
@@ -695,7 +698,7 @@ else if (isequence.eq.1) then
     write(fname,'(''T.'',i3.3)') ioutputstep
     open(9,file=fname)
     do ip=1,ncoor
-       write(9,*) solint(ip)+adiabat(-coor(2,ip))
+       write(9,*) solint(ip)+adiabat(coor(1,ip),coor(2,ip))
     enddo
     close(9)
 
@@ -711,7 +714,7 @@ else if (isequence.eq.1) then
        ix = x - xcmin + 1
        iy = y - ycmin + 1
        ip1 = (iy-1)*nxpix + ix
-       write(9,'(2f9.2,2f12.3,i5,i5)') coor(1,ip),coor(2,ip),solint(ip)+adiabat(-coor(2,ip)), &
+       write(9,'(2f9.2,2f12.3,i5,i5)') coor(1,ip),coor(2,ip),solint(ip)+adiabat(coor(1,ip),coor(2,ip)), &
           &        get_pressure(-coor(2,ip),overriding_type,zmoho),ipix(ip1),SZ_number
     enddo
     close(9)

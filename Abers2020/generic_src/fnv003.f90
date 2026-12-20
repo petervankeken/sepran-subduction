@@ -116,7 +116,7 @@ if (itypv==2) then
       write(6,'(''ETA(T)'')') 
       myifirst=1
    endif
-   temp = uold(2,1) + adiabat(-y)
+   temp = uold(2,1) + adiabat(x,y)
  
    ! Mind: R = 8.3154 kJ/(mol K)
  
@@ -147,7 +147,7 @@ else if (itypv==4) then
       myifirst=1
    endif
 
-   temp = uold(2,1) + adiabat(-y)
+   temp = uold(2,1) + adiabat(x,y)
 !  write(6,*) 'temp: ',temp,secinv
 
    npower=3.5d0

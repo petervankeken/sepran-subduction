@@ -123,7 +123,7 @@ use control
 implicit none
  
 real(kind=8) :: y,Tmantle,factor,rerf,y_red
-real(kind=8) :: age,akappa,denom,depth,age_d,adiabat
+real(kind=8) :: age,akappa,denom,depth,age_d
    
 ! Don't forget to do the scaling here to provide the correct
 ! and shifted exponent for the errorfunction profile!
@@ -153,11 +153,15 @@ real(kind=8) function T_GDH1(y,age,Tmantle)
 use control
 implicit none
 real(kind=8) :: y,age,gdh1(201),dummy,ydim,dy,dt,depth
-real(kind=8) :: adiabat,Tmantle
+real(kind=8) :: adiabat,Tmantle,x=0
 integer :: ifirst,ihi,ilo,itype,n,i
 character(len=80) :: fname
 save ifirst
 data ifirst/0/
+
+
+!write(6,*) 'PERROR: T_GDH1 needs fixing of adiabat before using here'
+!call instop
 
 if (Tmantle/=1421.5d0) then
    write(6,*) 'PERROR(T_GDH1): Tpot = 1421.5'
@@ -192,7 +196,7 @@ if (ydim<=200d0) then
    dy = ydim-ilo
    dt = gdh1(ihi+1)-gdh1(ilo+1)
    T_GDH1 = gdh1(ilo+1)+dt*dy
-   T_GDH1 = T_GDH1 - adiabat(ydim)
+   T_GDH1 = T_GDH1 - adiabat(x,y)
 else
    T_GDH1 = 1421.5
 endif

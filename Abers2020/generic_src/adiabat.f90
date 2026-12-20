@@ -1,9 +1,10 @@
-real(kind=8) function adiabat(y)
+real(kind=8) function adiabat(x,y)
 implicit none
-real(kind=8) :: y
+real(kind=8) :: x,y
+real(kind=8) :: topography,depth
 
-adiabat=0
-adiabat=0.3*y
+depth = -y+topography(x)
+adiabat=-0.3*depth
 
 end function adiabat
 
