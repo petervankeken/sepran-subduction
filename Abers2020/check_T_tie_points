@@ -1,0 +1,26 @@
+print_xyT(){
+  cat $dir/sepmesh.out | awk '$1=="point" {printf( "%12.1f %12.1f\n", $3, $4)}' | tail -n 6 > $dir/tie.points
+  while read coor
+  do
+     x=`echo $coor | awk '{print $1}'`
+     y=`echo $coor | awk '{print $2}'`
+     
+     in=`ls $dir/timedep_Ol/slabT_z0?0.dat | tail -n 1`
+     T=`cat $in | awk -v y=$y '$2==-y {printf("%7.3f\n",$1)}'`
+     echo "$T"
+  done < $dir/tie.points
+}
+
+for dir in 0[1-9]_*
+do
+   #echo $dir
+   echo
+   for i in `seq 1 7`
+   do
+     echo
+   done
+   print_xyT 
+   #head -n 1 $dir/meshoutput | awk '{print "npoint= ",$6, "nelem= " $7}'
+   echo
+   echo
+done

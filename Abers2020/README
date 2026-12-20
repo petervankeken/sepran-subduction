@@ -1,0 +1,28 @@
+PvK 28 March 2018
+
+Revival of the models with Stokes solve for the slab. From pre2016/D80s.
+Modified k and timescale to be consistent with D80m_shear.
+With rho=3300 everywhere and slab velocity kinematically prescribed we get identical answer for 01_Alaska_Peninsula (steady_iso_kinslab)
+Modify rho=2700 in crust (nondim: 0.83333)
+
+
+
+PvK 9 June 2010
+
+Redo of the models D80 of Syracuse et al., 2010 with output for Marc S.'s modeling. 
+This at some point seemed to require a reordering of the element groups to place the wedge as first element group.
+
+In the timedep_Ol models the inflow boundary condition is incorrect in a few models since T is prescribed down to 95 km depth only.
+With the broader wedge it should be prescribed deeper in most cases. I set this up by looking at the velocity at this boundary
+and changing the curve that has the inflow boundary to be near the transition point from inflow or outflow.
+It would be nice to automate this at some point....
+
+comp_D80_D80m shows the difference in slab temperature (curve 100) at 100 km depth. In most cases D80m is a little (10-20 C) cooler
+than D80. In quite a few cases though, the temperature is way, way off. The slabpath T actually get cooler at depth.
+
+Inspection of earlier time steps show that in D80m the initial condition is not set. This causes the inflow b.c. below 95 km depth
+to be 0, which causes the artefacts that Marc and Geoff mentioned. The error lies in the qualifying statement in the creation of
+the temperature "func=2,surfaces(s1 to s4)". For some reason this statement should just be "func=2". No idea why this worked fine with
+Ellen and not here. Maybe due to the renumbering of the element groups? Clearly something to bring up with Guus.
+
+

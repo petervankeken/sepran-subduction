@@ -1,0 +1,12 @@
+#!/bin/bash
+for dir in `cat SZ.names`
+do
+   mkdir -p $dir
+   cp 47_*/* $dir
+   cp /skye/work/pvankeken/legato/work5/keken/subduction/Syracuse/D80s/$dir/SZ.* $dir
+   cp /skye/work/pvankeken/legato/work5/keken/subduction/Syracuse/D80s/$dir/sepmesh.in $dir
+   cd $dir
+   mv 47*qsub cornerflow.qsub
+   rm 47_*
+   cd ..
+done

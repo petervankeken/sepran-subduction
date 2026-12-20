@@ -1,0 +1,5 @@
+for file in `ls */cornerflow_steady.in`
+do
+   sed -i 's/28: H1 = 0.5200/28: H1 = 0.5253/' $file
+   sed -i 's/29: H2 =  0.108/28: H1 = 0.110/' $file
+done

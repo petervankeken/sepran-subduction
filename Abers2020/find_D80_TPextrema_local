@@ -1,0 +1,14 @@
+#!/bin/bash
+gfortran -o regularize regularize.f90
+for dir in  `ls -d [0-5]?_*`
+do
+   cat $dir/*slabpath* | awk '$5==100 {print $3, $4}' > $dir/T_top_of_crust.dat
+   N=`cat $dir/T_top_of_crust.dat | wc -l`
+   echo $N > N.dat
+   ./regularize < $dir/T_top_of_crust.dat > $dir/TP.reg
+done
+
+gfortran -o minmaxavreg minmaxavreg.f90
+./minmaxavreg > minmaxavreg.dat
+cat minmaxavreg.dat
+

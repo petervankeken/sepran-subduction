@@ -1,0 +1,76 @@
+#!/bin/bash
+file=$3
+psxy -J$1 -R$2 -G100/100/100 -Sc0.1 -O -K -P >> $file.eps <<!  #  Gabbro
+0.5 9
+!
+psxy -J$1 -R$2 -G150/80/80 -Sc0.1 -O -K -P >> $file.eps <<!  # Dikes
+0.5 8
+!
+psxy -J$1 -R$2 -G200/50/50 -Sc0.1 -O -K -P >> $file.eps <<!  # Lower Volcanics
+0.5 7
+!
+psxy -J$1 -R$2 -G250/0/0 -Sc0.1 -O -K -P >> $file.eps <<!  # Upper Volcanics
+0.5 6
+!
+psxy -J$1 -R$2 -G25/50/25 -Sc0.1 -O -K -P >> $file.eps <<!  # 0.5 km into mantle
+0.5 5
+!
+psxy -J$1 -R$2 -G50/100/50 -Sc0.1 -O -K -P >> $file.eps <<!  # 1.5 km into mantle
+0.5 4
+!
+psxy -J$1 -R$2 -G75/150/75 -Sc0.1 -O -K -P >> $file.eps <<!  # 2.5 km into mantle
+0.5 3
+!
+psxy -J$1 -R$2 -G100/200/100 -Sc0.1 -O -K -P >> $file.eps <<!  # 3.5 km into mantle
+0.5 2
+!
+psxy -J$1 -R$2 -G80/255/80 -Sc0.1 -O -K -P >> $file.eps <<!  # 4.5 km into mantle
+5.5 9
+!
+psxy -J$1 -R$2 -G60/255/60 -Sc0.1 -O -K -P >> $file.eps <<!  # 5.5 km into mantle
+5.5 8
+!
+psxy -J$1 -R$2 -G40/255/40 -Sc0.1 -O -K -P >> $file.eps <<!  # 6.5 km into mantle
+5.5 7
+!
+psxy -J$1 -R$2 -G20/255/20 -Sc0.1 -O -K -P >> $file.eps <<!  # 7.5 km into mantle
+5.5 6
+!
+psxy -J$1 -R$2 -G255/255/0 -St0.1 -W1  -O -K -P >> $file.eps <<!  # Carbonate
+5.5 4.2
+!
+psxy -J$1 -R$2 -G200/200/0 -Si0.1 -W1 -O -K -P >> $file.eps <<!  # Chert
+5.5 3.5
+!
+psxy -J$1 -R$2 -G150/150/0 -Sd0.1  -W1 -O -K -P >> $file.eps <<!  # Terrigenous
+5.5 2.8
+!
+psxy -J$1 -R$2 -G100/100/0 -Ss0.1  -W1 -O -K -P >> $file.eps <<!  # diatom
+5.5 2.1
+!
+psxy -J$1 -R$2 -G80/80/0 -St0.1  -W1 -O -K -P >> $file.eps <<!  # pelagic
+5.5 1.4
+!
+psxy -J$1 -R$2 -G50/50/0 -Sd0.1  -W1 -O -K -P >> $file.eps <<!  # turbidite
+5.5 0.7
+!
+pstext -J$1 -R$2 -O -K -P >> $file.eps <<! 
+1.0 9 8 0 0 LM Gabbro
+1.0 8 8 0 0 LM Dikes
+1.0 7 8 0 0 LM Lower volcanics
+1.0 6 8 0 0 LM Upper volcanics
+1.0 5 8 0 0 LM 0.5 km into mantle
+1.0 4 8 0 0 LM 1.5 km into mantle
+1.0 3 8 0 0 LM 2.5 km into mantle
+1.0 2 8 0 0 LM 3.5 km into mantle
+6   9 8 0 0 LM 4.5 km into mantle
+6   8 8 0 0 LM 5.5 km into mantle
+6   7 8 0 0 LM 6.5 km into mantle
+6   6 8 0 0 LM 7.5 km into mantle
+6   4.2 8 0 0 LM carbonate
+6   3.5 8 0 0 LM chert
+6   2.8 8 0 0 LM terrigenous
+6   2.1 8 0 0 LM diatom
+6   1.4 8 0 0 LM pelagic
+6   0.7 8 0 0 LM turbidite
+!

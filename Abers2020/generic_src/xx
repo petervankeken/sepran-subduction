@@ -1,0 +1,9 @@
+
+      real*8 function get_pressure(depth)
+      implicit none
+      real*8 depth
+
+      get_pressure = depth*0.03234
+
+      return
+      end

@@ -1,0 +1,150 @@
+#!/bin/bash
+gmtset LABEL_FONT_SIZE 10
+gmtset LABEL_FONT 19
+gmtset ANOT_FONT 19
+gmtset ANOT_FONT_SIZE 10
+gmtset HEADER_FONT 19
+gmtset HEADER_FONT_SIZE 10
+gmtset GRID_PEN 1
+gmtset FRAME_PEN 4
+
+name=`head -1 SZ.name`
+file=$2_RTF
+echo $file
+
+region2=$1
+region=$region2
+echo "region = $region "
+scale=x0.015c
+size2=0.03
+DY=7.0c
+DX=9.0c
+DX2=18.0c
+
+#input3km=Nic_all_3x3.txt
+inputcross=../Summary/cross/$2.dat
+inputslab=../Summary/slabpaths/$2.dat
+curve_110=steady_iso/mesh/curve_110
+
+echo $curve_110
+
+makecpt -Cpolar -T0/1500/50  -Z > T.cpt
+
+awk '{print $1, $2, $3}' $inputcross > T_cross.dat
+awk '{print $1, $2, $3}' $inputslab > T_slab.dat
+awk '$5>0 { print $1, $2, $5}' $inputcross > rocktype_cross.dat
+awk '$5>0 { print $1, $2, $5}' $inputslab > rocktype_slab.dat
+
+#echo T
+psbasemap -J$scale -R$region -Bf100WSen -K -P > $file.eps
+#pscontour -J$scale -R$region T_3x3.dat -Bf100WSen -CT.cpt -I -K -P   > $file.eps
+#xyz2grd T_3x3.dat -GT.grd -I3 -R$region2 -ZBL
+#grdimage T.grd -CT.cpt -E200 -R$region -J$scale -K -P -O >> $file.eps
+echo "20 -150 12 0 0 LB T" > legend.dat
+psxy T_slab.dat -R$region -J$scale -CT.cpt -Sc0.1 -O -K -P >> $file.eps
+psxy T_cross.dat -R$region -J$scale -CT.cpt -Sc0.1 -O -K -P >> $file.eps
+psxy $curve_110 -R$region -J$scale -O -K -P >> $file.eps
+pstext legend.dat -J$scale -R$region -O -K -P  >> $file.eps
+psscale -CT.cpt -D4/-1/5/0.5h -B500 -O -K -P  >> $file.eps
+
+psbasemap -J$scale -R$region -Bf100WSen -K -P -Y$DY -O >> $file.eps
+
+for rocktype in rocktype_slab.dat rocktype_cross.dat
+do
+   echo "rocktype is $rocktype"
+   awk '$3==201 { print $1, $2}' $rocktype > 201.dat
+   awk '$3==202 { print $1, $2}' $rocktype > 202.dat
+   awk '$3==203 { print $1, $2}' $rocktype > 203.dat
+   awk '$3==204 { print $1, $2}' $rocktype > 204.dat
+   awk '$3==205 { print $1, $2}' $rocktype > 205.dat
+   
+   awk '$3==501 { print $1, $2}' $rocktype > 501.dat
+   awk '$3==502 { print $1, $2}' $rocktype > 502.dat
+   awk '$3==503 { print $1, $2}' $rocktype > 503.dat
+   awk '$3==504 { print $1, $2}' $rocktype > 504.dat
+   awk '$3==505 { print $1, $2}' $rocktype > 505.dat
+   awk '$3==506 { print $1, $2}' $rocktype > 506.dat
+   awk '$3==507 { print $1, $2}' $rocktype > 507.dat
+   awk '$3==508 { print $1, $2}' $rocktype > 508.dat
+   
+   awk '$3==31 { print $1, $2}' $rocktype > gabbro.dat
+   awk '$3==32 { print $1, $2}' $rocktype > dikes.dat
+   awk '$3==33 { print $1, $2}' $rocktype > lowervolcanics.dat
+   awk '$3==34 { print $1, $2}' $rocktype > uppervolcanics.dat
+   
+   awk '$3==41 { print $1, $2}' $rocktype > sediment_carbonate.dat
+   awk '$3==42 { print $1, $2}' $rocktype > sediment_chert.dat
+   awk '$3==43 { print $1, $2}' $rocktype > sediment_terrigenous.dat
+   awk '$3==44 { print $1, $2}' $rocktype > sediment_diatom.dat
+   awk '$3==45 { print $1, $2}' $rocktype > sediment_pelagic.dat
+   awk '$3==46 { print $1, $2}' $rocktype > sediment_turbidite.dat
+
+
+
+  for size in 0.05 0.05
+  do
+  # mantle section
+     psxy 201.dat -R -J$scale -G25/50/25 -Sc$size -O -K -P >> $file.eps
+     psxy 501.dat -R -J$scale -G25/50/25 -Sc$size -O -K -P >> $file.eps
+     psxy 202.dat -R -J$scale -G50/100/50 -Sc$size -O -K -P >> $file.eps
+     psxy 502.dat -R -J$scale -G50/100/50 -Sc$size -O -K -P >> $file.eps
+     psxy 203.dat -R -J$scale -G75/150/75 -Sc$size -O -K -P >> $file.eps
+     psxy 503.dat -R -J$scale -G75/150/75 -Sc$size -O -K -P >> $file.eps
+     psxy 204.dat -R -J$scale -G100/200/100 -Sc$size -O -K -P >> $file.eps
+     psxy 504.dat -R -J$scale -G100/200/100 -Sc$size -O -K -P >> $file.eps
+     psxy 505.dat -R -J$scale -G80/255/80 -Sc$size -O -K -P >> $file.eps
+     psxy 506.dat -R -J$scale -G60/255/60 -Sc$size -O -K -P >> $file.eps
+     psxy 507.dat -R -J$scale -G40/255/40 -Sc$size -O -K -P >> $file.eps
+     psxy 508.dat -R -J$scale -G20/255/20 -Sc$size -O -K -P >> $file.eps
+  
+     psxy gabbro.dat -R -J$scale -G100/100/100 -Sc$size -O -K -P >> $file.eps
+     psxy dikes.dat -R -J$scale -G150/80/80 -Sc$size -O -K -P >> $file.eps
+     psxy lowervolcanics.dat -R -J$scale -G200/50/50 -Sc$size -O -K -P >> $file.eps
+     psxy uppervolcanics.dat -R -J$scale -G250/0/0 -Sc$size -O -K -P >> $file.eps
+  
+  done
+  
+  echo "plot sediments"
+  psxy sediment_carbonate.dat -R -J$scale -G255/255/0 -W1 -St$size2 -O -K -P >> $file.eps
+  psxy sediment_chert.dat -R -J$scale -G200/200/0 -W1 -Si$size2 -O -K -P >> $file.eps
+  psxy sediment_terrigenous.dat -R -J$scale -G150/150/0 -W1 -Sd$size2 -O -K -P >> $file.eps
+  psxy sediment_diatom.dat -R -J$scale -G100/100/0 -W1 -Ss$size2 -O -K -P >> $file.eps
+  psxy sediment_pelagic.dat -R -J$scale -G80/80/0 -W1 -St$size2 -O -K -P >> $file.eps
+  psxy sediment_turbidite.dat -R -J$scale -G50/50/0 -W1 -Sd$size2 -O -K -P >> $file.eps
+
+done
+
+region3=0/10/0/10
+scale2=X8c/6c
+psbasemap -R$region3 -J$scale2 -Bf1000:."$name":wsne -O -K -P -Y$DY >> $file.eps
+../generic_post/plot_legend_rocktype $scale2 $region3 $file
+
+
+echo "showpage" >> $file.eps
+ps2pdf $file.eps
+#kpdf $file.pdf
+
+exit
+
+
+#	cpt file created by: makecpt -Cjet -I -T0/5.3/0.5
+#COLOR_MODEL = RGB
+#
+#0	255	255	255	1.05	255	255	255
+#1.05 	255	0	255	1.15	255	0	255
+#1.15	255	0	255	1.25	255	0	255
+#1.25	255	0	255	1.35	255	0	255
+#1.35	255	255	255	3.05	255	255	255
+#3.05	0	100	0	3.15	0	100	0
+#3.15	0	255	0	3.25	0	255	0
+#3.25	0	200	0	3.35	0	200	0
+#3.35	0	0	255	3.45	0	0	255
+#3.45	0  	0  	150	3.55	0	0	150
+#3.55	0	0	50	3.65	0	0	50
+#3.65	255	255	255	6.05	255	255	255
+#6.05	100	0	0	6.15	100	0	0
+#6.15	200	0	0	6.25	200	0	0
+#6.25	255	0	0	6.35	255	0	0
+
+#scp $file.pdf keken@oshi:Sites/pdf
+

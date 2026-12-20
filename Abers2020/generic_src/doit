@@ -1,0 +1,21 @@
+#!/bin/bash
+rm  ../cornerflow cornerflow
+rm *.o
+ccompile rasout.c
+for file in *mod.f90
+do
+  compile $file
+done
+for file in *.f90 *.f 
+do
+  compile $file
+  if [ $? -ne 0 ]; then
+     echo 'compile failed on : ',$file
+     exit 1
+  fi
+done
+#compile_noopt fnv003.f90
+#compiledbg sepelvisc.f90
+##compiledbg el3009.f90 
+#compiledbg elm900coeffs.f90
+sepdbg cornerflow && cp cornerflow ..
