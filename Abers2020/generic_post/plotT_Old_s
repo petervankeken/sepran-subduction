@@ -32,7 +32,7 @@ $cnt -23
 !
 
 
-psbasemap -R$region -J$projection -Bf100wsne -K -P -O -Y7c >> $file.eps
+psbasemap -R$region -J$projection -Ba100wsne -K -P -O -Y7c >> $file.eps
 gawk '{if ( $5 == 5 ) print $1, $2 } ' steady_Ol_diff/"$name"_3x3.$2 | psxy -R -J$projection -G0/255/0 -Ss0.02 -O -K -P >> $file.eps
 gawk '{if ( $5 == 6 ) print $1, $2 } ' steady_Ol_diff/"$name"_3x3.$2 | psxy -R -J$projection -G0/150/0 -Ss0.02 -O -K -P >> $file.eps
 gawk '{if ( $5 == 3 ) print $1, $2 } ' steady_Ol_diff/"$name"_3x3.$2 | psxy -R -J$projection -G0/0/255  -Sc0.02 -O -K -P >> $file.eps
@@ -41,7 +41,7 @@ gawk '{if ( $5 == 1 ) print $1, $2 } ' steady_Ol_diff/"$name"_3x3.$2 | psxy -R -
 gawk '{if ( $5 == 4 ) print $1, $2 } ' steady_Ol_diff/"$name"_3x3.$2 | psxy -R -J$projection -G255/255/0 -Ss0.02 -O -K -P >> $file.eps
 
 #echo "plot slab T"
-psbasemap -R0/1500/0/7 -J$projection2 -Bf250:"T (C)":/f2:"P (GPa)":WSne -K -O -Y6c -P >> $file.eps
+psbasemap -R0/1500/0/7 -J$projection2 -Ba250:"T (C)":/a2:"P (GPa)":WSne -K -O -Y6c -P >> $file.eps
 psxy ../T_P.pal -R -J$projection2 -Ccolors.cpt -Sc0.10 -O -K -P >> $file.eps
 gawk '{if ( $5 == 4 ) print $3, $4, $3 } ' steady_Ol_diff/"$name"_cross.$2 | psxy -R -J$projection2 -Ccolors.cpt -Sc0.05 -O -K -P >> $file.eps
 gawk '{if ( $5 == 1 ) print $3, $4, $3 } ' steady_Ol_diff/"$name"_cross.$2 | psxy -R -J$projection2  -Ccolors.cpt -Sc0.05 -O -K -P >> $file.eps
@@ -52,7 +52,7 @@ cat steady_Ol_diff/"$name"_slabpaths.$2 | gawk '{if ( $5 == 107) print $3, $4 }'
 
 
 
-psbasemap -R0/1500/0/7 -J$projection2 -Bf250:"T (C)":/f2:"P (GPa)":WSne -K -O -X7c -P >> $file.eps
+psbasemap -R0/1500/0/7 -J$projection2 -Ba250:"T (C)":/a2:"P (GPa)":WSne -K -O -X7c -P >> $file.eps
 
 gawk '{if ( $5 == 4 ) print $3, $4 } ' steady_Ol_diff/"$name"_cross.$2 | psxy -R -J$projection2 -G255/255/0 -Ss0.02 -O -K -P >> $file.eps
 gawk '{if ( $5 == 3 ) print $3, $4 } ' steady_Ol_diff/"$name"_cross.$2 | psxy -R -J$projection2 -G0/0/255  -Sc0.02 -O -K -P >> $file.eps
@@ -81,7 +81,7 @@ pstext -R -J$projection2 -O -K -P >> $file.eps << !
 850 0.5 10 0 0 LM Seds
 !
 
-psbasemap -R0/1500/0/7 -J$projection2 -Bf250:"T (C)":/f2:"P (GPa)":wsne -K -O -Y5c -P >> $file.eps
+psbasemap -R0/1500/0/7 -J$projection2 -Ba250:"T (C)":/a2:"P (GPa)":wsne -K -O -Y5c -P >> $file.eps
 
 gawk '{if ( $5 == 108 ) print $3, $4 } ' steady_Ol_diff/"$name"_slabpaths.$2 | psxy -R -J$projection2 -G255/0/0  -Sc0.02 -O -K -P >> $file.eps
 gawk '{if ( $5 == 109 ) print $3, $4 } ' steady_Ol_diff/"$name"_slabpaths.$2 | psxy -R -J$projection2 -G255/0/0  -Sc0.02 -O -K -P >> $file.eps
@@ -100,7 +100,7 @@ gawk '{if ( $5 == 99 ) print $3, $4 } ' steady_Ol_diff/"$name"_slabpaths.$2 | ps
 cat steady_Ol_diff/"$name"_slabpaths.$2 | gawk '{if ( $5 == 100) print $3, $4 }' | psxy -R -J$projection2 -K -O -P >> $file.eps
 cat steady_Ol_diff/"$name"_slabpaths.$2 | gawk '{if ( $5 == 107) print $3, $4 }' | psxy -R -J$projection2 -K -O -P >> $file.eps
 
-psbasemap -R0/1500/0/7 -J$projection2 -Bf250:"T (C)":/f2:"P (GPa)":Wsne -K -O -X-7c -P >> $file.eps
+psbasemap -R0/1500/0/7 -J$projection2 -Ba250:"T (C)":/a2:"P (GPa)":Wsne -K -O -X-7c -P >> $file.eps
 
 psxy ../T_P.pal -R -J$projection2 -Ccolors.cpt -Sc0.10 -O -K -P >> $file.eps
 gawk '{if ( $5 ==  99 ) print $3, $4, $3 } ' steady_Ol_diff/"$name"_slabpaths.$2 | psxy -R -J$projection2  -Ccolors.cpt -Sc0.05 -O -K -P >> $file.eps

@@ -2,11 +2,12 @@
 ###### 
 #Prepare input files
 pwd
+module list
 
 mkdir -p steady_Ol
 cp viscositylaw.nml steady_Ol
 cp cornerflow_steady.in steady_Ol/cornerflow.in
-../mysepmesh < sepmesh.in > sepmesh.out
+#../mysepmesh < sepmesh.in > sepmesh.out
 cp meshoutput steady_Ol
 grep '1: slab_velocity_dim' cornerflow_steady.in > slab_data
 grep age_at_trench cornerflow_steady.in >> slab_data
@@ -24,6 +25,6 @@ cd ..
 #Interpret log file to find plot region
 grep 'regular grid has spacing' steady_iso/*log > region_line
 sed -e 's/regular grid has spacing   3.0  with x from //' region_line | sed -e 's/and y from//' > region
-region=`cat region | awk '{print "/"$1"/"$2"/"$3"/"$4"/"}'`
+region=`cat region | awk '{print $1"/"$2"/"$3"/"$4}'`
 echo "region = $region"
 ../generic_post/plotT_Ol_s $region 001

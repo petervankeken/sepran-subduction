@@ -130,11 +130,11 @@ real(kind=8) :: age,akappa,denom,depth,age_d,adiabat
 !
 ! Boundary condition:
 !
-if (Tmantle/=1421.5d0) then
-   write(6,*) 'PERROR(T_for_young_lithosphere): '
-   write(6,*) 'Tmantle should be 1421.5' 
-   call instop
-endif
+!if (Tmantle/=1421.5d0) then
+!   write(6,*) 'PERROR(T_for_young_lithosphere): '
+!   write(6,*) 'Tmantle should be 1421.5' 
+!   call instop
+!endif
 age_d=age*1d6
 age_d=365d0*24d0*3600d0*age_d
 ! *** Diffusivity consistent with scaling here: mantle k=3.1, rho=3300, cp=1250
@@ -144,7 +144,6 @@ y_red=-y/denom
 T_for_young_lithosphere=Tmantle*rerf(y_red)
 ! write(6,'(''Young lithosphere: '',5f12.5)') y,y_red,T_for_young_lithosphere,rerf(y_red),age
  
-return
 end function T_for_young_lithosphere
 
 ! T_GDH1

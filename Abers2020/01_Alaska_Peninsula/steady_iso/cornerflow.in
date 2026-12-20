@@ -18,7 +18,7 @@ constants
     2: eps=0d0      # penalty function parameter
     3: rho=1         # reference density
     4: eta=1         # reference viscosity
-    5: T_mantle=1421.5 # mantle temperature
+    5: T_mantle=1350 # mantle temperature
     6: eps_loop=1d-4 # Convergence criterion for main loop
     7: shear_heating= 0  # 11.26 = non-dimensional value for 0.029 W/m^2
     8: shear_gradient=0
@@ -63,7 +63,7 @@ constants
    11: log_viscosity=12   # log viscosity vector
    12: max_subiter=20 # maximum number of subloop iterations
    13: steady_state=1 # 0=time-dependent; 1=steady-state
-   14: type_at_trench=3 # oceanic T profile: 2=error function profile 3=GDH1
+   14: type_at_trench=2 # oceanic T profile: 2=error function profile 3=GDH1
    15: type_at_overriding_plate=1 # 1=continental geotherm; 2=oceanic lithosphere
    16: my_typv = 0 #  use 0 for isoviscous, 4 for non-Newtonian
    17: viscosity = 8

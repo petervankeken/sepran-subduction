@@ -9,7 +9,7 @@ real(kind=8) :: user_here(*)
 
 integer, parameter :: NFUNC=10000
 real(kind=8) :: funcx(2*NFUNC),funcy(2*NFUNC),funccf,x,y
-real(kind=8) :: Qsh,fH2O,get_pressure,zmoho,pressure
+real(kind=8) :: Qsh,fH2O,get_pressure,zmoho,pressure,adiabat
 integer :: icurvs(2),i,ioutputstep,overriding_type
 logical :: first=.true.
 character(len=120) :: fname
@@ -61,9 +61,9 @@ if (output_choice==2) then
    do i=1,nslabT
       slabT(1,i)=funcx(4+2*i)
       slabT(2,i)=funcx(5+2*i)
-      slabT(3,i)=funcy(5+i)
+      slabT(3,i)=funcy(5+i)+adiabat(funcx(5+2*i))
       ! write(6,'(3e15.3)') slabT(:,i)
-      if (-int(slabT(2,i)*1e3_8)==int(40e3)) Tslab_at40=funcy(5+i)
+      if (-int(slabT(2,i)*1e3_8)==int(40e3)) Tslab_at40=funcy(5+i)+adiabat(funcx(5+2*i))
    enddo
    write(6,*) 'T40 = ',Tslab_at40
    filled_slabT=.true.

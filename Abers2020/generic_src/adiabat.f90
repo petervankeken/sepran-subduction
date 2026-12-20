@@ -3,7 +3,7 @@ implicit none
 real(kind=8) :: y
 
 adiabat=0
-!adiabat=0.3*y
+adiabat=0.3*y
 
 end function adiabat
 
