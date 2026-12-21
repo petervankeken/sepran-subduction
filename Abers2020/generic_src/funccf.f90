@@ -190,6 +190,7 @@ else if (ichoice>=112 .and. ichoice <=112) then
    tauF=muprime_SZ(i_SZ)*sigma_n
 
    if (Qz_S15) then
+      ! note aH2O=1
       tauV=0.5*sigma_Qz_S15(edotn_SZ(i_SZ),Told+273.15_8,pressure,1.0e0_8)
    else
      ! build up viscous stress for generic expression
