@@ -39,5 +39,6 @@ logical :: skip_slabT,filled_slabT=.false. ! parameters to identify whether T al
 integer :: ipslabT,nslabT,ishearchoice=112 ! ishearchoice=112 is GW2017
 real(kind=8),allocatable,dimension(:,:) :: slabT
 real(kind=8) :: Tslab_at40,dTdztest=7.0_8
-namelist / viscositylaw / n_SZ,E_SZ,V_SZ,A_SZ,r_SZ,m_SZ,width_SZ,ishearchoice,muprime_SZ,z_tau_SZ,rotate_stress,shearstresstest,GW2017,dTdztest,f_IW19
+logical :: Qz_S15
+namelist / viscositylaw / n_SZ,E_SZ,V_SZ,A_SZ,r_SZ,m_SZ,width_SZ,ishearchoice,muprime_SZ,z_tau_SZ,rotate_stress,shearstresstest,GW2017,dTdztest,f_IW19,Qz_S15
 end module control

@@ -33,7 +33,7 @@ real(kind=8) :: shear_gradient,shear_heating,depth,velocity_dim
 real(kind=8) :: z2,z3,z4,H1,H2,H3,velocity_SI,sigma_n
 real(kind=8) :: shear_heating_max_depth
 real(kind=8) :: shear_heating_taper_distance,max_heating_depth
-real(kind=8) :: trench_depth,topography,zmoho,fH2O
+real(kind=8) :: trench_depth,topography,zmoho,fH2Op
 real(kind=8) :: tauV,tauF,tau,get_pressure,Told,zd,pressure
 integer :: crustal_layers,overriding_type,i_SZ
 logical :: noskip,simple_pressure,abers2020=.true.
@@ -188,23 +188,28 @@ else if (ichoice>=112 .and. ichoice <=112) then
 !  write(6,*) 'sigma_n: ',sigma_n,pressure,muprime_SZ(1:2),rotate_stress
    ! frictional stress
    tauF=muprime_SZ(i_SZ)*sigma_n
-   ! build up viscous stress
-   ! prefactor
-   tauV=1e6*An_SZ(i_SZ)
-   ! Arrhenius term
-   tauV=tauV*exp((E_SZ(i_SZ)+pressure*V_SZ(i_SZ))/(n_SZ(i_SZ)*gas_constant*(Told+273.15)))
-   ! strainrate term
-   tauV=tauV*edotn_SZ(i_SZ)
-   ! water fugacity term
-   if (r_SZ(i_SZ)>1e-6) then
-      tauV=tauV*fH2O(pressure,Told)**(-r_SZ(i_SZ)/n_SZ(i_SZ))
-   endif
-   ! limit tauV just in case
-!  tauV=min(1e20,tauV)
- 
-   if (f_IW19(i_SZ)>1e-6) tauV=f_IW19(i_SZ)*tauV
 
-   if (rotate_stress.or.abers2020) tauV=tauV/2
+   if (Qz_S15) then
+      tauV=0.5*sigma_Qz_S15(edotn_SZ(i_SZ),Told+273.15_8,pressure,1.0e0_8)
+   else
+     ! build up viscous stress for generic expression
+     ! prefactor
+     tauV=1e6*An_SZ(i_SZ)
+     ! Arrhenius term
+     tauV=tauV*exp((E_SZ(i_SZ)+pressure*V_SZ(i_SZ))/(n_SZ(i_SZ)*gas_constant*(Told+273.15)))
+     ! strainrate term
+     tauV=tauV*edotn_SZ(i_SZ)
+     ! water fugacity term
+     if (r_SZ(i_SZ)>1e-6) then
+        tauV=tauV*fH2Op(pressure,Told)**(-r_SZ(i_SZ)/n_SZ(i_SZ))
+     endif
+     ! limit tauV just in case
+    !  tauV=min(1e20,tauV)
+ 
+     if (f_IW19(i_SZ)>1e-6) tauV=f_IW19(i_SZ)*tauV
+
+     if (rotate_stress.or.abers2020) tauV=tauV/2
+   endif
 
 
    if (GW2017) then
@@ -229,7 +234,7 @@ return
 end function funccf
         
 ! water fugacity at saturation from Shinevar et al., GRL, 2015
-real(kind=8) function fH2O(P,T)
+real(kind=8) function fH2Op(P,T)
 use control
 implicit none
 real(kind=8),intent(in) :: P,T ! P in Pa, T in C
@@ -240,7 +245,7 @@ denom=gas_constant*(T+273.15)
 !if (denom<1e-9) then
 !   fH2O=666
 !else
-fH2O=5521*exp(-numer/denom)
+fH2Op=5521*exp(-numer/denom)
 !endif
 !fH2O=numer
-end function fH2O
+end function fH2Op

@@ -9,7 +9,7 @@ real(kind=8) :: user_here(*)
 
 integer, parameter :: NFUNC=10000
 real(kind=8) :: funcx(2*NFUNC),funcy(2*NFUNC),funccf,x,y,temp,temp_a
-real(kind=8) :: Qsh,fH2O,get_pressure,zmoho,pressure,adiabat,topography,tau
+real(kind=8) :: Qsh,fH2Op,get_pressure,zmoho,pressure,adiabat,topography,tau
 integer :: icurvs(2),i,ioutputstep,overriding_type
 logical :: first=.true.
 character(len=120) :: fname
@@ -42,7 +42,7 @@ if (shearstresstest) then
       ! redimensionalize
       Qsh = Qsh*0.029/11.26d0
       pressure=-2800*9.8*y*1e3
-      write(9,'(5e15.7)') slabT(2,i),slabT(3,i),Qsh,fH2O(pressure,slabT(3,i)),Qsh/slab_velocity_SI
+      write(9,'(5e15.7)') slabT(2,i),slabT(3,i),Qsh,fH2Op(pressure,slabT(3,i)),Qsh/slab_velocity_SI
    enddo
    close(9)
    deallocate(slabT)

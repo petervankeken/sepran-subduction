@@ -1,0 +1,12 @@
+&viscositylaw
+  Qz_S15=T
+  width_SZ=500,500
+  muprime_SZ=0.00,0.00
+  z_tau_SZ=40e3  !  use SI for consistency
+
+! n_SZ=4,4
+! E_SZ=135e3,135e3
+! A_SZ=6.31e-12,6.31e-12
+! r_SZ=1,1
+! rotate_stress=F
+/

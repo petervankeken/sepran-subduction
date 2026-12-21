@@ -3,28 +3,74 @@ implicit none
 real(kind=8),parameter :: R=8.3145
 contains
 
-   real(kind=8) function edot_SH25(sigma,T)
+   real(kind=8) function edot_SH25(sigma,T,P,a_H2O)
+   implicit none
    ! Shabtian & Hirth GRL 2025 for talc
    ! Eq (1): note p==1
-   real(kind=8),intent(in) :: sigma,T
-   real(kind=8), parameter :: A=exp(8.55),p=1,q=1.5,H=120e3,sigma_p=0.33e9,rmu=22e9,rn=2.0_8
+   real(kind=8),intent(in) :: sigma,T,P,a_H2O
+   real(kind=8), parameter :: A=exp(8.55),pp=1,q=1.5_8,H=120e3,sigma_p=0.33e9,rmu=22e9,rn=2.0_8
    edot_SH25 = A*(sigma/rmu)**rn*exp(-H/R/T*(1.0_8-sigma/sigma_p)**q)
    end function edot_SH25
 
-   real(kind=8) function edot_SH25_lin(sigma,T)
-   ! Shabtian & Hirth GRL 2025 for talc; linearized following Fildes&Billen 2025 S9
+   ! Burdette & Hirth JGR 2022 for antigorite
    ! Eq (1): note p==1
-   real(kind=8),intent(in) :: sigma,T
-   real(kind=8), parameter :: A=exp(8.55),p=1,q=1.5,H=120e3,sigma_p=0.33e9,rmu=22e9,sig_ref=40e6,rn=2.0_8
-   real(kind=8) :: s,gamma,A_p,Aterm,expterm
+   real(kind=8) function edot_BH22(sigma,T,P,a_H2O)
+   implicit none
+   real(kind=8),intent(in) :: sigma,T,P,a_H2O
+   real(kind=8), parameter :: A=exp(-0.624),pp=1,q=1.18_8,H=86.3e3,sigma_p=2.42e9,rmu=35e9,rn=2.0_8
+   edot_BH22 = A*(sigma/rmu)**rn*exp(-H/R/T*(1.0_8-sigma/sigma_p)**q)
+   end function edot_BH22
 
-   gamma=sig_ref/sigma_p
-   s=(H/R/T)*p*q*(1.0_8-gamma**p)**(q-1.0_8)*gamma**p
-   A_p=A/(rmu**rn) ! split out (1/rmu)^2
 
-   edot_SH25_lin = A_p * (gamma*sigma_P)**rn * exp(-H/R/T*(1.0_8-gamma**p)**q) * (sigma/gamma/sigma_p)**(s+rn)
-
-   end function edot_SH25_lin
+   subroutine sigma_from_edot(func_edot,T,P,a_H2O,edot,sigma,sigma_min,sigma_max,eps)
+   implicit none
+   real(kind=8),intent(in) :: sigma_min,sigma_max,T,P,a_H2O,edot,eps
+   real(kind=8),intent(out) :: sigma
+   interface 
+     real(kind=8) function func_edot(sigma,T,P,a_H2O)
+        real(kind=8),intent(in) :: sigma,T,P,a_H2O
+     end function func_edot
+   end interface
+   integer :: niter
+   integer, parameter :: nitermax=1000
+   real(kind=8) :: xmin,xmax,fmin,fmax,dxrel,xhalf,fhalf
+   
+    ! start bisection
+    niter=0
+    xmin=sigma_min
+    xmax=sigma_max
+    fmin=func_edot(xmin,T,P,a_H2O)-edot
+    fmax=func_edot(xmax,T,P,a_H2O)-edot
+    dxrel=(xmax-xmin)/(xmin+xmax)
+!   write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
+    if (fmin*fmax>0.0_8) then
+       !write(6,*) 'error: initial interval does not straddle 0: ',edot,xmin,xmax,fmin,fmax
+       if (fmin>fmax) then
+          sigma=sigma_min
+       else
+          sigma=sigma_max
+       endif
+       return
+    endif
+    do
+       niter=niter+1
+       xhalf=xmin+(xmax-xmin)/2
+       fhalf=func_edot(xhalf,T,P,a_H2O)-edot
+       if (fhalf*fmin<=0.0_8) then
+          ! zero is in left interval
+          xmax=xhalf
+          fmax=fhalf
+       else
+          xmin=xhalf
+          fmin=fhalf
+       endif
+       dxrel=(xmax-xmin)/(xmin+xmax)
+   !   write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
+       if (dxrel < eps .or. niter>nitermax) exit
+   enddo
+   sigma=xmin+(xmax-xmin)/2
+   
+   end subroutine sigma_from_edot
 
    ! Kameyama EPSL 1999 for dry olivine
    ! Eq (7) + Table 1
@@ -57,66 +103,137 @@ contains
 
    end function dedot_dsigma_K99
 
-   ! Kameyama EPSL 1999 for wet Westerly granite
+
+
+   ! Carter & Hansen 1983 for wet Westerly granite
    ! Eq (7) + Table 1
-   real(kind=8) function edot_CH83(sigma,T)
-   real(kind=8),intent(in) :: sigma,T
+   real(kind=8) function edot_CH83(sigma,T,P,a_H2O)
+   real(kind=8),intent(in) :: sigma,T,P,a_H2O
    real(kind=8), parameter :: A=7.94e-16,E=1.41e5,rn=1.9
 
    edot_CH83 = A*exp(-E/R/T)*sigma**rn
 
    end function edot_CH83
 
+ 
+   real(kind=8) function edot_SH25_lin(sigma,T)
+   ! Shabtian & Hirth GRL 2025 for talc; linearized following Fildes&Billen 2025 S9
+   ! Eq (1): note p==1
+   real(kind=8),intent(in) :: sigma,T
+   real(kind=8), parameter :: A=exp(8.55),p=1,q=1.5,H=120e3,sigma_p=0.33e9,rmu=22e9,sig_ref=40e6,rn=2.0_8
+   real(kind=8) :: s,gamma,A_p,Aterm,expterm
 
+   gamma=sig_ref/sigma_p
+   s=(H/R/T)*p*q*(1.0_8-gamma**p)**(q-1.0_8)*gamma**p
+   A_p=A/(rmu**rn) ! split out (1/rmu)^2
 
-   real(kind=8) function sigma_SH25(T,edot,sigma_min,sigma_max,eps)
+   edot_SH25_lin = A_p * (gamma*sigma_P)**rn * exp(-H/R/T*(1.0_8-gamma**p)**q) * (sigma/gamma/sigma_p)**(s+rn)
+
+   end function edot_SH25_lin
+
+!  water fugacity following shinevar et al., 2015
+   real(kind=8) function fH2O(T,P,a_H2O)
    implicit none
-   real(kind=8),intent(in) :: sigma_min,sigma_max,T,edot,eps
-   integer :: niter
-   integer, parameter :: nitermax=1000
-   real(kind=8) :: xmin,xmax,fmin,fmax,dxrel,xhalf,fhalf
-   
-    ! start bisection
-    niter=0
-    xmin=sigma_min
-    xmax=sigma_max
-    fmin=edot_SH25(xmin,T)-edot
-    fmax=edot_SH25(xmax,T)-edot
-    dxrel=(xmax-xmin)/(xmin+xmax)
-!   write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
-    if (fmin*fmax>0.0_8) then
-       !write(6,*) 'error: initial interval does not straddle 0: ',edot,xmin,xmax,fmin,fmax
-       if (fmin>fmax) then
-          sigma_SH25=sigma_min
-       else
-          sigma_SH25=sigma_max
-       endif
-       return
-    endif
-    do
-       niter=niter+1
-       xhalf=xmin+(xmax-xmin)/2
-       fhalf=edot_SH25(xhalf,T)-edot
-       if (fhalf*fmin<=0.0_8) then
-          ! zero is in left interval
-          xmax=xhalf
-          fmax=fhalf
-       else
-          xmin=xhalf
-          fmin=fhalf
-       endif
-       dxrel=(xmax-xmin)/(xmin+xmax)
-   !   write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
-       if (dxrel < eps .or. niter>nitermax) exit
-   enddo
-   sigma_SH25=xmin+(xmax-xmin)/2
-   
-   end function sigma_SH25
- 
- 
+   real(kind=8),intent(in) :: T,P,a_H2O
+   real(kind=8), parameter :: A1=5521e6,A2=31.28e3,A3=-2.009e-5
 
+   fH2O=a_H2O*A1*exp(-(A2+P*A3)/(R*T))  ! in Pa
+
+   end function fH2O
+
+!  creep of wet quart (Hirth et al. 2001; updated in Shrinevar et al., 2015)
+   real(kind=8) function edot_Qz_S15(sigma,T,P,a_H2O)
+   implicit none
+   real(kind=8),intent(in) :: sigma,T,P,a_H2O
+   ! Note A is in 1/s*MPa^(-r-n) so convert sigma and fH2O to MPa
+   real(kind=8),parameter :: A=6.31e-12,rn=4.0_8,rH2O=1.0_8, Q=135e3,V=0.0_8
+ 
+   edot_Qz_S15 = A * (fH2O(T,P,a_H2O)*1e-6)**rH2O * (sigma*1e-6)**rn * exp(-(Q+P*V)/(R*T) )
+
+   end function edot_Qz_S15
+
+   real(kind=8) function sigma_Qz_S15(edot,T,P,a_H2O)
+   implicit none
+   real(kind=8),intent(in) :: edot,T,P,a_H2O
+   real(kind=8),parameter :: A=6.31e-12,rn=4.0_8,rH2O=1.0_8, Q=135e3,V=0.0_8
+ 
+   ! Note A is in 1/s*MPa^(-r-n) so convert sigma and fH2O to MPa
+   sigma_Qz_S15=A**(-1.0_8/rn) * (fH2O(T,P,a_H2O)*1e-6)**(-rH2O/rn) * edot**(1.0_8/rn) * exp((Q+P*V)/(rn*R*T) )
+   ! convert to Pa
+   sigma_Qz_S15=1e6*sigma_Qz_S15
+   write(6,'(''Qz_S15: '',2e15.3,3f12.5)') edot,sigma_Qz_S15,T-273.15,P/1e9,a_H2O
+
+   end function sigma_Qz_S15
+
+   ! Hilairet et al., Science, 2007. Exponential law from their Table 1
+   real(kind=8) function edot_serp_H07_exp(sigma,T,P,a_H2O)
+   implicit none
+   real(kind=8),intent(in) :: sigma,T,P,a_H2O
+   real(kind=8), parameter :: A_p=9.8e-4,pp=1,q=2.0_8,E_p=59.9e3,tau_p=1.97e9
+   edot_serp_H07_exp = A_p * exp(-E_p/R/T*(1.0_8-sigma/tau_p)**q)
+   end function edot_serp_H07_exp
+
+   ! Hilairet et al., Science, 2007. Dislocation creep law from their Table 1
+   real(kind=8) function edot_serp_H07(sigma,T,P,a_H2O)
+   implicit none
+   real(kind=8),intent(in) :: sigma,T,P,a_H2O
+   ! Note A is in 1/s*MPa^(-r-n) so convert sigma and fH2O to MPa
+   real(kind=8),parameter :: A=2.82e-15,rn=3.8_8,rH2O=0.0_8, Q=8.9e3,V=3.2e-6_8
+ 
+   !edot_Qz_S15 = A * (fH2O(T,P,a_H2O)*1e-6)**rH2O * (sigma*1e-6)**rn * exp(-(Q+P*V)/(R*T) )
+   edot_serp_H07 = A * (sigma*1e-6)**rn * exp(-(Q+P*V)/(R*T) )
+
+   end function edot_serp_H07
+
+
+   
 
 end module creep_laws
+
+! obsolete stuff
+!   real(kind=8) function sigma_SH25(T,edot,sigma_min,sigma_max,eps)
+!   implicit none
+!   real(kind=8),intent(in) :: sigma_min,sigma_max,T,edot,eps
+!   integer :: niter
+!   integer, parameter :: nitermax=1000
+!   real(kind=8) :: xmin,xmax,fmin,fmax,dxrel,xhalf,fhalf
+!   
+!    ! start bisection
+!    niter=0
+!    xmin=sigma_min
+!    xmax=sigma_max
+!    fmin=edot_SH25(xmin,T)-edot
+!    fmax=edot_SH25(xmax,T)-edot
+!    dxrel=(xmax-xmin)/(xmin+xmax)
+!!   write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
+!    if (fmin*fmax>0.0_8) then
+!       !write(6,*) 'error: initial interval does not straddle 0: ',edot,xmin,xmax,fmin,fmax
+!       if (fmin>fmax) then
+!          sigma_SH25=sigma_min
+!       else
+!          sigma_SH25=sigma_max
+!       endif
+!       return
+!    endif
+!    do
+!       niter=niter+1
+!       xhalf=xmin+(xmax-xmin)/2
+!       fhalf=edot_SH25(xhalf,T)-edot
+!       if (fhalf*fmin<=0.0_8) then
+!          ! zero is in left interval
+!          xmax=xhalf
+!          fmax=fhalf
+!       else
+!          xmin=xhalf
+!          fmin=fhalf
+!       endif
+!       dxrel=(xmax-xmin)/(xmin+xmax)
+!   !   write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
+!       if (dxrel < eps .or. niter>nitermax) exit
+!   enddo
+!   sigma_SH25=xmin+(xmax-xmin)/2
+!   
+!   end function sigma_SH25
 
 ! MATLAB from Geoff Abers 11/17/2026
 !! function tauout = peierlsinv(T_C, gamdot)
