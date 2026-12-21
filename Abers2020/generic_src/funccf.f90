@@ -36,7 +36,7 @@ real(kind=8) :: shear_heating_taper_distance,max_heating_depth
 real(kind=8) :: trench_depth,topography,zmoho,fH2O
 real(kind=8) :: tauV,tauF,tau,get_pressure,Told,zd,pressure
 integer :: crustal_layers,overriding_type,i_SZ
-logical :: noskip,simple_pressure
+logical :: noskip,simple_pressure,abers2020=.true.
 
 ! For use with element 802 we need to skip increment in index to slabT
 ! every other step when assembling the rhsd vector but not when 
@@ -203,7 +203,7 @@ else if (ichoice>=112 .and. ichoice <=112) then
  
    if (f_IW19(i_SZ)>1e-6) tauV=f_IW19(i_SZ)*tauV
 
-   if (rotate_stress) tauV=tauV/2
+   if (rotate_stress.or.abers2020) tauV=tauV/2
 
 
    if (GW2017) then
