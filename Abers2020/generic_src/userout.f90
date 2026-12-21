@@ -280,7 +280,7 @@ else if (isequence.eq.1) then
   do i=1,npcurv
      x = funcx(4+2*i)
      y = funcx(5+2*i)
-     write(9,*) y,funcy(5+i)+adiabat(x,y)
+     write(9,*) y,funcy(5+i) !+adiabat(x,y)
   enddo
   close(9)
 
@@ -297,7 +297,7 @@ else if (isequence.eq.1) then
      x = funcx(4+2*i)
      y = funcx(5+2*i)
      ydim = y-depth
-     write(9,*) y,funcy(5+i)+adiabat(x,y)
+     write(9,*) y,funcy(5+i) !+adiabat(x,y)
   enddo
   close(9)
 

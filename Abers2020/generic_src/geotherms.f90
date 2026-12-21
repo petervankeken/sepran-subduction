@@ -110,7 +110,7 @@ else if (crustal_layers==3) then
 else 
    crustal_geotherm= T3 + q3/km*(z-z3)
 endif
-Tm_here=1421.5+0.3*z
+Tm_here=Tmantle !1421.5+0.3*z
 crustal_geotherm = min(crustal_geotherm,Tm_here)
 
 return
@@ -160,8 +160,8 @@ save ifirst
 data ifirst/0/
 
 
-!write(6,*) 'PERROR: T_GDH1 needs fixing of adiabat before using here'
-!call instop
+write(6,*) 'PERROR: T_GDH1 needs fixing of adiabat before using here'
+call instop
 
 if (Tmantle/=1421.5d0) then
    write(6,*) 'PERROR(T_GDH1): Tpot = 1421.5'
