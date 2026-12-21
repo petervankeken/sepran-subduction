@@ -170,7 +170,8 @@ else if (ichoice>=112 .and. ichoice <=112) then
    if (simple_pressure) then
       pressure=-2800*y*1e3*9.8 ! in Pa
    else
-      pressure=get_pressure(-y,overriding_type,zmoho)*1e9 ! get_pressure is in GPa
+      depth=-y+topography(x)
+      pressure=get_pressure(depth,overriding_type,zmoho)*1e9 ! get_pressure is in GPa
    endif
 
    ! figure out what creep law we use along this segment
