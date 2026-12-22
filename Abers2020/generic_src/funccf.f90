@@ -147,6 +147,11 @@ else if (ichoice>=112 .and. ichoice <=112) then
    ! Sepran fails to look up temperature for line elements when using funcc1
    ! etc. so we have to do it the roundabout way
    ! Gao and Wang 2017 style brittle/viscous stress along the plate interface
+
+   if (y<=-80) then
+      funccf=0.0_8
+      return
+   endif
    if (.not.filled_slabT) then
       write(6,*) 'PERROR(funccf):: slabT needs to be filled before calling funccf with ichoice>=112'
       call instop

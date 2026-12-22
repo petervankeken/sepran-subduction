@@ -2,17 +2,31 @@
 file=Qz
 scale=X14c/8c
 region=0/100/0/120
+G20=../01_Alaska_Peninsula_G20/subduction_steadystate_linpicard_p2p1p2.tfml.run
 
 gmt psbasemap -J$scale -R$region -K -Ba20g20:"@~t@~ (MPa)":/a20g20:"z@-f@- (km)":WS -P > $file.eps
 for mup in 0.00 0.03 0.05 0.10 0.15
 do
+ in2=$G20/mu0_$mup/rheology_WETQZ/Dc_80.0/run_0/subduction_solid.json
+ #ls -l $in2
+ #echo "cp $in ."
+ cp $in2 .
+ #ls -l subduction_solid.json
+ python3 -c "import json; d=json.load(open('subduction_solid.json')); y,t=d['slab_y'],d['tau_sh']; open('slab_tau_sh.dat','w').write(''.join(f'{a} {b}\n' for a,b in zip(y,t)))"
+   cat slab_tau_sh.dat | awk '{print $2, -$1}' | gmt psxy -J -K -R -O -W2,red1 >> $file.eps
    in=steady_Ol_Qz_$mup/slab_xzTQ.000
    tail -n +2  $in | awk '{print $5/1e6, $2}' | gmt psxy -J -K -R -O -W1 >> $file.eps
 done
+
 region=0/900/0/120
 gmt psbasemap -J$scale -R$region -K -O -Y12c -Ba100g100:"T (@.C)":/a20g20:"z@-f@- (km)":WS >> $file.eps
 for mup in 0.00 0.03 0.05 0.10 0.15
 do
+   in2=$G20/mu0_$mup/rheology_WETQZ/Dc_80.0/run_0/slab_T_98.tsv
+   cat $in2 | sed 's/\t/ /g' |  awk '{printf"%12.3f %12.3f\n", $3, -$2}'  | gmt psxy -J -K -R -O -W2,red >> $file.eps
+    #awk 'BEGIN { FS="\t"; OFS=" "; } { print $1, $2, $3 }' $in2 | awk '{print $3, -$2}' | head -n 5 # gmt psxy -J -K -R -O -W2,red >> $file.eps
+   #cat $in2 | awk '{print $3, $3, -$2, $3}' | head -n 5 # gmt psxy -J -K -R -O -W2,red >> $file.eps
+   #cat $in2 | awk '{print $3, -$2}' | head -n 5 # gmt psxy -J -K -R -O -W2,red >> $file.eps
    in=steady_Ol_Qz_$mup/slab_xzTQ.000
    tail -n +2  $in | awk '{print $3, $2}' | gmt psxy -J -K -R -O -W1 >> $file.eps
 done

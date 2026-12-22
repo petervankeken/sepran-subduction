@@ -61,7 +61,7 @@ constants
     1: n_along_slab = 7
 end
 mesh2d
-  coarse(unit=1)
+  coarse(unit=0.9)
 * ** Increase the coarseness if you want an overall reduction
 * ** of the number of elements
 
