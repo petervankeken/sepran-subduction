@@ -35,6 +35,7 @@ real(kind=8) :: shear_heating_max_depth
 real(kind=8) :: shear_heating_taper_distance,max_heating_depth
 real(kind=8) :: trench_depth,topography,zmoho,fH2Op
 real(kind=8) :: tauV,tauF,tau,get_pressure,Told,zd,pressure
+real(kind=8) :: eps_sigma=1e-3,sigma_min,sigma_max,edot
 integer :: crustal_layers,overriding_type,i_SZ
 logical :: noskip,simple_pressure,abers2020=.true.
 
@@ -185,20 +186,29 @@ else if (ichoice>=112 .and. ichoice <=112) then
    if (zd>z_tau_SZ(1)) then
       i_SZ=2
    endif
+   ! find sigma_n (in Pa)
    if (rotate_stress) then
       sigma_n=pressure/(1-muprime_SZ(i_SZ)) 
    else
       sigma_n=pressure ! maybe not correct
    endif
 !  write(6,*) 'sigma_n: ',sigma_n,pressure,muprime_SZ(1:2),rotate_stress
-   ! frictional stress
+   ! frictional stress in Pa
    tauF=muprime_SZ(i_SZ)*sigma_n
 
    if (Qz_S15) then
+
       ! note aH2O=1
-      tauV=0.5*sigma_Qz_S15(edotn_SZ(i_SZ),Told+273.15_8,pressure,1.0e0_8)
-   else
-     ! build up viscous stress for generic expression
+!     tauV=0.5*sigma_Qz_S15(edotn_SZ(i_SZ),Told+273.15_8,pressure,1.0e0_8)
+      sigma_min=1e5
+      sigma_max=300e6 ! should be under Peierls stress 
+      ! make sure to estimate tauV to be bracketed
+      tauV = (sigma_min+sigma_max)*0.5_8
+      edot = edotn_SZ(i_SZ)
+      call sigma_from_edot(edot_Qz_S15,Told+273.15_8,pressure,1.0_8,edot,tauV,sigma_min,sigma_max,eps_sigma)
+
+   else ! build up viscous stress for generic expression
+
      ! prefactor
      tauV=1e6*An_SZ(i_SZ)
      ! Arrhenius term
@@ -225,9 +235,12 @@ else if (ichoice>=112 .and. ichoice <=112) then
       ! use geometric mean
       tau = 1.0_8/(1.0_8/tauF+1.0_8/tauV)
    endif
+   ! note tau is in Pa
    funccf=tau*slab_velocity_SI
 
-!  write(6,'(''funccf112: '',e15.7,i5,8e15.7)') zd,i_SZ,Told,sigma_n,pressure,fH2O(pressure,Told),tauF,tauV,tau,funccf
+   if (nint(y*1e3)==-35000) then
+      write(6,'(''funccf112: '',e15.7,i5,10e15.7,:)') zd,i_SZ,Told,sigma_n,pressure,tauF,tauV,tau,funccf
+   endif
 !  write(6,*) muprime_SZ(i_SZ),muprime_SZ(i_SZ)*sigma_n
    ! non-dimensionalize: 11.26 is 0.029 W/m2 so
    funccf = funccf*11.26d0/0.029

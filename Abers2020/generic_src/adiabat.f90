@@ -9,6 +9,7 @@ adiabat = 0.3*depth
 end function adiabat
 
 
+! in GPa
 real(kind=8) function get_pressure(depth,overriding_type,zmoho)
 implicit none
 real(kind=8) :: depth,dpdz40,dpdz,zmoho

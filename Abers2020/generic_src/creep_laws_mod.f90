@@ -1,7 +1,48 @@
+! creep "laws" updated following discussions with Hannah Shabtian and Greg Hirth
+! In general:
+!    edot_XXX(sigma,T[,P[,a_H2O]]])
+!        sigma - differential stressa (Pa)
+!        T     - absolute temperature (K)
+!        P     - pressure (Pa)
+!        a_H2O - prefactor in [0,1] in Shrinevar 2015 water fugacity fH2O
+!        XXX:
+!          SH25
+!          Chl_SH26
+!          BH22
+!          K99
+!          CH83
+!          Qz_S15
+!          serp_H07_exp
+!          serp_H07
+!       XXX_lin: linearized version for comparison with literature 
+
+!    sigma_from_edot(func_edot,T,P,a_H2O,edot,sigma,sigma_min,sigma_max,eps)
+!      ! find sigma for edot, T, [P, aH2O] for func_edot (e.g., edot_SH25) 
+!      ! using [sigma_min,sigma_max] as initial bounds for bisection and eps as tolerance
+!
+! PvK October 2026
 module creep_laws
 implicit none
 real(kind=8),parameter :: R=8.3145
 contains
+
+   real(kind=8) function edot_Chl_SH26(sigma,T,P,a_H2O)
+   implicit none
+   ! Shabtian & Hirth 2026 for chlorite
+   ! Eq (1): note p==1
+   ! from HS Dec 2026:
+   !   mu = 46.54;  % shear modulus [GPa]
+   !   A = exp(24.03)/(mu^2); %prefactor (with shear modulus)
+   !   Ea = 201581.54; % activation energy [J/mol]
+   !   sigma_p = 1.48; % peierls stress [GPa]
+   !   p = 1;
+   !   q = 1.77;
+   real(kind=8),intent(in) :: sigma,T,P,a_H2O
+   real(kind=8), parameter :: A=exp(24.03),pp=1,q=1.7_8,H=201581.54,sigma_p=1.48e9,rmu=46.54e9,rn=2.0_8
+   real(kind=8) :: sigma_capped
+   sigma_capped = min(sigma,sigma_p*0.9)
+   edot_Chl_SH26 = A*(sigma/rmu)**rn*exp(-H/R/T*(1.0_8-sigma_capped/sigma_p)**q)
+   end function edot_chl_SH26
 
    real(kind=8) function edot_SH25(sigma,T,P,a_H2O)
    implicit none
@@ -42,9 +83,9 @@ contains
     fmin=func_edot(xmin,T,P,a_H2O)-edot
     fmax=func_edot(xmax,T,P,a_H2O)-edot
     dxrel=(xmax-xmin)/(xmin+xmax)
-!   write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
+    write(6,'(''    '',i5,5e15.5)') niter,xmin/1e6,xmax/1e6,fmin+edot,fmax+edot,dxrel
     if (fmin*fmax>0.0_8) then
-       !write(6,*) 'error: initial interval does not straddle 0: ',edot,xmin,xmax,fmin,fmax
+       write(6,*) 'error: initial interval does not straddle 0: ',edot,xmin,xmax,fmin,fmax
        if (fmin>fmax) then
           sigma=sigma_min
        else
@@ -161,7 +202,6 @@ contains
    sigma_Qz_S15=A**(-1.0_8/rn) * (fH2O(T,P,a_H2O)*1e-6)**(-rH2O/rn) * edot**(1.0_8/rn) * exp((Q+P*V)/(rn*R*T) )
    ! convert to Pa
    sigma_Qz_S15=1e6*sigma_Qz_S15
-   write(6,'(''Qz_S15: '',2e15.3,3f12.5)') edot,sigma_Qz_S15,T-273.15,P/1e9,a_H2O
 
    end function sigma_Qz_S15
 
@@ -169,8 +209,10 @@ contains
    real(kind=8) function edot_serp_H07_exp(sigma,T,P,a_H2O)
    implicit none
    real(kind=8),intent(in) :: sigma,T,P,a_H2O
-   real(kind=8), parameter :: A_p=9.8e-4,pp=1,q=2.0_8,E_p=59.9e3,tau_p=1.97e9
-   edot_serp_H07_exp = A_p * exp(-E_p/R/T*(1.0_8-sigma/tau_p)**q)
+   real(kind=8), parameter :: A_p=9.8e-4,pp=1,q=2.0_8,E_p=59.9e3,sigma_p=1.97e9
+   real(kind=8) :: sigma_capped
+   sigma_capped = min(sigma,sigma_p*0.9)
+   edot_serp_H07_exp = A_p * exp(-E_p/R/T*(1.0_8-sigma_capped/sigma_p)**q)
    end function edot_serp_H07_exp
 
    ! Hilairet et al., Science, 2007. Dislocation creep law from their Table 1
