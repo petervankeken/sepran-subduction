@@ -1,0 +1,45 @@
+<header>
+<constant name="TFVersion" type="string" value="2.0.0" />
+<constant name="GitHash" type="string" value="2316279adb44ba47f8bbcadea3137528a4e5d4b9 Tue Jun 16 11:55:31 2020 -0400" />
+<constant name="CompileTime" type="string" value="Jul 25 2020 19:22:05" />
+<constant name="StartTime" type="string" value="Sat Jul 25 20:30:46 2020" />
+<constant name="HostName" type="string" value="fodhuchtu" />
+<constant name="format" type="string" value="plain_text" />
+<field column="1" name="timestep" statistic="value" />
+<field column="2" name="ElapsedTime" statistic="value" />
+<field column="3" name="ElapsedWallTime" statistic="value" />
+<field column="4" name="dt" statistic="value" />
+<field column="5" name="Velocity" statistic="max" system="Stokes" components="2" />
+<field column="7" name="Velocity" statistic="min" system="Stokes" components="2" />
+<field column="9" name="Velocity" statistic="res_max" system="Stokes" components="2" />
+<field column="11" name="Velocity" statistic="res_min" system="Stokes" components="2" />
+<field column="13" name="Pressure" statistic="max" system="Stokes" />
+<field column="14" name="Pressure" statistic="min" system="Stokes" />
+<field column="15" name="Pressure" statistic="res_max" system="Stokes" />
+<field column="16" name="Pressure" statistic="res_min" system="Stokes" />
+<field column="17" name="SlabVelocity" statistic="max" system="Stokes" components="2" />
+<field column="19" name="SlabVelocity" statistic="min" system="Stokes" components="2" />
+<field column="21" name="SlabVelocity" statistic="res_max" system="Stokes" components="2" />
+<field column="23" name="SlabVelocity" statistic="res_min" system="Stokes" components="2" />
+<field column="25" name="SlabPressure" statistic="max" system="Stokes" />
+<field column="26" name="SlabPressure" statistic="min" system="Stokes" />
+<field column="27" name="SlabPressure" statistic="res_max" system="Stokes" />
+<field column="28" name="SlabPressure" statistic="res_min" system="Stokes" />
+<field column="29" name="SolidCourantNumber" statistic="max" system="Stokes" />
+<field column="30" name="SolidCourantNumber" statistic="min" system="Stokes" />
+<field column="31" name="PotentialTemperature" statistic="max" system="Temperature" />
+<field column="32" name="PotentialTemperature" statistic="min" system="Temperature" />
+<field column="33" name="PotentialTemperature" statistic="res_max" system="Temperature" />
+<field column="34" name="PotentialTemperature" statistic="res_min" system="Temperature" />
+<field column="35" name="MantlePotentialTemperature" statistic="max" system="Temperature" />
+<field column="36" name="MantlePotentialTemperature" statistic="min" system="Temperature" />
+<field column="37" name="Temperature" statistic="max" system="Temperature" />
+<field column="38" name="Temperature" statistic="min" system="Temperature" />
+<field column="39" name="Viscosity" statistic="max" system="Viscosity" />
+<field column="40" name="Viscosity" statistic="min" system="Viscosity" />
+<field column="41" name="Viscosity" statistic="res_max" system="Viscosity" />
+<field column="42" name="Viscosity" statistic="res_min" system="Viscosity" />
+</header>
+0 0.0000000000e+00 1.1695179111e+01 0.0000000000e+00 1.8942864067e+00 0.0000000000e+00 0.0000000000e+00 -1.9089211350e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 2.4707939193e+00 0.0000000000e+00 0.0000000000e+00 -1.9089211350e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 1.3500000000e+03 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 1.3500000000e+03 1.3500000000e+03 1.4220000000e+03 -3.0127794142e-14 1.0000000000e+04 6.0476395629e-04 1.1641532183e-10 -6.1999474565e-11 
+0 0.0000000000e+00 1.7794181394e+01 0.0000000000e+00 1.8942864067e+00 4.1293448944e-02 -1.1439729710e+00 -1.9089211350e+00 3.7230635241e-14 5.1625370645e-14 -1.9859114353e-14 -6.0396132540e-14 1.0540710173e-02 -1.6254734090e+00 7.4670358872e-15 -7.7373410413e-15 2.4707939193e+00 0.0000000000e+00 0.0000000000e+00 -1.9089211350e+00 9.8517548286e-14 7.0396813379e-14 -1.0274333467e-13 -8.4567769454e-14 3.8395475950e-02 -1.4458247239e-02 1.3037570935e-14 -1.7377831707e-14 0.0000000000e+00 0.0000000000e+00 1.3500515056e+03 0.0000000000e+00 2.2439827774e-12 -2.3057111775e-12 1.3500000000e+03 1.3500000000e+03 1.4208631034e+03 -2.2583024930e-14 1.0000000000e+04 1.5353064318e-02 3.1401914402e-10 -3.2228095366e-10 
+1 0.0000000000e+00 8.9758591298e+01 0.0000000000e+00 1.8942864067e+00 4.2870961333e-01 -2.5668039189e+00 -1.9089211350e+00 1.6951240784e-04 6.6765795573e-04 -4.7140393739e-04 -2.1018934232e-03 2.7921977125e-01 -8.6188950848e+00 1.5732857725e-15 -1.3127316617e-15 2.4707939193e+00 0.0000000000e+00 0.0000000000e+00 -1.9089211350e+00 4.6059181192e-04 5.2838907636e-04 -6.7380461953e-04 -1.3797458054e-04 8.9570510358e+01 -2.8651971542e+01 3.2486627321e-15 -2.6411368210e-15 0.0000000000e+00 0.0000000000e+00 1.3500007394e+03 0.0000000000e+00 2.2262192090e-12 -2.4715229863e-12 1.3500000000e+03 1.3500000000e+03 1.4207346184e+03 -2.1980064595e-14 1.0000000000e+04 3.1285591982e-03 4.2973624659e-11 -4.4792614062e-11 

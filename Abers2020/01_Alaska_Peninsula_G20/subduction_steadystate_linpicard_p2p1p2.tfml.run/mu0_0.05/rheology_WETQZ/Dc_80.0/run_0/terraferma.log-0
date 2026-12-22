@@ -1,0 +1,4683 @@
+Command line:
+/data/cwilson/repos/bitbucket/cwilson/global_suite_w_shearheating/01_Alaska_Peninsula/subduction_steadystate_linpicard_p2p1p2.tfml.build/build/subduction_steadystate_linpicard_p2p1p2 -vINFO -l subduction_steadystate_linpicard_p2p1p2.tfml 
+
+Relevant environment variables:
+  none
+
+terraferma_options/
+  geometry/
+    dimension/
+      __value/
+       <value>: 2 
+        rank: 0
+    mesh::Mesh/
+      name: Mesh
+      source::File/
+        name: File
+        file/
+          __value/
+           <value>: subduction
+            type: filename
+            lines: 1
+        cell/
+          __value/
+           <value>: triangle
+            lines: 1
+  io/
+    output_base_name/
+      __value/
+       <value>: subduction_solid
+        lines: 1
+    visualization/
+      element::P1/
+        name: P1
+        family/
+          __value/
+           <value>: CG
+            lines: 1
+        degree/
+          __value/
+           <value>: 1 
+            rank: 0
+    dump_periods/
+      visualization_period/
+        __value/
+         <value>: 94.8641 
+          rank: 0
+        comment: non-dim
+
+t0 = h/v0 = 1330645161290.3225 s = 0.042166755183119145 Myr
+      statistics_period/
+        __value/
+         <value>: 94.8641 
+          rank: 0
+        comment: non-dim
+
+t0 = h/v0 = 1330645161290.3225 s = 0.042166755183119145 Myr
+      detectors_period/
+        __value/
+         <value>: 94.8641 
+          rank: 0
+    detectors/
+      array::Trench/
+        name: Trench
+        python/
+          __value/
+           <value>: def val():
+  global slab
+  import numpy as np
+  x0 = slab.x[0]
+  y0 = slab.y[0]
+  yf = slab.y[-1]
+  ys = np.arange(y0, yf, -1.)
+  coords = [(x0, y) for y in ys]
+  return coords
+            type: code
+            language: python3
+            lines: 20
+      array::Surface/
+        name: Surface
+        python/
+          __value/
+           <value>: def val():
+  global slab
+  import numpy as np
+  x0 = slab.x[0]
+  y0 = slab.y[0]
+  xf = slab.x[-1]
+  xs = np.arange(x0, xf, 1.)
+  coords = [(x, max(min(y0*(1.0-x/slab.coastdistance), 0.0), y0)-1.e-8) for x in xs]
+  return coords
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer88/
+        name: SlabLayer88
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['88']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer89/
+        name: SlabLayer89
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['89']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer90/
+        name: SlabLayer90
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['90']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer91/
+        name: SlabLayer91
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['91']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer92/
+        name: SlabLayer92
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['92']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer93/
+        name: SlabLayer93
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['93']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer94/
+        name: SlabLayer94
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['94']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer95/
+        name: SlabLayer95
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['95']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer96/
+        name: SlabLayer96
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['96']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer97/
+        name: SlabLayer97
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['97']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer98/
+        name: SlabLayer98
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['98']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer99/
+        name: SlabLayer99
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['99']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer100/
+        name: SlabLayer100
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['100']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer101/
+        name: SlabLayer101
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['101']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer102/
+        name: SlabLayer102
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['102']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer103/
+        name: SlabLayer103
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['103']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer104/
+        name: SlabLayer104
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['104']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer105/
+        name: SlabLayer105
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['105']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer106/
+        name: SlabLayer106
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['106']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer107/
+        name: SlabLayer107
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['107']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer108/
+        name: SlabLayer108
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['108']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer109/
+        name: SlabLayer109
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['109']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer110/
+        name: SlabLayer110
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['110']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer111/
+        name: SlabLayer111
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['111']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+      array::SlabLayer112/
+        name: SlabLayer112
+        python/
+          __value/
+           <value>: def val():
+  factor, offset = layers['112']
+  nscoords = scoords + (factor*ssthicks + offset)*snormals
+  nmask = (nscoords[0,:] >= x0) & (nscoords[0,:] <= xf) & (nscoords[1,:] <= y0) & (nscoords[1,:] >= yf)
+  return nscoords[:,nmask].transpose()
+            type: code
+            language: python3
+            lines: 20
+  nonlinear_systems/
+    relative_error/
+      __value/
+       <value>: 5e-06 
+        rank: 0
+    absolute_error/
+      __value/
+       <value>: 5e-09 
+        rank: 0
+    max_iterations/
+      __value/
+       <value>: 100 
+        rank: 0
+    monitors: NULL
+    never_ignore_convergence_failures: NULL
+  global_parameters/
+    ufl/
+      __value/
+       <value>: e0 = v0/h/365.25/24/60/60 # 1/s
+
+x = SpatialCoordinate(us_e.cell())
+deltazsurface = Min(Max(deltaztrench*(1. - x[0]/deltaxcoast), 0.), deltaztrench)
+z = -(x[1]+deltazsurface)
+
+Tdim = Ts + T0*T + 0.3*z
+Tdim_i = Ts + T0*T_i + 0.3*z
+nexp = (n-1.)/n
+
+# wedge viscosity:
+edot = sym(grad(v))
+eII = sqrt(0.5*inner(edot, edot))
+# inverse dimensionless dislocation creep viscosity
+inv_etadisl = eta0*invAdisl*exp(-Edisl/(n*R*Tdim))*(e0**nexp)*(eII**nexp)
+# inverse dimensionless effective viscosity
+inv_etaprime = inv_etadisl + eta0/etamax
+# "harmonic mean" viscosity (actually twice the harmonic mean)
+etaprime = 1./inv_etaprime
+
+# slab viscosity:
+edotp = sym(grad(vp))
+eIIp = sqrt(0.5*inner(edotp, edotp))
+# inverse dimensionless dislocation creep viscosity
+inv_etadislp = eta0*invAdisl*exp(-Edisl/(n*R*Tdim))*(e0**nexp)*(eIIp**nexp)
+# inverse dimensionless effective viscosity
+inv_etaprimep = inv_etadislp + eta0/etamax
+# "harmonic mean" viscosity (actually twice the harmonic mean)
+etaprimep = 1./inv_etaprimep
+
+# shear heating
+plith = rho0*g*h*conditional(lt(z, deltazuc+deltazlc-deltazsurface), rhoc*z, rhoc*(deltazuc+deltazlc-deltazsurface) + rhom*(z-(deltazuc+deltazlc-deltazsurface)))
+tauf = mu0*plith/tau0
+
+Af1dim = Af1*1.e6  # MPa -> Pa
+Af2dim = Af2*1.e3  # kJ/mol -> J/mol
+
+fh2o = ah2o*Af1dim*exp(-(Af2dim + plith*Af3)/(R*Tdim))
+fh2o_i = ah2o*Af1dim*exp(-(Af2dim + plith*Af3)/(R*Tdim_i))
+
+Ashdim = Ash*(1.e6**-(rsh+nsh)) # MPa^-(rsh+nsh) s^-1 -> Pa^-(rsh+nsh) s^-1
+Eshdim = Esh*1.e3 # kJ/mol -> J/mol
+
+cdw = 2.5
+deltav = (1.0 - Min(Max(-(x[1] + cd)/cdw, 0.0), 1.0))*vconv/v0
+
+tauv_i = 0.5*((Ashdim**(-1./nsh))*((e0*h*deltav/wsh)**(1./nsh))*(fh2o_i**(-rsh/nsh))*exp((Eshdim+plith*Vsh)/(nsh*R*Tdim_i)))/tau0
+tau_i = tauv_i*tanh(tauf/tauv_i)
+
+# Domain information:
+dx_uppercrust = dx(1)
+dx_lowercrust = dx(2)
+dx_crust = dx_uppercrust + dx_lowercrust
+dx_wedgefluid = dx(3)
+dx_wedgeright = dx(4)
+dx_wedge = dx_wedgefluid + dx_wedgeright
+dx_slab = dx(5)
+dS_slabsh = dS((1,2))
+dS_slab = dS((1,2,3,4))
+        type: code
+        language: python3
+        lines: 20
+    python/
+      __value/
+       <value>: import pickle
+import numpy as np
+
+# slab file
+f = open("subduction.slab", 'rb')
+slab = pickle.load(f)
+f.close()
+
+# bounding box
+x0 = slab.x[0]
+y0 = slab.y[0]
+xf = slab.x[-1]
+yf = slab.y[-1]
+
+# vertices
+scoords = [(slab.interpcurves[0].points[0].x, slab.interpcurves[0].points[0].y)]
+scoords += [(curve.points[-1].x, curve.points[-1].y) for curve in slab.interpcurves]
+scoords = np.asarray(scoords).transpose()  # transpose now to avoid some issues later
+
+# normals
+snormals = np.stack([-slab.cs(scoords[0,:], nu=1), np.ones(scoords.shape[1])], axis=0)
+snormags = np.sqrt(np.sum(snormals**2, axis=0))
+snormals = snormals/snormags
+
+# sediment thicknesses
+import sediment_thickness as st
+z0 = st.z0
+z15 = st.z15
+y = scoords[1,:]
+ssthicks = np.where(y>y0, z0, np.where(y<-15, z15, (z0-z15)*(y-y0)/(y0+15) + z0))
+
+# set up layers
+layer_names = [str(name) for name in range(88, 113)]
+layer_factors = [0.0]*11 + [-0.5] + [-1.0]*13
+layer_offsets = np.arange(9.5, 0.0, -1).tolist() + [0.0]*3 + [-0.15, -0.45, -1.4] + np.arange(-2.5, -11, -1).tolist()
+layers = {layer_names[i]:(layer_factors[i], layer_offsets[i]) for i in range(len(layer_names))}
+        type: code
+        language: python3
+        lines: 20
+  system::Stokes/
+    name: Stokes
+    mesh::Mesh/
+      name: Mesh
+    ufl_symbol::global/
+      name: global
+      __value/
+       <value>: us
+        lines: 1
+    field::Velocity/
+      name: Velocity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: v
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Vector/
+          name: Vector
+          rank: 1
+          element::P2/
+            name: P2
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 2 
+                rank: 0
+          boundary_condition::WedgeTop/
+            name: WedgeTop
+            boundary_ids/
+              __value/
+               <value>: 10 11 
+                rank: 1
+                shape: 2
+            sub_components::All/
+              name: All
+              type::Dirichlet/
+                name: Dirichlet
+                type: boundary_condition
+                constant::dim/
+                  name: dim
+                  __value/
+                   <value>: 0 0 
+                    rank: 1
+                    shape: 2
+                    dim1: dim
+          boundary_condition::Slab/
+            name: Slab
+            boundary_ids/
+              __value/
+               <value>: 1 2 3 4 
+                rank: 1
+                shape: 4
+            sub_components::All/
+              name: All
+              type::Dirichlet/
+                name: Dirichlet
+                type: boundary_condition
+                cpp/
+                  rank: 1
+                  members/
+                    __value/
+                     <value>: GenericFunction_ptr slabt_ptr;
+double vconv, v0, cd;
+                      type: code
+                      language: cpp
+                      lines: 20
+                  initialization/
+                    __value/
+                     <value>: slabt_ptr = system()->fetch_coeff("SlabUnitTangent")->genericfunction_ptr(time());
+GenericFunction_ptr v0_ptr = system()->fetch_coeff("VelocityScale")->genericfunction_ptr(time());
+GenericFunction_ptr vconv_ptr = system()->fetch_coeff("ConvergenceSpeed")->genericfunction_ptr(time());
+GenericFunction_ptr cd_ptr = system()->fetch_coeff("CouplingDepth")->genericfunction_ptr(time());
+
+v0 = double(*std::dynamic_pointer_cast<dolfin::Constant>(v0_ptr));
+vconv = double(*std::dynamic_pointer_cast<dolfin::Constant>(vconv_ptr));
+cd = double(*std::dynamic_pointer_cast<dolfin::Constant>(cd_ptr));
+                      type: code
+                      language: cpp
+                      lines: 20
+                  eval/
+                    __value/
+                     <value>: slabt_ptr->eval(values, x, cell);
+
+for (int i = 0; i < values.size(); ++i)
+{
+  values[i] = std::min(std::max(-(x[1]+cd)/2.5, 0.0), 1.0)*vconv*values[i]/v0;
+}
+                      type: code
+                      language: cpp
+                      lines: 20
+      diagnostics/
+        include_in_statistics: NULL
+        include_in_detectors: NULL
+    field::Pressure/
+      name: Pressure
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: p
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P1/
+            name: P1
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+      diagnostics/
+        include_in_statistics: NULL
+    field::SlabVelocity/
+      name: SlabVelocity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: vp
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Vector/
+          name: Vector
+          rank: 1
+          element::P2/
+            name: P2
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 2 
+                rank: 0
+          boundary_condition::Slab/
+            name: Slab
+            boundary_ids/
+              __value/
+               <value>: 1 2 3 4 
+                rank: 1
+                shape: 4
+            sub_components::All/
+              name: All
+              type::Dirichlet/
+                name: Dirichlet
+                type: boundary_condition
+                cpp/
+                  rank: 1
+                  members/
+                    __value/
+                     <value>: GenericFunction_ptr slabt_ptr;
+double vconv, v0;
+                      type: code
+                      language: cpp
+                      lines: 20
+                  initialization/
+                    __value/
+                     <value>: slabt_ptr = system()->fetch_coeff("SlabUnitTangent")->genericfunction_ptr(time());
+GenericFunction_ptr v0_ptr = system()->fetch_coeff("VelocityScale")->genericfunction_ptr(time());
+GenericFunction_ptr vconv_ptr = system()->fetch_coeff("ConvergenceSpeed")->genericfunction_ptr(time());
+
+v0 = double(*std::dynamic_pointer_cast<dolfin::Constant>(v0_ptr));
+vconv = double(*std::dynamic_pointer_cast<dolfin::Constant>(vconv_ptr));
+                      type: code
+                      language: cpp
+                      lines: 20
+                  eval/
+                    __value/
+                     <value>: slabt_ptr->eval(values, x, cell);
+
+for (int i = 0; i < values.size(); ++i)
+{
+  values[i] = vconv*values[i]/v0;
+}
+                      type: code
+                      language: cpp
+                      lines: 20
+      diagnostics/
+        include_in_statistics: NULL
+        include_in_detectors: NULL
+    field::SlabPressure/
+      name: SlabPressure
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: pp
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P1/
+            name: P1
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+      diagnostics/
+        include_in_statistics: NULL
+    coefficient::ConvergenceSpeed/
+      name: ConvergenceSpeed
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: vconv
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.059 
+                rank: 0
+              comment: m/yr
+      diagnostics: NULL
+    coefficient::TrenchDepth/
+      name: TrenchDepth
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: deltaztrench
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 6 
+                rank: 0
+              comment: non-dim
+
+h = 1.e3 m
+      diagnostics: NULL
+    coefficient::CoastDistance/
+      name: CoastDistance
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: deltaxcoast
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 260 
+                rank: 0
+              comment: non-dim
+
+h = 1.e3 m
+      diagnostics: NULL
+    coefficient::UpperCrustThickness/
+      name: UpperCrustThickness
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: deltazuc
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 15 
+                rank: 0
+              comment: non-dim
+
+h = 1.e3 m
+      diagnostics: NULL
+    coefficient::LowerCrustThickness/
+      name: LowerCrustThickness
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: deltazlc
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 20 
+                rank: 0
+              comment: non-dim
+
+h = 1.e3 m
+      diagnostics: NULL
+    coefficient::LengthScale/
+      name: LengthScale
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: h
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1000 
+                rank: 0
+              comment: m
+      diagnostics: NULL
+    coefficient::VelocityScale/
+      name: VelocityScale
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: v0
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.023716 
+                rank: 0
+              comment: m/yr
+
+v0 = k0/rho0/cp0/h
+      diagnostics: NULL
+      comment: The convergence speed.
+    coefficient::ViscosityScale/
+      name: ViscosityScale
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: eta0
+          lines: 1
+        comment: eta_inf in Kelemen et al.
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1e+21 
+                rank: 0
+              comment: Pas
+      diagnostics: NULL
+    coefficient::ViscosityCap/
+      name: ViscosityCap
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: etamax
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1e+25 
+                rank: 0
+              comment: Pas
+      diagnostics: NULL
+    coefficient::ViscosityInversePreFactorDislocation/
+      name: ViscosityInversePreFactorDislocation
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: invAdisl
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 3.45201e-05 
+                rank: 0
+              comment: 1./[28968.6 Pas^(1/n)]
+      diagnostics: NULL
+    coefficient::ViscosityActivationEnergyDislocation/
+      name: ViscosityActivationEnergyDislocation
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Edisl
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 540000 
+                rank: 0
+              comment: J/mol
+      diagnostics: NULL
+    coefficient::ViscosityStressExponentDislocation/
+      name: ViscosityStressExponentDislocation
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: n
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 3.5 
+                rank: 0
+      diagnostics: NULL
+    coefficient::GasConstant/
+      name: GasConstant
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: R
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 8.3145 
+                rank: 0
+              comment: J/mol/K
+      diagnostics: NULL
+    coefficient::VelocityTheta/
+      name: VelocityTheta
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: thetav
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.5 
+                rank: 0
+      diagnostics: NULL
+    coefficient::SolidCourantNumber/
+      name: SolidCourantNumber
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: sc
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P0/
+            name: P0
+            family/
+              __value/
+               <value>: DG
+                lines: 1
+            degree/
+              __value/
+               <value>: 0 
+                rank: 0
+          value::Wedge/
+            name: Wedge
+            type: value
+            region_ids/
+              __value/
+               <value>: 3 4 
+                rank: 1
+                shape: 2
+            cpp/
+              rank: 0
+              members/
+                __value/
+                 <value>: GenericFunction_ptr v;
+
+mutable double v_max, dt;
+                  type: code
+                  language: cpp
+                  lines: 20
+              initialization/
+                __value/
+                 <value>: v = system()->fetch_field("Velocity")->genericfunction_ptr(time());
+                  type: code
+                  language: cpp
+                  lines: 20
+              eval/
+                __value/
+                 <value>: const dolfin::Cell dcell((*system()->mesh()), cell.index);
+dolfin::Array<double> v_values(2);
+v->eval(v_values, x, cell);
+v_max = std::max(std::abs(v_values[0]),std::abs(v_values[1]));
+dt = bucket()->timestep();
+values[0] = (v_max*dt)/(2*dcell.circumradius());
+                  type: code
+                  language: cpp
+                  lines: 20
+          value::Slab/
+            name: Slab
+            type: value
+            region_ids/
+              __value/
+               <value>: 5 
+                rank: 1
+                shape: 1
+            cpp/
+              rank: 0
+              members/
+                __value/
+                 <value>: GenericFunction_ptr v;
+
+mutable double v_max, dt;
+                  type: code
+                  language: cpp
+                  lines: 20
+              initialization/
+                __value/
+                 <value>: v = system()->fetch_field("SlabVelocity")->genericfunction_ptr(time());
+                  type: code
+                  language: cpp
+                  lines: 20
+              eval/
+                __value/
+                 <value>: const dolfin::Cell dcell((*system()->mesh()), cell.index);
+dolfin::Array<double> v_values(2);
+v->eval(v_values, x, cell);
+v_max = std::max(std::abs(v_values[0]),std::abs(v_values[1]));
+dt = bucket()->timestep();
+values[0] = (v_max*dt)/(2*dcell.circumradius());
+                  type: code
+                  language: cpp
+                  lines: 20
+          value::Crust/
+            name: Crust
+            type: value
+            region_ids/
+              __value/
+               <value>: 1 2 
+                rank: 1
+                shape: 2
+            constant/
+              __value/
+               <value>: 0 
+                rank: 0
+      diagnostics/
+        include_in_statistics: NULL
+    coefficient::SlabUnitTangent/
+      name: SlabUnitTangent
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: slabt
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Vector/
+          name: Vector
+          rank: 1
+          element::P1/
+            name: P1
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            python/
+              rank: 1
+              __value/
+               <value>: def val(x):
+  global slab, gmshtools
+  try:
+    return slab.unittangentx(x[0])
+  except AssertionError:
+    return [0.0,0.0]
+                type: code
+                language: python3
+                lines: 20
+      diagnostics: NULL
+    coefficient::CouplingDepth/
+      name: CouplingDepth
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: cd
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 80 
+                rank: 0
+      diagnostics: NULL
+    nonlinear_solver::IsoviscousStokes/
+      name: IsoviscousStokes
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: vvar = v_i
+pvar = p_i
+vpvar = vp_i
+ppvar = pp_i
+
+bv = inner(sym(grad(v_t)), 2*sym(grad(vvar))) - div(v_t)*pvar
+
+r = bv*dx_wedge
+
+bp = p_t*div(vvar)
+
+r += bp*dx_wedge
+
+bvp = inner(sym(grad(vp_t)), 2*sym(grad(vpvar))) - div(vp_t)*ppvar
+
+r += bvp*dx_slab
+
+bpp = pp_t*div(vpvar)
+
+r += bpp*dx_slab
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J=derivative(r,us_i,us_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_degree/
+          __value/
+           <value>: 6 
+            rank: 0
+        quadrature_rule::default/
+          name: default
+        snes_type::ls/
+          name: ls
+          ls_type::cubic/
+            name: cubic
+          convergence_test::default/
+            name: default
+        relative_error/
+          __value/
+           <value>: 1e-10 
+            rank: 0
+        absolute_error/
+          __value/
+           <value>: 1e-15 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 50 
+            rank: 0
+        monitors/
+          view_snes: NULL
+          residual: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::fieldsplit/
+            name: fieldsplit
+            composite_type::additive/
+              name: additive
+            fieldsplit::Stokes/
+              name: Stokes
+              field::Velocity/
+                name: Velocity
+                region_ids/
+                  __value/
+                   <value>: 3 4 
+                    rank: 1
+                    shape: 2
+              field::Pressure/
+                name: Pressure
+                region_ids/
+                  __value/
+                   <value>: 3 4 
+                    rank: 1
+                    shape: 2
+              field::SlabVelocity/
+                name: SlabVelocity
+                region_ids/
+                  __value/
+                   <value>: 5 
+                    rank: 1
+                    shape: 1
+              field::SlabPressure/
+                name: SlabPressure
+                region_ids/
+                  __value/
+                   <value>: 5 
+                    rank: 1
+                    shape: 1
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::lu/
+                  name: lu
+                  factorization_package::mumps/
+                    name: mumps
+            fieldsplit::EverythingElse/
+              name: EverythingElse
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::none/
+                  name: none
+        never_ignore_solver_failures: NULL
+      solve::at_start/
+        name: at_start
+    nonlinear_solver::LinearizedPicard/
+      name: LinearizedPicard
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: Tvar = T_i
+vvar = v_i
+pvar = p_i
+vpvar = vp_i
+ppvar = pp_i
+
+bv = inner(sym(grad(v_t)), 2*etaprime*sym(grad(vvar))) - div(v_t)*pvar
+
+r = bv*dx_wedge
+
+bp = p_t*div(vvar)
+
+r += bp*dx_wedge
+
+bvp = inner(sym(grad(vp_t)), 2*etaprimep*sym(grad(vpvar))) - div(vp_t)*ppvar
+
+r += bvp*dx_slab
+
+bpp = pp_t*div(vpvar)
+
+r += bpp*dx_slab
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J=derivative(r,us_i,us_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_degree/
+          __value/
+           <value>: 6 
+            rank: 0
+        quadrature_rule::default/
+          name: default
+        snes_type::ksponly/
+          name: ksponly
+        relative_error/
+          __value/
+           <value>: 1e-10 
+            rank: 0
+        absolute_error/
+          __value/
+           <value>: 1e-10 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 50 
+            rank: 0
+        monitors/
+          view_snes: NULL
+          residual: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::fieldsplit/
+            name: fieldsplit
+            composite_type::additive/
+              name: additive
+            fieldsplit::Stokes/
+              name: Stokes
+              field::Velocity/
+                name: Velocity
+                region_ids/
+                  __value/
+                   <value>: 3 4 
+                    rank: 1
+                    shape: 2
+              field::Pressure/
+                name: Pressure
+                region_ids/
+                  __value/
+                   <value>: 3 4 
+                    rank: 1
+                    shape: 2
+              field::SlabVelocity/
+                name: SlabVelocity
+                region_ids/
+                  __value/
+                   <value>: 5 
+                    rank: 1
+                    shape: 1
+              field::SlabPressure/
+                name: SlabPressure
+                region_ids/
+                  __value/
+                   <value>: 5 
+                    rank: 1
+                    shape: 1
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::lu/
+                  name: lu
+                  factorization_package::mumps/
+                    name: mumps
+            fieldsplit::EverythingElse/
+              name: EverythingElse
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::none/
+                  name: none
+        never_ignore_solver_failures: NULL
+      solve::in_timeloop/
+        name: in_timeloop
+    functional::SolidCourantNumberIntegral/
+      name: SolidCourantNumberIntegral
+      __value/
+       <value>: int  = sc*dx
+        type: code
+        language: python3
+        lines: 20
+      ufl_symbol::functional/
+        name: functional
+        __value/
+         <value>: int
+          lines: 1
+      form_representation::quadrature/
+        name: quadrature
+      quadrature_rule::default/
+        name: default
+      exclude_from_statistics: NULL
+    functional::SlabUnitTangentIntegral/
+      name: SlabUnitTangentIntegral
+      __value/
+       <value>: int  = inner(slabt, slabt)*dx
+        type: code
+        language: python3
+        lines: 20
+      ufl_symbol::functional/
+        name: functional
+        __value/
+         <value>: int
+          lines: 1
+      form_representation::quadrature/
+        name: quadrature
+      quadrature_rule::default/
+        name: default
+      exclude_from_statistics: NULL
+  system::Temperature/
+    name: Temperature
+    mesh::Mesh/
+      name: Mesh
+    ufl_symbol::global/
+      name: global
+      __value/
+       <value>: uT
+        lines: 1
+    field::PotentialTemperature/
+      name: PotentialTemperature
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: T
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P2/
+            name: P2
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 2 
+                rank: 0
+          initial_condition::WholeMesh/
+            name: WholeMesh
+            type: initial_condition
+            cpp/
+              rank: 0
+              members/
+                __value/
+                 <value>: GenericFunction_ptr Ti_ptr;
+                  type: code
+                  language: cpp
+                  lines: 20
+              initialization/
+                __value/
+                 <value>: Ti_ptr = system()->fetch_coeff("InitialTemperature")->genericfunction_ptr(time());
+                  type: code
+                  language: cpp
+                  lines: 20
+              eval/
+                __value/
+                 <value>: Ti_ptr->eval(values, x, cell);
+                  type: code
+                  language: cpp
+                  lines: 20
+          boundary_condition::Top/
+            name: Top
+            boundary_ids/
+              __value/
+               <value>: 5 6 
+                rank: 1
+                shape: 2
+            sub_components::All/
+              name: All
+              type::Dirichlet/
+                name: Dirichlet
+                type: boundary_condition
+                constant/
+                  __value/
+                   <value>: 0 
+                    rank: 0
+                  comment: non-dim
+
+T0 = 1 K
+          boundary_condition::Sides/
+            name: Sides
+            boundary_ids/
+              __value/
+               <value>: 7 9 16 14 
+                rank: 1
+                shape: 4
+            sub_components::All/
+              name: All
+              type::Dirichlet/
+                name: Dirichlet
+                type: boundary_condition
+                internal/
+                  rank: 0
+                  algorithm::Reference/
+                    name: Reference
+                    coefficient::InitialTemperature/
+                      name: InitialTemperature
+      diagnostics/
+        include_in_statistics: NULL
+        include_in_detectors: NULL
+    coefficient::SurfaceHeatFlux/
+      name: SurfaceHeatFlux
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: qs
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 20.9677 
+                rank: 0
+              comment: non-dim
+
+q0 = Q0*h = k0*T0/h = 3.1e-3 W/m/m
+      diagnostics: NULL
+    coefficient::SlabAge/
+      name: SlabAge
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: tslab
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 52.2 
+                rank: 0
+              comment: Myr
+      diagnostics: NULL
+    coefficient::CrustalConductivity/
+      name: CrustalConductivity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: kc
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.806452 
+                rank: 0
+              comment: non-dim
+
+k0 = km = 3.1 W/m/K
+      diagnostics: NULL
+    coefficient::MantleConductivity/
+      name: MantleConductivity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: km
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1 
+                rank: 0
+              comment: non-dim
+
+k0 = km = 3.1 W/m/K
+      diagnostics: NULL
+    coefficient::UpperCrustHeatProduction/
+      name: UpperCrustHeatProduction
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Quc
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.419355 
+                rank: 0
+              comment: non-dim
+
+Q0 = k0*T0/h/h = 3.1e-6 W/m/m/m
+      diagnostics: NULL
+    coefficient::LowerCrustHeatProduction/
+      name: LowerCrustHeatProduction
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Qlc
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.0870968 
+                rank: 0
+              comment: non-dim
+
+Q0 = k0*T0/h/h = 3.1e-6 W/m/m/m
+      diagnostics: NULL
+    coefficient::CrustalDensity/
+      name: CrustalDensity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: rhoc
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.833333 
+                rank: 0
+              comment: non-dim
+
+rho0 = 3300 kg/m/m/m
+      diagnostics: NULL
+    coefficient::MantleDensity/
+      name: MantleDensity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: rhom
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1 
+                rank: 0
+              comment: non-dim
+
+rho0 = 3300 kg/m/m/m
+      diagnostics: NULL
+    coefficient::IsobaricHeatCapacity/
+      name: IsobaricHeatCapacity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: cp
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1 
+                rank: 0
+              comment: non-dim
+
+cp0 = 1250 J/kg/K
+      diagnostics: NULL
+    coefficient::TemperatureScale/
+      name: TemperatureScale
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: T0
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1 
+                rank: 0
+              comment: K
+      diagnostics: NULL
+    coefficient::SurfaceTemperature/
+      name: SurfaceTemperature
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Ts
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 273 
+                rank: 0
+              comment: K
+      diagnostics: NULL
+    coefficient::MantlePotentialTemperature/
+      name: MantlePotentialTemperature
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Tm
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1350 
+                rank: 0
+              comment: non-dim
+
+T0 = 1 K
+      diagnostics/
+        include_in_statistics: NULL
+    coefficient::TemperatureTheta/
+      name: TemperatureTheta
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: thetaT
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.5 
+                rank: 0
+      diagnostics: NULL
+    coefficient::InitialTemperature/
+      name: InitialTemperature
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Ti
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P2/
+            name: P2
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 2 
+                rank: 0
+          value::Wedge/
+            name: Wedge
+            type: value
+            region_ids/
+              __value/
+               <value>: 1 2 3 4 
+                rank: 1
+                shape: 4
+            cpp/
+              rank: 0
+              members/
+                __value/
+                 <value>: double kc, km, quc, qlc, qm, Quc, Qlc, Qm, Tlc, Tuc, Tm, Ts, deltazc, deltazuc, deltaztrench, deltaxcoast;
+mutable double deltaz, deltazsurface;
+                  type: code
+                  language: cpp
+                  lines: 20
+              initialization/
+                __value/
+                 <value>: GenericFunction_ptr Quc_ptr = system()->fetch_coeff("UpperCrustHeatProduction")->genericfunction_ptr(time());
+GenericFunction_ptr Qlc_ptr = system()->fetch_coeff("LowerCrustHeatProduction")->genericfunction_ptr(time());
+GenericFunction_ptr deltazuc_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("UpperCrustThickness")->genericfunction_ptr(time());
+GenericFunction_ptr deltazlc_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("LowerCrustThickness")->genericfunction_ptr(time());
+GenericFunction_ptr deltaztrench_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("TrenchDepth")->genericfunction_ptr(time());
+GenericFunction_ptr deltaxcoast_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("CoastDistance")->genericfunction_ptr(time());
+GenericFunction_ptr quc_ptr = system()->fetch_coeff("SurfaceHeatFlux")->genericfunction_ptr(time());
+GenericFunction_ptr kc_ptr = system()->fetch_coeff("CrustalConductivity")->genericfunction_ptr(time());
+GenericFunction_ptr km_ptr = system()->fetch_coeff("MantleConductivity")->genericfunction_ptr(time());
+GenericFunction_ptr Tm_ptr = system()->fetch_coeff("MantlePotentialTemperature")->genericfunction_ptr(time());
+GenericFunction_ptr Ts_ptr = system()->fetch_coeff("SurfaceTemperature")->genericfunction_ptr(time());
+
+deltazuc = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltazuc_ptr));
+double deltazlc = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltazlc_ptr));
+deltaztrench = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltaztrench_ptr));
+deltaxcoast = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltaxcoast_ptr));
+Quc = double(*std::dynamic_pointer_cast<dolfin::Constant>(Quc_ptr));
+Qlc = double(*std::dynamic_pointer_cast<dolfin::Constant>(Qlc_ptr));
+quc = double(*std::dynamic_pointer_cast<dolfin::Constant>(quc_ptr));
+kc = double(*std::dynamic_pointer_cast<dolfin::Constant>(kc_ptr));
+
+km = double(*std::dynamic_pointer_cast<dolfin::Constant>(km_ptr));
+qlc = quc - deltazuc*Quc;
+qm = qlc - deltazlc*Qlc;
+Tm = double(*std::dynamic_pointer_cast<dolfin::Constant>(Tm_ptr));
+Ts = double(*std::dynamic_pointer_cast<dolfin::Constant>(Ts_ptr));
+
+Tuc = deltazuc*quc/kc - Quc*(deltazuc*deltazuc)/2.0/kc;
+Tlc = Tuc + deltazlc*qlc/kc - Qlc*(deltazlc*deltazlc)/2.0/kc;
+deltazc = deltazuc + deltazlc;
+                  type: code
+                  language: cpp
+                  lines: 20
+              eval/
+                __value/
+                 <value>: deltazsurface = std::min(std::max(deltaztrench*(1. - x[0]/deltaxcoast), 0.), deltaztrench);
+
+if (-(x[1]+deltazsurface) < deltazuc)
+{
+  deltaz = -(x[1] + deltazsurface);
+  values[0] = deltaz*quc/kc - Quc*(deltaz*deltaz)/2.0/kc;
+}
+else if (-(x[1]+deltazsurface) < deltazc)
+{
+  deltaz = -(x[1] + deltazsurface + deltazuc);
+  values[0] = Tuc + deltaz*qlc/kc - Qlc*deltaz*deltaz/2.0/kc;
+}
+else
+{
+  deltaz = -(x[1] + deltazsurface + deltazc);
+  values[0] = Tlc + deltaz*qm/km;
+}
+
+if (values[0] >= Tm)
+{
+  values[0] = Tm;
+}
+                  type: code
+                  language: cpp
+                  lines: 20
+              time_independent: NULL
+          value::Slab/
+            name: Slab
+            type: value
+            region_ids/
+              __value/
+               <value>: 5 
+                rank: 1
+                shape: 1
+            cpp/
+              rank: 0
+              members/
+                __value/
+                 <value>: mutable double deltazsurface;
+double hthermal, deltaztrench, deltaxcoast, Tm, Ts;
+                  type: code
+                  language: cpp
+                  lines: 20
+              initialization/
+                __value/
+                 <value>: GenericFunction_ptr km_ptr = system()->fetch_coeff("MantleConductivity")->genericfunction_ptr(time());
+GenericFunction_ptr rhom_ptr = system()->fetch_coeff("MantleDensity")->genericfunction_ptr(time());
+GenericFunction_ptr cp_ptr = system()->fetch_coeff("IsobaricHeatCapacity")->genericfunction_ptr(time());
+GenericFunction_ptr tslab_ptr = system()->fetch_coeff("SlabAge")->genericfunction_ptr(time());
+GenericFunction_ptr v0_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("VelocityScale")->genericfunction_ptr(time());
+GenericFunction_ptr h_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("LengthScale")->genericfunction_ptr(time());
+GenericFunction_ptr Tm_ptr = system()->fetch_coeff("MantlePotentialTemperature")->genericfunction_ptr(time());
+GenericFunction_ptr Ts_ptr = system()->fetch_coeff("SurfaceTemperature")->genericfunction_ptr(time());
+GenericFunction_ptr deltaztrench_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("TrenchDepth")->genericfunction_ptr(time());
+GenericFunction_ptr deltaxcoast_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("CoastDistance")->genericfunction_ptr(time());
+
+double cp = double(*std::dynamic_pointer_cast<dolfin::Constant>(cp_ptr));
+double km = double(*std::dynamic_pointer_cast<dolfin::Constant>(km_ptr));
+double rhom = double(*std::dynamic_pointer_cast<dolfin::Constant>(rhom_ptr));
+double tslab = double(*std::dynamic_pointer_cast<dolfin::Constant>(tslab_ptr));
+double v0 = double(*std::dynamic_pointer_cast<dolfin::Constant>(v0_ptr));
+double h = double(*std::dynamic_pointer_cast<dolfin::Constant>(h_ptr));
+
+Tm = double(*std::dynamic_pointer_cast<dolfin::Constant>(Tm_ptr));
+Ts = double(*std::dynamic_pointer_cast<dolfin::Constant>(Ts_ptr));
+deltaztrench = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltaztrench_ptr));
+deltaxcoast = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltaxcoast_ptr));
+
+double kappam = km/rhom/cp;
+hthermal = 2*std::sqrt(kappam*tslab*v0*1.e6/h);
+                  type: code
+                  language: cpp
+                  lines: 20
+              eval/
+                __value/
+                 <value>: deltazsurface = std::min(std::max(deltaztrench*(1. - x[0]/deltaxcoast), 0.), deltaztrench);
+
+values[0] = Tm*std::erf(-(x[1]+deltazsurface)/hthermal);
+                  type: code
+                  language: cpp
+                  lines: 20
+              time_independent: NULL
+      diagnostics: NULL
+    coefficient::ShearHeatingStressScale/
+      name: ShearHeatingStressScale
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: tau0
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 4.125e+06 
+                rank: 0
+              comment: Pa
+
+tau0 = rho0*cp0*T0
+      diagnostics: NULL
+    coefficient::FrictionCoefficient/
+      name: FrictionCoefficient
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: mu0
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0.05 
+                rank: 0
+              comment: non-dim
+      diagnostics: NULL
+    coefficient::DensityScale/
+      name: DensityScale
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: rho0
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 3300 
+                rank: 0
+              comment: kg/m/m/m
+      diagnostics: NULL
+    coefficient::GravityMagnitude/
+      name: GravityMagnitude
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: g
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 9.80665 
+                rank: 0
+              comment: m/s/s
+      diagnostics: NULL
+    coefficient::ShearHeatingStressPrefactor/
+      name: ShearHeatingStressPrefactor
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Ash
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 6.30957e-12 
+                rank: 0
+              comment: MPa^-(rsh+nsh) s^-1
+
+We don't include grain size dependency here yet so no m.
+      diagnostics: NULL
+    coefficient::ShearHeatingZoneThickness/
+      name: ShearHeatingZoneThickness
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: wsh
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 500 
+                rank: 0
+              comment: m
+      diagnostics: NULL
+    coefficient::ShearHeatingStressExponent/
+      name: ShearHeatingStressExponent
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: nsh
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 4 
+                rank: 0
+      diagnostics: NULL
+    coefficient::ShearHeatingActivationEnthalpy/
+      name: ShearHeatingActivationEnthalpy
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Esh
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 135 
+                rank: 0
+              comment: kJ/mol
+      diagnostics: NULL
+    coefficient::ShearHeatingActivationVolume/
+      name: ShearHeatingActivationVolume
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Vsh
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 0 
+                rank: 0
+              comment: m^3/mol
+      diagnostics: NULL
+    coefficient::WaterActivity/
+      name: WaterActivity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: ah2o
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1 
+                rank: 0
+              comment: non-dim
+
+no effect unless rsh /= 0
+      diagnostics: NULL
+    coefficient::WaterFugacityA1/
+      name: WaterFugacityA1
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Af1
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 5521 
+                rank: 0
+              comment: MPa
+
+no effect unless rsh /= 0
+      diagnostics: NULL
+    coefficient::WaterFugacityA2/
+      name: WaterFugacityA2
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Af2
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 31.28 
+                rank: 0
+              comment: kJ/mol
+
+no effect unless rsh /= 0
+      diagnostics: NULL
+    coefficient::WaterFugacityA3/
+      name: WaterFugacityA3
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Af3
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: -2.009e-05 
+                rank: 0
+              comment: m^3/mol
+
+no effect unless rsh /= 0
+      diagnostics: NULL
+    coefficient::WaterFugacityExponent/
+      name: WaterFugacityExponent
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: rsh
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 1 
+                rank: 0
+              comment: non-dim
+      diagnostics: NULL
+    coefficient::ConductivityScale/
+      name: ConductivityScale
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: k0
+          lines: 1
+      type::Constant/
+        name: Constant
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            constant/
+              __value/
+               <value>: 3.1 
+                rank: 0
+              comment: W/m/K
+      diagnostics: NULL
+    coefficient::Temperature/
+      name: Temperature
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: Tfull
+          lines: 1
+      type::Expression/
+        name: Expression
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P2/
+            name: P2
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 2 
+                rank: 0
+          value::WholeMesh/
+            name: WholeMesh
+            type: value
+            cpp/
+              rank: 0
+              members/
+                __value/
+                 <value>: GenericFunction_ptr T_ptr;
+mutable double z, deltazsurface;
+double T0, Ts, deltaztrench, deltaxcoast;
+                  type: code
+                  language: cpp
+                  lines: 20
+              initialization/
+                __value/
+                 <value>: T_ptr = system()->fetch_field("PotentialTemperature")->genericfunction_ptr(time());
+
+GenericFunction_ptr T0_ptr = system()->fetch_coeff("TemperatureScale")->genericfunction_ptr(time());
+GenericFunction_ptr Ts_ptr = system()->fetch_coeff("SurfaceTemperature")->genericfunction_ptr(time());
+
+T0 = double(*std::dynamic_pointer_cast<dolfin::Constant>(T0_ptr));
+Ts = double(*std::dynamic_pointer_cast<dolfin::Constant>(Ts_ptr));
+
+GenericFunction_ptr deltaztrench_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("TrenchDepth")->genericfunction_ptr(time());
+GenericFunction_ptr deltaxcoast_ptr = bucket()->fetch_system("Stokes")->fetch_coeff("CoastDistance")->genericfunction_ptr(time());
+
+deltaztrench = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltaztrench_ptr));
+deltaxcoast = double(*std::dynamic_pointer_cast<dolfin::Constant>(deltaxcoast_ptr));
+
+                  type: code
+                  language: cpp
+                  lines: 20
+              eval/
+                __value/
+                 <value>: deltazsurface = std::min(std::max(deltaztrench*(1. - x[0]/deltaxcoast), 0.), deltaztrench);
+z = -(x[1]+deltazsurface);
+
+T_ptr->eval(values, x, cell);
+values[0] = T0*values[0] + 0.3*z;
+                  type: code
+                  language: cpp
+                  lines: 20
+      diagnostics/
+        include_in_visualization: NULL
+        include_in_statistics: NULL
+        include_in_detectors: NULL
+    nonlinear_solver::TemperatureNoShearHeating/
+      name: TemperatureNoShearHeating
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: Tvar = T_i
+vvar = v_i
+vpvar = vp_i
+
+bT_uppercrust = inner(grad(T_t), kc*grad(Tvar)) - T_t*Quc
+bT_lowercrust = inner(grad(T_t), kc*grad(Tvar)) - T_t*Qlc
+bT_wedge = rhom*cp*T_t*inner(vvar, grad(Tvar)) + inner(grad(T_t), km*grad(Tvar))
+bT_slab  = rhom*cp*T_t*inner(vpvar, grad(Tvar)) + inner(grad(T_t), km*grad(Tvar))
+
+r  = bT_uppercrust*dx_uppercrust
+r += bT_lowercrust*dx_lowercrust
+r += bT_wedge*dx_wedge
+r += bT_slab*dx_slab
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J=derivative(r,uT_i,uT_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_degree/
+          __value/
+           <value>: 6 
+            rank: 0
+        quadrature_rule::default/
+          name: default
+        snes_type::ls/
+          name: ls
+          ls_type::cubic/
+            name: cubic
+          convergence_test::default/
+            name: default
+        relative_error/
+          __value/
+           <value>: 1e-10 
+            rank: 0
+        absolute_error/
+          __value/
+           <value>: 1e-15 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 50 
+            rank: 0
+        monitors/
+          view_snes: NULL
+          residual: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::lu/
+            name: lu
+            factorization_package::mumps/
+              name: mumps
+        never_ignore_solver_failures: NULL
+      solve::at_start/
+        name: at_start
+    nonlinear_solver::TemperatureShearHeating/
+      name: TemperatureShearHeating
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: Tvar = T_i
+vvar = v_i
+vpvar = vp_i
+
+bT_uppercrust = inner(grad(T_t), kc*grad(Tvar)) - T_t*Quc
+bT_lowercrust = inner(grad(T_t), kc*grad(Tvar)) - T_t*Qlc
+bT_wedge = rhom*cp*T_t*inner(vvar, grad(Tvar)) + inner(grad(T_t), km*grad(Tvar))
+bT_slab  = rhom*cp*T_t*inner(vpvar, grad(Tvar)) + inner(grad(T_t), km*grad(Tvar))
+
+r  = bT_uppercrust*dx_uppercrust
+r += bT_lowercrust*dx_lowercrust
+r += bT_wedge*dx_wedge
+r += bT_slab*dx_slab
+r -= (T_t*tau_i*deltav)('+')*dS_slabsh
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J=derivative(r,uT_i,uT_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_degree/
+          __value/
+           <value>: 6 
+            rank: 0
+        quadrature_rule::default/
+          name: default
+        snes_type::ls/
+          name: ls
+          ls_type::cubic/
+            name: cubic
+          convergence_test::default/
+            name: default
+        relative_error/
+          __value/
+           <value>: 1e-10 
+            rank: 0
+        absolute_error/
+          __value/
+           <value>: 1e-15 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 50 
+            rank: 0
+        monitors/
+          view_snes: NULL
+          residual: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::lu/
+            name: lu
+            factorization_package::mumps/
+              name: mumps
+        never_ignore_solver_failures: NULL
+      solve::at_start/
+        name: at_start
+    nonlinear_solver::Newton/
+      name: Newton
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: Tvar = T_i
+vvar = v_i
+vpvar = vp_i
+
+bT_uppercrust = inner(grad(T_t), kc*grad(Tvar)) - T_t*Quc
+bT_lowercrust = inner(grad(T_t), kc*grad(Tvar)) - T_t*Qlc
+bT_wedge = rhom*cp*T_t*inner(vvar, grad(Tvar)) + inner(grad(T_t), km*grad(Tvar))
+bT_slab  = rhom*cp*T_t*inner(vpvar, grad(Tvar)) + inner(grad(T_t), km*grad(Tvar))
+
+r  = bT_uppercrust*dx_uppercrust
+r += bT_lowercrust*dx_lowercrust
+r += bT_wedge*dx_wedge
+r += bT_slab*dx_slab
+r -= (T_t*tau_i*deltav)('+')*dS_slabsh
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J=derivative(r,uT_i,uT_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_degree/
+          __value/
+           <value>: 6 
+            rank: 0
+        quadrature_rule::default/
+          name: default
+        snes_type::ls/
+          name: ls
+          ls_type::cubic/
+            name: cubic
+          convergence_test::default/
+            name: default
+        relative_error/
+          __value/
+           <value>: 1e-10 
+            rank: 0
+        absolute_error/
+          __value/
+           <value>: 1e-10 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 50 
+            rank: 0
+        monitors/
+          view_snes: NULL
+          residual: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::lu/
+            name: lu
+            factorization_package::mumps/
+              name: mumps
+        never_ignore_solver_failures: NULL
+      solve::in_timeloop/
+        name: in_timeloop
+    functional::InitialTemperatureIntegral/
+      name: InitialTemperatureIntegral
+      __value/
+       <value>: int  = Ti*dx
+        type: code
+        language: python3
+        lines: 20
+      ufl_symbol::functional/
+        name: functional
+        __value/
+         <value>: int
+          lines: 1
+      form_representation::quadrature/
+        name: quadrature
+      quadrature_rule::default/
+        name: default
+      exclude_from_statistics: NULL
+  system::Viscosity/
+    name: Viscosity
+    mesh::Mesh/
+      name: Mesh
+    ufl_symbol::global/
+      name: global
+      __value/
+       <value>: uvisc
+        lines: 1
+    field::Viscosity/
+      name: Viscosity
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: visc
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P0/
+            name: P0
+            family/
+              __value/
+               <value>: DG
+                lines: 1
+            degree/
+              __value/
+               <value>: 0 
+                rank: 0
+          initial_condition::WholeMesh/
+            name: WholeMesh
+            type: initial_condition
+            constant/
+              __value/
+               <value>: 10000 
+                rank: 0
+      diagnostics/
+        include_in_statistics: NULL
+        include_in_detectors: NULL
+    nonlinear_solver::Solver/
+      name: Solver
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: r  = visc_t*(visc_i - etaprime)*dx_wedge
+r += visc_t*(visc_i - etaprimep)*dx_slab
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J = derivative(r, uvisc_i, uvisc_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_degree/
+          __value/
+           <value>: 6 
+            rank: 0
+        quadrature_rule::default/
+          name: default
+        snes_type::ls/
+          name: ls
+          ls_type::cubic/
+            name: cubic
+          convergence_test::default/
+            name: default
+        relative_error/
+          __value/
+           <value>: 1e-06 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 1 
+            rank: 0
+        monitors: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::fieldsplit/
+            name: fieldsplit
+            composite_type::additive/
+              name: additive
+            fieldsplit::NotCrust/
+              name: NotCrust
+              field::Viscosity/
+                name: Viscosity
+                region_ids/
+                  __value/
+                   <value>: 3 4 5 
+                    rank: 1
+                    shape: 3
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::jacobi/
+                  name: jacobi
+            fieldsplit::EverythingElse/
+              name: EverythingElse
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::none/
+                  name: none
+        never_ignore_solver_failures: NULL
+      solve::with_diagnostics/
+        name: with_diagnostics
+  system::SlabStress/
+    name: SlabStress
+    mesh::Mesh/
+      name: Mesh
+    ufl_symbol::global/
+      name: global
+      __value/
+       <value>: usigma
+        lines: 1
+    field::Normal/
+      name: Normal
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: nsigman
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P1/
+            name: P1
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+      diagnostics/
+        include_in_detectors: NULL
+    field::Tangential/
+      name: Tangential
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: tsigman
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P1/
+            name: P1
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+      diagnostics/
+        include_in_detectors: NULL
+    field::ShearHeating/
+      name: ShearHeating
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: taush
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P1/
+            name: P1
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+      diagnostics/
+        include_in_detectors: NULL
+    field::StrainRate/
+      name: StrainRate
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: edotsh
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Scalar/
+          name: Scalar
+          rank: 0
+          element::P1/
+            name: P1
+            family/
+              __value/
+               <value>: CG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+      diagnostics/
+        include_in_detectors: NULL
+    nonlinear_solver::Solver/
+      name: Solver
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: fn = FacetNormal(usigma_e.cell())
+ft = as_vector([-fn[1], fn[0]])
+
+kup = as_vector([0, 1])
+kdotn = dot(kup, fn)
+kndn = 0.5*(kdotn - abs(kdotn))
+fdn = -kndn/abs(kdotn) # not safe to use on vertical facets
+
+sigman = dot(2*eta0*e0*1.e-6*etaprime*edot, fn) # output in MPa
+
+snsigman = ((nsigman_t*(nsigman_i - dot(fn, sigman))*fdn)('+') + \
+            (nsigman_t*(nsigman_i - dot(fn, sigman))*fdn)('-'))*dS_slab
+stsigman = ((tsigman_t*(tsigman_i - dot(ft, sigman))*fdn)('+') + \
+            (tsigman_t*(tsigman_i - dot(ft, sigman))*fdn)('-'))*dS_slab
+staush   = (taush_t*(taush_i - tau0*tau_i*1.e-6))('+')*dS_slabsh  # MPa
+sedotsh  = (edotsh_t*(edotsh_i - e0*h*deltav/wsh))('+')*dS_slab
+
+r = snsigman + stsigman + staush + sedotsh
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J = derivative(r, usigma_i, usigma_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_degree/
+          __value/
+           <value>: 4 
+            rank: 0
+        quadrature_rule::default/
+          name: default
+        snes_type::ls/
+          name: ls
+          ls_type::cubic/
+            name: cubic
+          convergence_test::default/
+            name: default
+        relative_error/
+          __value/
+           <value>: 1e-06 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 1 
+            rank: 0
+        monitors/
+          residual: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::fieldsplit/
+            name: fieldsplit
+            composite_type::additive/
+              name: additive
+            fieldsplit::Slab/
+              name: Slab
+              field::Normal/
+                name: Normal
+                boundary_ids/
+                  __value/
+                   <value>: 1 2 3 4 
+                    rank: 1
+                    shape: 4
+              field::Tangential/
+                name: Tangential
+                boundary_ids/
+                  __value/
+                   <value>: 1 2 3 4 
+                    rank: 1
+                    shape: 4
+              field::ShearHeating/
+                name: ShearHeating
+                boundary_ids/
+                  __value/
+                   <value>: 1 2 
+                    rank: 1
+                    shape: 2
+              field::StrainRate/
+                name: StrainRate
+                boundary_ids/
+                  __value/
+                   <value>: 1 2 3 4 
+                    rank: 1
+                    shape: 4
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::lu/
+                  name: lu
+                  factorization_package::mumps/
+                    name: mumps
+            fieldsplit::EverythingElse/
+              name: EverythingElse
+              monitors: NULL
+              linear_solver/
+                iterative_method::preonly/
+                  name: preonly
+                preconditioner::none/
+                  name: none
+        never_ignore_solver_failures: NULL
+      solve::with_diagnostics/
+        name: with_diagnostics
+  system::TemperatureFlux/
+    name: TemperatureFlux
+    mesh::Mesh/
+      name: Mesh
+    ufl_symbol::global/
+      name: global
+      __value/
+       <value>: uTflux
+        lines: 1
+    field::Diffusive/
+      name: Diffusive
+      ufl_symbol::global/
+        name: global
+        __value/
+         <value>: kgradT
+          lines: 1
+      type::Function/
+        name: Function
+        rank::Vector/
+          name: Vector
+          rank: 1
+          element::P1DG/
+            name: P1DG
+            family/
+              __value/
+               <value>: DG
+                lines: 1
+            degree/
+              __value/
+               <value>: 1 
+                rank: 0
+      diagnostics/
+        include_in_detectors: NULL
+    nonlinear_solver::Solver/
+      name: Solver
+      type::SNES/
+        name: SNES
+        form::Residual/
+          name: Residual
+          rank: 0
+          __value/
+           <value>: bc = inner(kgradT_t, kgradT_i - (k0*T0/h)*kc*grad(T))
+bm = inner(kgradT_t, kgradT_i - (k0*T0/h)*km*grad(T))
+
+r  = bc*dx_uppercrust
+r += bc*dx_lowercrust
+r += bm*dx_slab
+r += bm*dx_wedge
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: r
+              lines: 1
+        form::Jacobian/
+          name: Jacobian
+          rank: 1
+          __value/
+           <value>: J = derivative(r, uTflux_i, uTflux_a)
+            type: code
+            language: python3
+            lines: 20
+          ufl_symbol::solver/
+            name: solver
+            __value/
+             <value>: J
+              lines: 1
+        form_representation::quadrature/
+          name: quadrature
+        quadrature_rule::default/
+          name: default
+        snes_type::ls/
+          name: ls
+          ls_type::cubic/
+            name: cubic
+          convergence_test::default/
+            name: default
+        relative_error/
+          __value/
+           <value>: 1e-06 
+            rank: 0
+        max_iterations/
+          __value/
+           <value>: 1 
+            rank: 0
+        monitors: NULL
+        linear_solver/
+          iterative_method::preonly/
+            name: preonly
+          preconditioner::lu/
+            name: lu
+            factorization_package::mumps/
+              name: mumps
+        never_ignore_solver_failures: NULL
+      solve::with_diagnostics/
+        name: with_diagnostics
+Attaching coeffs for system Stokes
+Attaching coeffs for system Temperature
+Attaching coeffs for system Viscosity
+Attaching coeffs for system SlabStress
+Attaching coeffs for system TemperatureFlux
+Initializing fields and coefficient expressions for system Stokes
+Initializing fields and coefficient expressions for system Temperature
+Initializing fields and coefficient expressions for system Viscosity
+Initializing fields and coefficient expressions for system SlabStress
+Initializing fields and coefficient expressions for system TemperatureFlux
+Initializing coefficient functions for system Stokes
+Initializing coefficient functions for system Temperature
+Initializing coefficient functions for system Viscosity
+Initializing coefficient functions for system SlabStress
+Initializing coefficient functions for system TemperatureFlux
+Evaluating initial fields for system Stokes
+Evaluating initial fields for system Temperature
+Evaluating initial fields for system Viscosity
+Evaluating initial fields for system SlabStress
+Evaluating initial fields for system TemperatureFlux
+Initializing matrices for system Stokes
+SNES Object: (Stokes_IsoviscousStokes_) 1 MPI processes
+  type: newtonls
+  SNES has not been set up so information may be incomplete
+  maximum iterations=50, maximum function evaluations=10000
+  tolerances: relative=1e-10, absolute=1e-15, solution=1e-08
+  total number of linear solver iterations=0
+  total number of function evaluations=0
+  norm schedule ALWAYS
+  SNESLineSearch Object: (Stokes_IsoviscousStokes_) 1 MPI processes
+    type: bt
+      interpolation: cubic
+      alpha=1.000000e-04
+    maxstep=1.000000e+08, minlambda=1.000000e-12
+    tolerances: relative=1.000000e-08, absolute=1.000000e-15, lambda=1.000000e-08
+    maximum iterations=40
+  KSP Object: (Stokes_IsoviscousStokes_) 1 MPI processes
+    type: preonly
+    maximum iterations=10000, initial guess is zero
+    tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+    left preconditioning
+    using DEFAULT norm type for convergence test
+  PC Object: (Stokes_IsoviscousStokes_) 1 MPI processes
+    type: fieldsplit
+      FieldSplit with ADDITIVE composition: total splits = 2
+      Solver info for each split is in the following KSP objects:
+    Split number 0 Defined by IS
+    KSP Object: (Stokes_IsoviscousStokes_Stokes_) 1 MPI processes
+      type: preonly
+      maximum iterations=10000, initial guess is zero
+      tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+      left preconditioning
+      using DEFAULT norm type for convergence test
+    PC Object: (Stokes_IsoviscousStokes_Stokes_) 1 MPI processes
+      type: lu
+      PC has not been set up so information may be incomplete
+        out-of-place factorization
+        tolerance for zero pivot 2.22045e-14
+        matrix ordering: nd
+      linear system matrix = precond matrix:
+      Mat Object: (Stokes_IsoviscousStokes_fieldsplit_Stokes_IsoviscousStokes_Stokes_) 1 MPI processes
+        type: seqaij
+        rows=60071, cols=60071
+        total: nonzeros=1803689, allocated nonzeros=1803689
+        total number of mallocs used during MatSetValues calls =0
+          using I-node routines: found 37770 nodes, limit used is 5
+    Split number 1 Defined by IS
+    KSP Object: (Stokes_IsoviscousStokes_EverythingElse_) 1 MPI processes
+      type: preonly
+      maximum iterations=10000, initial guess is zero
+      tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+      left preconditioning
+      using DEFAULT norm type for convergence test
+    PC Object: (Stokes_IsoviscousStokes_EverythingElse_) 1 MPI processes
+      type: none
+      PC has not been set up so information may be incomplete
+      linear system matrix = precond matrix:
+      Mat Object: (Stokes_IsoviscousStokes_fieldsplit_Stokes_IsoviscousStokes_EverythingElse_) 1 MPI processes
+        type: seqaij
+        rows=97897, cols=97897
+        total: nonzeros=3974149, allocated nonzeros=3974149
+        total number of mallocs used during MatSetValues calls =0
+          using I-node routines: found 59100 nodes, limit used is 5
+    linear system matrix = precond matrix:
+    Mat Object: 1 MPI processes
+      type: seqaij
+      rows=157968, cols=157968
+      total: nonzeros=9315888, allocated nonzeros=9315888
+      total number of mallocs used during MatSetValues calls =0
+        using I-node routines: found 88482 nodes, limit used is 5
+SNES Object: (Stokes_LinearizedPicard_) 1 MPI processes
+  type: ksponly
+  SNES has not been set up so information may be incomplete
+  maximum iterations=50, maximum function evaluations=10000
+  tolerances: relative=1e-10, absolute=1e-10, solution=1e-08
+  total number of linear solver iterations=0
+  total number of function evaluations=0
+  norm schedule ALWAYS
+  SNESLineSearch Object: (Stokes_LinearizedPicard_) 1 MPI processes
+    type: basic
+    maxstep=1.000000e+08, minlambda=1.000000e-12
+    tolerances: relative=1.000000e-08, absolute=1.000000e-15, lambda=1.000000e-08
+    maximum iterations=1
+  KSP Object: (Stokes_LinearizedPicard_) 1 MPI processes
+    type: preonly
+    maximum iterations=10000, initial guess is zero
+    tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+    left preconditioning
+    using DEFAULT norm type for convergence test
+  PC Object: (Stokes_LinearizedPicard_) 1 MPI processes
+    type: fieldsplit
+      FieldSplit with ADDITIVE composition: total splits = 2
+      Solver info for each split is in the following KSP objects:
+    Split number 0 Defined by IS
+    KSP Object: (Stokes_LinearizedPicard_Stokes_) 1 MPI processes
+      type: preonly
+      maximum iterations=10000, initial guess is zero
+      tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+      left preconditioning
+      using DEFAULT norm type for convergence test
+    PC Object: (Stokes_LinearizedPicard_Stokes_) 1 MPI processes
+      type: lu
+      PC has not been set up so information may be incomplete
+        out-of-place factorization
+        tolerance for zero pivot 2.22045e-14
+        matrix ordering: nd
+      linear system matrix = precond matrix:
+      Mat Object: (Stokes_LinearizedPicard_fieldsplit_Stokes_LinearizedPicard_Stokes_) 1 MPI processes
+        type: seqaij
+        rows=60071, cols=60071
+        total: nonzeros=1803689, allocated nonzeros=1803689
+        total number of mallocs used during MatSetValues calls =0
+          using I-node routines: found 37770 nodes, limit used is 5
+    Split number 1 Defined by IS
+    KSP Object: (Stokes_LinearizedPicard_EverythingElse_) 1 MPI processes
+      type: preonly
+      maximum iterations=10000, initial guess is zero
+      tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+      left preconditioning
+      using DEFAULT norm type for convergence test
+    PC Object: (Stokes_LinearizedPicard_EverythingElse_) 1 MPI processes
+      type: none
+      PC has not been set up so information may be incomplete
+      linear system matrix = precond matrix:
+      Mat Object: (Stokes_LinearizedPicard_fieldsplit_Stokes_LinearizedPicard_EverythingElse_) 1 MPI processes
+        type: seqaij
+        rows=97897, cols=97897
+        total: nonzeros=3974149, allocated nonzeros=3974149
+        total number of mallocs used during MatSetValues calls =0
+          using I-node routines: found 59100 nodes, limit used is 5
+    linear system matrix = precond matrix:
+    Mat Object: 1 MPI processes
+      type: seqaij
+      rows=157968, cols=157968
+      total: nonzeros=9315888, allocated nonzeros=9315888
+      total number of mallocs used during MatSetValues calls =0
+        using I-node routines: found 88482 nodes, limit used is 5
+Initializing matrices for system Temperature
+SNES Object: (Temperature_TemperatureNoShearHeating_) 1 MPI processes
+  type: newtonls
+  SNES has not been set up so information may be incomplete
+  maximum iterations=50, maximum function evaluations=10000
+  tolerances: relative=1e-10, absolute=1e-15, solution=1e-08
+  total number of linear solver iterations=0
+  total number of function evaluations=0
+  norm schedule ALWAYS
+  SNESLineSearch Object: (Temperature_TemperatureNoShearHeating_) 1 MPI processes
+    type: bt
+      interpolation: cubic
+      alpha=1.000000e-04
+    maxstep=1.000000e+08, minlambda=1.000000e-12
+    tolerances: relative=1.000000e-08, absolute=1.000000e-15, lambda=1.000000e-08
+    maximum iterations=40
+  KSP Object: (Temperature_TemperatureNoShearHeating_) 1 MPI processes
+    type: preonly
+    maximum iterations=10000, initial guess is zero
+    tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+    left preconditioning
+    using DEFAULT norm type for convergence test
+  PC Object: (Temperature_TemperatureNoShearHeating_) 1 MPI processes
+    type: lu
+    PC has not been set up so information may be incomplete
+      out-of-place factorization
+      tolerance for zero pivot 2.22045e-14
+      matrix ordering: nd
+    linear system matrix = precond matrix:
+    Mat Object: 1 MPI processes
+      type: seqaij
+      rows=35070, cols=35070
+      total: nonzeros=401022, allocated nonzeros=401022
+      total number of mallocs used during MatSetValues calls =0
+        not using I-node routines
+SNES Object: (Temperature_TemperatureShearHeating_) 1 MPI processes
+  type: newtonls
+  SNES has not been set up so information may be incomplete
+  maximum iterations=50, maximum function evaluations=10000
+  tolerances: relative=1e-10, absolute=1e-15, solution=1e-08
+  total number of linear solver iterations=0
+  total number of function evaluations=0
+  norm schedule ALWAYS
+  SNESLineSearch Object: (Temperature_TemperatureShearHeating_) 1 MPI processes
+    type: bt
+      interpolation: cubic
+      alpha=1.000000e-04
+    maxstep=1.000000e+08, minlambda=1.000000e-12
+    tolerances: relative=1.000000e-08, absolute=1.000000e-15, lambda=1.000000e-08
+    maximum iterations=40
+  KSP Object: (Temperature_TemperatureShearHeating_) 1 MPI processes
+    type: preonly
+    maximum iterations=10000, initial guess is zero
+    tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+    left preconditioning
+    using DEFAULT norm type for convergence test
+  PC Object: (Temperature_TemperatureShearHeating_) 1 MPI processes
+    type: lu
+    PC has not been set up so information may be incomplete
+      out-of-place factorization
+      tolerance for zero pivot 2.22045e-14
+      matrix ordering: nd
+    linear system matrix = precond matrix:
+    Mat Object: 1 MPI processes
+      type: seqaij
+      rows=35070, cols=35070
+      total: nonzeros=856024, allocated nonzeros=856024
+      total number of mallocs used during MatSetValues calls =0
+        not using I-node routines
+SNES Object: (Temperature_Newton_) 1 MPI processes
+  type: newtonls
+  SNES has not been set up so information may be incomplete
+  maximum iterations=50, maximum function evaluations=10000
+  tolerances: relative=1e-10, absolute=1e-10, solution=1e-08
+  total number of linear solver iterations=0
+  total number of function evaluations=0
+  norm schedule ALWAYS
+  SNESLineSearch Object: (Temperature_Newton_) 1 MPI processes
+    type: bt
+      interpolation: cubic
+      alpha=1.000000e-04
+    maxstep=1.000000e+08, minlambda=1.000000e-12
+    tolerances: relative=1.000000e-08, absolute=1.000000e-15, lambda=1.000000e-08
+    maximum iterations=40
+  KSP Object: (Temperature_Newton_) 1 MPI processes
+    type: preonly
+    maximum iterations=10000, initial guess is zero
+    tolerances:  relative=1e-05, absolute=1e-50, divergence=10000.
+    left preconditioning
+    using DEFAULT norm type for convergence test
+  PC Object: (Temperature_Newton_) 1 MPI processes
+    type: lu
+    PC has not been set up so information may be incomplete
+      out-of-place factorization
+      tolerance for zero pivot 2.22045e-14
+      matrix ordering: nd
+    linear system matrix = precond matrix:
+    Mat Object: 1 MPI processes
+      type: seqaij
+      rows=35070, cols=35070
+      total: nonzeros=856024, allocated nonzeros=856024
+      total number of mallocs used during MatSetValues calls =0
+        not using I-node routines
+Initializing matrices for system Viscosity
+Initializing matrices for system SlabStress
+Initializing matrices for system TemperatureFlux
+Bucket 
+  UFLSymbol Af1 associated
+  UFLSymbol Af1_i associated
+  UFLSymbol Af1_n associated
+  UFLSymbol Af2 associated
+  UFLSymbol Af2_i associated
+  UFLSymbol Af2_n associated
+  UFLSymbol Af3 associated
+  UFLSymbol Af3_i associated
+  UFLSymbol Af3_n associated
+  UFLSymbol Ash associated
+  UFLSymbol Ash_i associated
+  UFLSymbol Ash_n associated
+  UFLSymbol Edisl associated
+  UFLSymbol Edisl_i associated
+  UFLSymbol Edisl_n associated
+  UFLSymbol Esh associated
+  UFLSymbol Esh_i associated
+  UFLSymbol Esh_n associated
+  UFLSymbol Qlc associated
+  UFLSymbol Qlc_i associated
+  UFLSymbol Qlc_n associated
+  UFLSymbol Quc associated
+  UFLSymbol Quc_i associated
+  UFLSymbol Quc_n associated
+  UFLSymbol R associated
+  UFLSymbol R_i associated
+  UFLSymbol R_n associated
+  UFLSymbol T associated
+  UFLSymbol T0 associated
+  UFLSymbol T0_i associated
+  UFLSymbol T0_n associated
+  UFLSymbol T_i associated
+  UFLSymbol T_n associated
+  UFLSymbol Tfull associated
+  UFLSymbol Tfull_i associated
+  UFLSymbol Tfull_n associated
+  UFLSymbol Ti associated
+  UFLSymbol Ti_i associated
+  UFLSymbol Ti_n associated
+  UFLSymbol Tm associated
+  UFLSymbol Tm_i associated
+  UFLSymbol Tm_n associated
+  UFLSymbol Ts associated
+  UFLSymbol Ts_i associated
+  UFLSymbol Ts_n associated
+  UFLSymbol Vsh associated
+  UFLSymbol Vsh_i associated
+  UFLSymbol Vsh_n associated
+  UFLSymbol ah2o associated
+  UFLSymbol ah2o_i associated
+  UFLSymbol ah2o_n associated
+  UFLSymbol cd associated
+  UFLSymbol cd_i associated
+  UFLSymbol cd_n associated
+  UFLSymbol cp associated
+  UFLSymbol cp_i associated
+  UFLSymbol cp_n associated
+  UFLSymbol deltaxcoast associated
+  UFLSymbol deltaxcoast_i associated
+  UFLSymbol deltaxcoast_n associated
+  UFLSymbol deltazlc associated
+  UFLSymbol deltazlc_i associated
+  UFLSymbol deltazlc_n associated
+  UFLSymbol deltaztrench associated
+  UFLSymbol deltaztrench_i associated
+  UFLSymbol deltaztrench_n associated
+  UFLSymbol deltazuc associated
+  UFLSymbol deltazuc_i associated
+  UFLSymbol deltazuc_n associated
+  UFLSymbol edotsh associated
+  UFLSymbol edotsh_i associated
+  UFLSymbol edotsh_n associated
+  UFLSymbol eta0 associated
+  UFLSymbol eta0_i associated
+  UFLSymbol eta0_n associated
+  UFLSymbol etamax associated
+  UFLSymbol etamax_i associated
+  UFLSymbol etamax_n associated
+  UFLSymbol g associated
+  UFLSymbol g_i associated
+  UFLSymbol g_n associated
+  UFLSymbol h associated
+  UFLSymbol h_i associated
+  UFLSymbol h_n associated
+  UFLSymbol invAdisl associated
+  UFLSymbol invAdisl_i associated
+  UFLSymbol invAdisl_n associated
+  UFLSymbol k0 associated
+  UFLSymbol k0_i associated
+  UFLSymbol k0_n associated
+  UFLSymbol kc associated
+  UFLSymbol kc_i associated
+  UFLSymbol kc_n associated
+  UFLSymbol kgradT associated
+  UFLSymbol kgradT_i associated
+  UFLSymbol kgradT_n associated
+  UFLSymbol km associated
+  UFLSymbol km_i associated
+  UFLSymbol km_n associated
+  UFLSymbol mu0 associated
+  UFLSymbol mu0_i associated
+  UFLSymbol mu0_n associated
+  UFLSymbol n associated
+  UFLSymbol n_i associated
+  UFLSymbol n_n associated
+  UFLSymbol nsh associated
+  UFLSymbol nsh_i associated
+  UFLSymbol nsh_n associated
+  UFLSymbol nsigman associated
+  UFLSymbol nsigman_i associated
+  UFLSymbol nsigman_n associated
+  UFLSymbol p associated
+  UFLSymbol p_i associated
+  UFLSymbol p_n associated
+  UFLSymbol pp associated
+  UFLSymbol pp_i associated
+  UFLSymbol pp_n associated
+  UFLSymbol qs associated
+  UFLSymbol qs_i associated
+  UFLSymbol qs_n associated
+  UFLSymbol rho0 associated
+  UFLSymbol rho0_i associated
+  UFLSymbol rho0_n associated
+  UFLSymbol rhoc associated
+  UFLSymbol rhoc_i associated
+  UFLSymbol rhoc_n associated
+  UFLSymbol rhom associated
+  UFLSymbol rhom_i associated
+  UFLSymbol rhom_n associated
+  UFLSymbol rsh associated
+  UFLSymbol rsh_i associated
+  UFLSymbol rsh_n associated
+  UFLSymbol sc associated
+  UFLSymbol sc_i associated
+  UFLSymbol sc_n associated
+  UFLSymbol slabt associated
+  UFLSymbol slabt_i associated
+  UFLSymbol slabt_n associated
+  UFLSymbol tau0 associated
+  UFLSymbol tau0_i associated
+  UFLSymbol tau0_n associated
+  UFLSymbol taush associated
+  UFLSymbol taush_i associated
+  UFLSymbol taush_n associated
+  UFLSymbol thetaT associated
+  UFLSymbol thetaT_i associated
+  UFLSymbol thetaT_n associated
+  UFLSymbol thetav associated
+  UFLSymbol thetav_i associated
+  UFLSymbol thetav_n associated
+  UFLSymbol tsigman associated
+  UFLSymbol tsigman_i associated
+  UFLSymbol tsigman_n associated
+  UFLSymbol tslab associated
+  UFLSymbol tslab_i associated
+  UFLSymbol tslab_n associated
+  UFLSymbol uT associated
+  UFLSymbol uT_i associated
+  UFLSymbol uT_n associated
+  UFLSymbol uTflux associated
+  UFLSymbol uTflux_i associated
+  UFLSymbol uTflux_n associated
+  UFLSymbol us associated
+  UFLSymbol us_i associated
+  UFLSymbol us_n associated
+  UFLSymbol usigma associated
+  UFLSymbol usigma_i associated
+  UFLSymbol usigma_n associated
+  UFLSymbol uvisc associated
+  UFLSymbol uvisc_i associated
+  UFLSymbol uvisc_n associated
+  UFLSymbol v associated
+  UFLSymbol v0 associated
+  UFLSymbol v0_i associated
+  UFLSymbol v0_n associated
+  UFLSymbol v_i associated
+  UFLSymbol v_n associated
+  UFLSymbol vconv associated
+  UFLSymbol vconv_i associated
+  UFLSymbol vconv_n associated
+  UFLSymbol visc associated
+  UFLSymbol visc_i associated
+  UFLSymbol visc_n associated
+  UFLSymbol vp associated
+  UFLSymbol vp_i associated
+  UFLSymbol vp_n associated
+  UFLSymbol wsh associated
+  UFLSymbol wsh_i associated
+  UFLSymbol wsh_n associated
+  CoefficientSpace for Ti
+  CoefficientSpace for sc
+  CoefficientSpace for slabt
+  Mesh Mesh (/geometry/mesh[0])
+  SystemBucket Stokes (/system[0])
+    FunctionBucket Velocity (/system[0]/field[0])
+    FunctionBucket Pressure (/system[0]/field[1])
+    FunctionBucket SlabVelocity (/system[0]/field[2])
+    FunctionBucket SlabPressure (/system[0]/field[3])
+    FunctionBucket ConvergenceSpeed (/system[0]/coefficient[0])
+    FunctionBucket TrenchDepth (/system[0]/coefficient[1])
+    FunctionBucket CoastDistance (/system[0]/coefficient[2])
+    FunctionBucket UpperCrustThickness (/system[0]/coefficient[3])
+    FunctionBucket LowerCrustThickness (/system[0]/coefficient[4])
+    FunctionBucket LengthScale (/system[0]/coefficient[5])
+    FunctionBucket VelocityScale (/system[0]/coefficient[6])
+    FunctionBucket ViscosityScale (/system[0]/coefficient[7])
+    FunctionBucket ViscosityCap (/system[0]/coefficient[8])
+    FunctionBucket ViscosityInversePreFactorDislocation (/system[0]/coefficient[9])
+    FunctionBucket ViscosityActivationEnergyDislocation (/system[0]/coefficient[10])
+    FunctionBucket ViscosityStressExponentDislocation (/system[0]/coefficient[11])
+    FunctionBucket GasConstant (/system[0]/coefficient[12])
+    FunctionBucket VelocityTheta (/system[0]/coefficient[13])
+    FunctionBucket SolidCourantNumber (/system[0]/coefficient[14])
+    FunctionBucket SlabUnitTangent (/system[0]/coefficient[15])
+    FunctionBucket CouplingDepth (/system[0]/coefficient[16])
+    SolverBucket IsoviscousStokes (/system[0]/nonlinear_solver[0])
+      Form Residual (/system[0]/nonlinear_solver[0]/type/form[0])
+      Form Jacobian (/system[0]/nonlinear_solver[0]/type/form[1])
+    SolverBucket LinearizedPicard (/system[0]/nonlinear_solver[1])
+      Form Residual (/system[0]/nonlinear_solver[1]/type/form[0])
+      Form Jacobian (/system[0]/nonlinear_solver[1]/type/form[1])
+  SystemBucket Temperature (/system[1])
+    FunctionBucket PotentialTemperature (/system[1]/field[0])
+    FunctionBucket SurfaceHeatFlux (/system[1]/coefficient[0])
+    FunctionBucket SlabAge (/system[1]/coefficient[1])
+    FunctionBucket CrustalConductivity (/system[1]/coefficient[2])
+    FunctionBucket MantleConductivity (/system[1]/coefficient[3])
+    FunctionBucket UpperCrustHeatProduction (/system[1]/coefficient[4])
+    FunctionBucket LowerCrustHeatProduction (/system[1]/coefficient[5])
+    FunctionBucket CrustalDensity (/system[1]/coefficient[6])
+    FunctionBucket MantleDensity (/system[1]/coefficient[7])
+    FunctionBucket IsobaricHeatCapacity (/system[1]/coefficient[8])
+    FunctionBucket TemperatureScale (/system[1]/coefficient[9])
+    FunctionBucket SurfaceTemperature (/system[1]/coefficient[10])
+    FunctionBucket MantlePotentialTemperature (/system[1]/coefficient[11])
+    FunctionBucket TemperatureTheta (/system[1]/coefficient[12])
+    FunctionBucket InitialTemperature (/system[1]/coefficient[13])
+    FunctionBucket ShearHeatingStressScale (/system[1]/coefficient[14])
+    FunctionBucket FrictionCoefficient (/system[1]/coefficient[15])
+    FunctionBucket DensityScale (/system[1]/coefficient[16])
+    FunctionBucket GravityMagnitude (/system[1]/coefficient[17])
+    FunctionBucket ShearHeatingStressPrefactor (/system[1]/coefficient[18])
+    FunctionBucket ShearHeatingZoneThickness (/system[1]/coefficient[19])
+    FunctionBucket ShearHeatingStressExponent (/system[1]/coefficient[20])
+    FunctionBucket ShearHeatingActivationEnthalpy (/system[1]/coefficient[21])
+    FunctionBucket ShearHeatingActivationVolume (/system[1]/coefficient[22])
+    FunctionBucket WaterActivity (/system[1]/coefficient[23])
+    FunctionBucket WaterFugacityA1 (/system[1]/coefficient[24])
+    FunctionBucket WaterFugacityA2 (/system[1]/coefficient[25])
+    FunctionBucket WaterFugacityA3 (/system[1]/coefficient[26])
+    FunctionBucket WaterFugacityExponent (/system[1]/coefficient[27])
+    FunctionBucket ConductivityScale (/system[1]/coefficient[28])
+    FunctionBucket Temperature (/system[1]/coefficient[29])
+    SolverBucket TemperatureNoShearHeating (/system[1]/nonlinear_solver[0])
+      Form Residual (/system[1]/nonlinear_solver[0]/type/form[0])
+      Form Jacobian (/system[1]/nonlinear_solver[0]/type/form[1])
+    SolverBucket TemperatureShearHeating (/system[1]/nonlinear_solver[1])
+      Form Residual (/system[1]/nonlinear_solver[1]/type/form[0])
+      Form Jacobian (/system[1]/nonlinear_solver[1]/type/form[1])
+    SolverBucket Newton (/system[1]/nonlinear_solver[2])
+      Form Residual (/system[1]/nonlinear_solver[2]/type/form[0])
+      Form Jacobian (/system[1]/nonlinear_solver[2]/type/form[1])
+  SystemBucket Viscosity (/system[2])
+    FunctionBucket Viscosity (/system[2]/field[0])
+    SolverBucket Solver (/system[2]/nonlinear_solver[0])
+      Form Residual (/system[2]/nonlinear_solver[0]/type/form[0])
+      Form Jacobian (/system[2]/nonlinear_solver[0]/type/form[1])
+  SystemBucket SlabStress (/system[3])
+    FunctionBucket Normal (/system[3]/field[0])
+    FunctionBucket Tangential (/system[3]/field[1])
+    FunctionBucket ShearHeating (/system[3]/field[2])
+    FunctionBucket StrainRate (/system[3]/field[3])
+    SolverBucket Solver (/system[3]/nonlinear_solver[0])
+      Form Residual (/system[3]/nonlinear_solver[0]/type/form[0])
+      Form Jacobian (/system[3]/nonlinear_solver[0]/type/form[1])
+  SystemBucket TemperatureFlux (/system[4])
+    FunctionBucket Diffusive (/system[4]/field[0])
+    SolverBucket Solver (/system[4]/nonlinear_solver[0])
+      Form Residual (/system[4]/nonlinear_solver[0]/type/form[0])
+      Form Jacobian (/system[4]/nonlinear_solver[0]/type/form[1])
+
+Solving for Viscosity::Solver using SNES
+In FormFunction
+In FormJacobian
+In FormFunction
+Convergence for Viscosity::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for SlabStress::Solver using SNES
+In FormFunction
+  0 SNES Function norm 2.589076927387e+02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.093221543137e-14 
+Convergence for SlabStress::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for TemperatureFlux::Solver using SNES
+In FormFunction
+In FormJacobian
+In FormFunction
+Convergence for TemperatureFlux::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+Solving for Stokes::IsoviscousStokes using SNES
+In FormFunction
+  0 SNES Function norm 1.200336298371e+02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 8.332322947583e-13 
+Convergence for Stokes::IsoviscousStokes
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::TemperatureNoShearHeating using SNES
+In FormFunction
+  0 SNES Function norm 2.354359782556e+03 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.377577788288e-10 
+Convergence for Temperature::TemperatureNoShearHeating
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+Solving for Temperature::TemperatureShearHeating using SNES
+In FormFunction
+  0 SNES Function norm 4.042913155511e+02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.368619868483e+02 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 8.456940526090e+00 
+In FormJacobian
+In FormFunction
+  3 SNES Function norm 3.939898134826e-02 
+In FormJacobian
+In FormFunction
+  4 SNES Function norm 8.487939114203e-07 
+In FormJacobian
+In FormFunction
+  5 SNES Function norm 5.641931762207e-11 
+Convergence for Temperature::TemperatureShearHeating
+SNESConvergedReason 3
+SNES n/o iterations 5
+SNES n/o linear solver iterations 5
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+Solving for Viscosity::Solver using SNES
+In FormFunction
+In FormJacobian
+In FormFunction
+Convergence for Viscosity::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for SlabStress::Solver using SNES
+In FormFunction
+  0 SNES Function norm 1.803683486876e+06 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.282788875678e-10 
+Convergence for SlabStress::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for TemperatureFlux::Solver using SNES
+In FormFunction
+In FormJacobian
+In FormFunction
+Convergence for TemperatureFlux::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+Entering timeloop.
+Timestep numbers: 0 -> 1
+Times: 0 -> 0
+Timestep: 0
+Entering nonlinear systems iteration.
+  0 Nonlinear Systems Residual Norm (absolute, relative) = 1090.56, 1
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.090561172213e+03 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.759157829399e+02 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 6.270039567723e+02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.925081073785e-01 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 3.182380374048e-06 
+In FormJacobian
+In FormFunction
+  3 SNES Function norm 6.114151900663e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 3
+SNES n/o linear solver iterations 3
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  1 Nonlinear Systems Residual Norm (absolute, relative) = 189.71, 0.173956
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.897101234941e+02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.703960295192e+01 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 1.683987624713e+02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 5.140271279586e-02 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 6.358978557112e-07 
+In FormJacobian
+In FormFunction
+  3 SNES Function norm 6.083759801600e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 3
+SNES n/o linear solver iterations 3
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  2 Nonlinear Systems Residual Norm (absolute, relative) = 55.2573, 0.0506687
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 5.525733882870e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.808633075315e+01 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 9.634428409390e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.653721848990e-02 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.294959982923e-08 
+In FormJacobian
+In FormFunction
+  3 SNES Function norm 5.967692861694e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 3
+SNES n/o linear solver iterations 3
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  3 Nonlinear Systems Residual Norm (absolute, relative) = 32.5632, 0.0298591
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 3.256320161013e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 9.247554118578e+00 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 5.045411858168e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 5.278459153921e-03 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.177523704244e-09 
+In FormJacobian
+In FormFunction
+  3 SNES Function norm 5.837014151200e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 3
+SNES n/o linear solver iterations 3
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  4 Nonlinear Systems Residual Norm (absolute, relative) = 10.6299, 0.00974715
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.062986302150e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.815229299625e+00 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 3.019305824276e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.947496509433e-03 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 7.117254508564e-10 
+Convergence for Temperature::Newton
+SNESConvergedReason 3
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  5 Nonlinear Systems Residual Norm (absolute, relative) = 5.44134, 0.00498949
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 5.441344181390e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.954412202694e+00 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 1.981949191734e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 8.377956175358e-04 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 1.470110378708e-10 
+Convergence for Temperature::Newton
+SNESConvergedReason 3
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  6 Nonlinear Systems Residual Norm (absolute, relative) = 3.31212, 0.00303708
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 3.312116448440e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.827884011252e+00 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 1.396884585593e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.017460429447e-04 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 6.790058467985e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  7 Nonlinear Systems Residual Norm (absolute, relative) = 2.05048, 0.0018802
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 2.050476415265e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.123310210099e+00 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 1.034574694414e+01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.077196382392e-04 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 6.005199275893e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  8 Nonlinear Systems Residual Norm (absolute, relative) = 1.2719, 0.00116628
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.271904387623e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 6.891040852157e-01 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 7.907966470092e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.127817319276e-04 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 6.098802381772e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  9 Nonlinear Systems Residual Norm (absolute, relative) = 0.793952, 0.000728021
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 7.939518267366e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.240990014285e-01 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 6.172457479998e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 6.348564626060e-05 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.893461216087e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  10 Nonlinear Systems Residual Norm (absolute, relative) = 0.501485, 0.000459842
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 5.014853892972e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.628245112985e-01 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 4.887685001345e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 3.666855607572e-05 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.895086448287e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  11 Nonlinear Systems Residual Norm (absolute, relative) = 0.32183, 0.000295105
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 3.218298285965e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.645576021076e-01 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 3.909931620990e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.157969590417e-05 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.914709152531e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  12 Nonlinear Systems Residual Norm (absolute, relative) = 0.210528, 0.000193046
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 2.105282290784e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.044372789174e-01 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 3.151042808663e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.288283446800e-05 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.912558137394e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  13 Nonlinear Systems Residual Norm (absolute, relative) = 0.140713, 0.000129028
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.407126011296e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 6.740593159669e-02 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 2.553425059418e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 7.777830632402e-06 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.947277714338e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  14 Nonlinear Systems Residual Norm (absolute, relative) = 0.0961939, 8.82059e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 9.619389573582e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.437487932184e-02 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 2.077540882246e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.738107903159e-06 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.913290712774e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  15 Nonlinear Systems Residual Norm (absolute, relative) = 0.0672293, 6.16465e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 6.722925126000e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.986460573621e-02 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 1.695269665499e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.907376556788e-06 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.903270916486e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  16 Nonlinear Systems Residual Norm (absolute, relative) = 0.0479512, 4.39693e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 4.795118884296e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.057153445829e-02 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 1.386104806281e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.794560131509e-06 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.992342406443e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  17 Nonlinear Systems Residual Norm (absolute, relative) = 0.0348133, 3.19224e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 3.481333070524e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.450194855426e-02 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 1.134823821940e+00 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.113058949378e-06 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.983339341935e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  18 Nonlinear Systems Residual Norm (absolute, relative) = 0.0256557, 2.35253e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 2.565573268847e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.044977600335e-02 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 9.298641691362e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 6.931723778329e-07 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.886537830761e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  19 Nonlinear Systems Residual Norm (absolute, relative) = 0.0191447, 1.75549e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.914467448756e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 7.681629869517e-03 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 7.622623034394e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.331794261406e-07 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.880372174178e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  20 Nonlinear Systems Residual Norm (absolute, relative) = 0.0144386, 1.32396e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.443855959214e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 5.747478698441e-03 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 6.249719450779e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.715203169075e-07 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.901651430914e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  21 Nonlinear Systems Residual Norm (absolute, relative) = 0.0109922, 1.00794e-05
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 1.099221797295e-02 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 4.367244525140e-03 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 5.123870147013e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.706460842566e-07 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 6.000613058650e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  22 Nonlinear Systems Residual Norm (absolute, relative) = 0.00844221, 7.74116e-06
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 8.442208429422e-03 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 3.363318979196e-03 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 4.200028092484e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 1.075069448933e-07 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.854936209447e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  23 Nonlinear Systems Residual Norm (absolute, relative) = 0.00653943, 5.99639e-06
+
+Solving for Stokes::LinearizedPicard using SNES
+In FormFunction
+  0 SNES Function norm 6.539429075622e-03 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.620581476265e-03 
+Convergence for Stokes::LinearizedPicard
+SNESConvergedReason 5
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for Temperature::Newton using SNES
+In FormFunction
+  0 SNES Function norm 3.441722996731e-01 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 6.787886379036e-08 
+In FormJacobian
+In FormFunction
+  2 SNES Function norm 5.847032454320e-11 
+Convergence for Temperature::Newton
+SNESConvergedReason 2
+SNES n/o iterations 2
+SNES n/o linear solver iterations 2
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+  24 Nonlinear Systems Residual Norm (absolute, relative) = 0.005109, 4.68474e-06
+
+Number timesteps reached, terminating timeloop.
+Solving for Viscosity::Solver using SNES
+In FormFunction
+In FormJacobian
+In FormFunction
+Convergence for Viscosity::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for SlabStress::Solver using SNES
+In FormFunction
+  0 SNES Function norm 1.797703427829e+06 
+In FormJacobian
+In FormFunction
+  1 SNES Function norm 2.990947756262e-10 
+Convergence for SlabStress::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+    KSPConvergedReason 4
+    KSP n/o iterations 1
+Solving for TemperatureFlux::Solver using SNES
+In FormFunction
+In FormJacobian
+In FormFunction
+Convergence for TemperatureFlux::Solver
+SNESConvergedReason 3
+SNES n/o iterations 1
+SNES n/o linear solver iterations 1
+  KSPConvergedReason 4
+  KSP n/o iterations 1
+Finished timeloop.
