@@ -4,7 +4,7 @@ real(kind=8) :: x,y
 real(kind=8) :: topography,depth
 
 depth = -y+topography(x)
-adiabat=-0.3*depth
+adiabat = 0.3*depth
 
 end function adiabat
 

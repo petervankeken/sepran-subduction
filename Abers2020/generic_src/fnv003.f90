@@ -94,7 +94,7 @@ if (itypv == 1) then
 endif
 
 if (itypv==3) then
-   temp=uold(2,1)
+   temp=uold(2,1)+adiabat(x,y)
    fnv003=exp(-b_eta*temp/1450)
    return
 endif
